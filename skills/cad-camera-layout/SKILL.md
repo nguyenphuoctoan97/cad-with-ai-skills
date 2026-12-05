@@ -195,3 +195,4 @@ Ví dụ ảnh chủ dự án: ba 01 SPACE phía trên + 02 SPACE phía dưới 
 - Quy trình đo từ CAD: lấy hình chữ nhật thật của khung (vị trí + góc xoay + bbox cục bộ), xác định phía lối xe bằng đèn C-PRKG, rồi với mỗi cặp khung đối diện chồng nhau dọc lane: `rộng = |mép phía này − mép phía kia|`, `tim = (mép1 + mép2) / 2`.
 - Lane chỉ có khung một phía: giữ tim của đoạn lane liền kề đã đo (cùng đường). Không có đoạn đo nào để tham chiếu thì hỏi chủ dự án, không mặc định 3000.
 - Sau khi xác định, kiểm line xanh chủ dự án kẻ có trùng tim đo được không (lệch > 8 mm thì báo); camera sai trục thì dời vuông góc với line.
+- Ví dụ chủ dự án minh họa (lối dọc, 03 SPACE và 02 SPACE bên trái, 03 SPACE bên phải): lane rộng 6000 giữa hai mép đối diện, line xanh ở giữa nên cách mép khung 3000; camera 3 ô (cyan) và 2 ô (lime) nằm đúng trên line xanh, hướng về khung bên trái.
