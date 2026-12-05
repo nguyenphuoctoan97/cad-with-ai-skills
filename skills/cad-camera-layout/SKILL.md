@@ -1,0 +1,176 @@
+---
+name: cad-camera-layout
+description: Bố trí camera giám sát các ô đỗ xe tầng hầm trên AutoCAD theo từng ca chủ dự án đã dạy. Bản nháp đang học, mới có Ca 1; ghi thêm khi có ca mới được xác nhận.
+---
+
+# Bố trí camera giám sát bãi xe (đang học)
+
+**Trạng thái:** bản nháp. Chủ dự án dạy từng ca; chỉ ca nào được xác nhận mới ghi vào đây. Không áp quy tắc của một ca cho trường hợp khác khi chưa được dạy, hãy hỏi lại.
+
+**Phụ thuộc:** camera được đặt dựa trên các khung `01/02/03 SPACE` đã có (xem `../cad-parking-layout/SKILL.md`). Khung SPACE phải xong trước. Đọc `../../BAN-GIAO-AI-CAD.md` để biết DWG và trạng thái.
+
+## Nguyên tắc chung (chủ dự án đã nói)
+
+1. Camera đặt ngay **tim đường di chuyển** (lối xe).
+2. Góc quét của **mỗi mặt** camera phải bao đủ và đúng các ô cần giám sát: không thiếu, không thừa.
+3. Tia quét là hai đường nối mắt camera (chấm vàng ở mép block, phía mặt quét) tới hai đầu của dải ô cần giám sát, ở phía lối xe. Màu tia: xanh lá ở Ca 1, vàng ở Ca 2; chưa rõ quy ước, xem Câu hỏi còn mở.
+4. Mọi số đo (tọa độ, kích thước, góc, layer, tên block) đọc từ hình học CAD, không đo từ pixel ảnh.
+
+## Ca 1: 6 ô đối xứng, mỗi bên 3 ô
+
+Ảnh mẫu: `../../tham-khao/camera/ca-01-6-o-doi-xung-3-moi-ben.png`
+
+- Một camera giám sát **6 ô**: 3 ô ở một bên lối xe và 3 ô đối diện ở bên kia. Hai nhóm 3 ô phải **đối xứng nhau qua tim lối xe**.
+- Camera nằm trên tim lối xe, ở giữa dải 3 ô theo phương dọc lối xe.
+- Mỗi mặt có một cánh quét phủ trọn 3 ô: hai tia đi từ camera tới hai đầu mép phía lối xe của dải 3 ô (nơi có các ký hiệu tròn xanh).
+- Camera nằm đúng giữa hai cạnh phía lối xe của hai dải đối diện; không đặt lệch về một bên.
+
+## Ca 2: camera cho dải 3 ô, một mặt và hai mặt
+
+Ảnh mẫu: `../../tham-khao/camera/ca-02-camera-3-o-1-mat-va-2-mat.png`. Chủ dự án nói đây là trường hợp đúng chuẩn của camera loại 3 chỗ trống. Những điểm dưới đây tôi đọc từ ảnh, chưa kiểm chứng trên CAD:
+
+- **Camera một mặt** (màu cyan, chấm vàng chỉ ở một cạnh): dùng khi chỉ một phía lối xe có dải 3 ô. Camera vẫn nằm trên tim lối xe (đường tim đỏ có sẵn trong bản vẽ), căn giữa dải 3 ô, một cánh quét tới hai góc ngoài của khung `03 SPACE`.
+- **Camera hai mặt** (màu xanh dương, chấm vàng ở hai cạnh): hai cánh quét về hai phía lối xe, như Ca 1.
+- Tia quét xuất phát từ mắt camera (chấm vàng), không phải tâm block, và dừng ở hai góc đầu cuối của dải 3 ô phía lối xe.
+- Camera hai mặt trong ảnh được căn theo dải 3 ô đầy đủ (`03 SPACE` phía trên) nên không nằm giữa khung `02 SPACE` phía dưới. Phía dưới, tia vẫn trải hết bề rộng 3 ô, kể cả một ô không có khung đỏ và không có ký hiệu xanh. Chưa rõ ô đó là gì (xem Câu hỏi còn mở).
+
+## Ca 3: camera cho dải 2 ô (một mặt), đặt cạnh camera dải 3 ô
+
+Ảnh mẫu: `../../tham-khao/camera/ca-03-camera-2-o-va-3-o-mot-mat.png`. Chủ dự án dạy đây là cách bố trí camera loại 2 chỗ trống. Điều đọc từ ảnh, chưa kiểm chứng trên CAD:
+
+- Hai khung liền kề qua một cột: `03 SPACE` và `02 SPACE`, mỗi khung có camera riêng. Phía bên kia lối xe không có ô nên cả hai đều là camera một mặt.
+- Camera 2 ô nằm trên cùng đường tim lối xe (đường đỏ nằm ngang) với camera 3 ô, và căn giữa khung `02 SPACE` theo phương dọc lối xe.
+- Hai tia quét đi từ mắt camera tới hai góc đầu cuối của khung `02 SPACE` ở mép phía lối xe. Cánh quét của hai camera nằm gọn trong khung của mình, không chồng sang khung bên cạnh.
+- Hai loại camera khác nhau ở dấu mắt và màu: camera 3 ô màu cyan có 3 chấm vàng, tia vàng; camera 2 ô màu xanh chanh có 2 vòng tròn, tia xanh lá. Chưa chắc đây là quy ước theo số ô hay chỉ là hiển thị (xem Câu hỏi còn mở).
+- Trong ảnh có đường đỏ mảnh thẳng đứng đi qua tâm camera và tâm khung. Chưa rõ đó là đường trục có sẵn hay đường dựng; cần kiểm tra trên CAD.
+
+## Cần đọc từ CAD trước khi vẽ (chưa kiểm chứng)
+
+- Các biến thể block camera (một mặt, hai mặt, loại 3 ô với 3 chấm, loại 2 ô với 2 vòng): tên block, layer, màu, có phải cùng một block với thuộc tính khác hay là các block riêng.
+- Các đường đỏ thẳng đứng đi qua tâm camera và khung: là đường trục có sẵn hay đường dựng.
+
+- Tên block camera, layer, màu, tỷ lệ, góc xoay (trong ảnh camera là ký hiệu xanh dương có chấm vàng).
+- Layer, màu, kiểu đường của tia quét xanh lá.
+- Tim lối xe: đã có đường tim sẵn hay phải lấy trung điểm giữa hai mép lối xe.
+- Cách nhận biết dải 3 ô khi dải đó gồm nhiều khung (ví dụ khung 02 SPACE cộng thêm một ô của khung kế bên).
+
+## Câu hỏi còn mở (hỏi chủ dự án ở ca sau)
+
+- Ca 2, phía dưới camera hai mặt: ô giữa cột và khung `02 SPACE` không có khung hay ký hiệu xanh là ô gì (ô không tính, lối đi, chỗ chưa làm)? Tia quét có luôn trải hết dải 3 ô giữa hai cột kể cả khi một ô trống không?
+- Màu tia quét vàng và xanh lá, màu camera cyan và xanh dương: là quy ước theo loại camera, theo layer, hay chỉ là hiển thị?
+- Camera một mặt: có dùng khi phía đối diện không có ô, và khi nào dùng hai mặt?
+- Có camera loại 1 chỗ trống không? Cụm có 4 ô trở lên (hoặc khung 02 SPACE kề ô lẻ) thì tách thế nào: mỗi camera tối đa 3 ô?
+- Loại camera (3 ô, 2 ô) có quyết định màu tia quét và hình dấu mắt không? Ở Ca 1 camera xanh dương có tia xanh lá, ở Ca 2 camera xanh dương có tia vàng, nên chưa suy ra được quy ước.
+
+- Hai bên không đối xứng (3 ô một bên, 2 ô hoặc 1 ô bên kia) thì đặt thế nào?
+- Dải ô bị cột, tường hoặc khu phòng chắn: camera đặt lùi hay dời?
+- Giới hạn khoảng cách từ camera tới ô xa nhất; số camera tối đa trên một đoạn lối xe.
+- Đầu lối xe hoặc ngã rẽ: quy tắc riêng?
+
+## Quy trình mỗi lần vẽ
+
+1. Xác nhận đúng DWG đang mở và Bridge xanh. Tìm các khung SPACE và lối xe liên quan.
+2. Xác định ca (đối chiếu với các ca đã ghi). Nếu không khớp ca nào, dừng và hỏi chủ dự án.
+3. Làm thử một vị trí nhỏ, chụp cho chủ dự án duyệt, rồi mới nhân rộng.
+4. Báo số lượng camera đã đặt, các vị trí không khớp ca nào, và trạng thái lưu DWG (đã thao tác, đã kiểm tra, đã lưu là ba việc khác nhau).
+
+## Quy tắc đã được xác nhận khi đặt hàng loạt (DRC607, Basement 1)
+
+Ghi từ phiên làm thật; các số lấy từ hình học CAD của dự án này, dự án khác phải đo lại.
+
+### Block camera
+- `cmr 6dtt` (hai mặt, 6 ô), `cmr 3 dtt` (một mặt, 3 ô, cyan), `cmr 2 dtt` (một mặt, 2 ô, lime). Tia quét nằm sẵn trong block, không vẽ thêm.
+- Không chèn block bằng `cad_draw_entities` (sai tỷ lệ/vị trí). Cách đúng: **copy** một camera mẫu theo vector rồi **xoay** quanh tâm camera. Điểm chèn của block nằm rất xa hình học nên chỉ dùng vector tương đối.
+- `cad_copy_entities` luôn `count=1` (count nhân vector, ra bản thừa). Mỗi đợt tối đa khoảng 10 lệnh song song; 20+ lệnh cùng lúc làm AutoCAD treo. Nhắc người dùng Ctrl+S sau mỗi đợt.
+
+### Hình học đặt camera
+- Lối xe rộng 6000: camera nằm tim lối xe, cách mép khung 3000. Chiều sâu khung 5000.
+- Căn camera theo **nhịp** (3 ô = 7600, bước nhịp 8200), căn giữa nhịp, không căn theo từng khung. Ô không có khung vẫn tính trong nhịp.
+- Phía quay mặt của khung xác định bằng đèn C-PRKG (đèn nằm phía lối xe), không đoán.
+- Camera 02 + 02 đối diện: dùng một camera 6 ô hai mặt. 02 lẻ: camera 2 ô một mặt.
+- Hướng: lối ngang, khung phía dưới = mẫu gốc (quay mặt xuống); khung phía trên = xoay 180° quanh tâm. Lối dọc: khung bên trái quay -90°, bên phải +90°.
+- Đường xanh lá là trung điểm tuyến lối xe; tim đã đo từ hình học, không từ ảnh.
+
+### Cách làm (quy trình đã chạy được)
+1. Liệt kê toàn bộ block, tính hình chữ nhật thật từ vị trí + góc xoay + bbox cục bộ của khung.
+2. Xác định phía lối xe bằng đèn, nhóm theo tim lối xe và nhịp, tính vector từ camera mẫu.
+3. Tạo bản mẫu cho từng loại/hướng, kiểm extents bằng `cad_get_entity`, rồi mới copy hàng loạt.
+4. Loại riêng các ca mơ hồ (khung xoay 60°/300°, lệch lưới, lối xe rộng, 01 lẻ, nhịp 3 ô hướng lên) và hỏi chủ dự án, không tự đoán.
+
+### Camera 3 ô hướng lên (xác nhận qua ảnh chủ dự án)
+- Nhịp 03 SPACE nằm phía trên lối xe ngang, phía dưới là phòng/không có khung: dùng camera cyan `cmr 3 dtt` **xoay 180° quanh tâm camera**, trên tim lối xe, căn giữa nhịp; tia lên hai góc khung. Camera 2 ô lime tương tự: hướng về khung 02 (xuống hoặc lên).
+- Quy trình: copy từ camera mẫu quay xuống (`1891EF`) theo vector, rồi `cad_rotate_entities` 180° quanh tâm. Kiểm extents: thân camera lệch +668/-3000 so với tâm theo phương quay mặt.
+
+### 01 SPACE đứng riêng (suy từ ảnh chủ dự án, chưa có xác nhận bằng lời)
+- Khung 01 SPACE đơn lẻ (không nằm trong nhịp 03): dùng camera lime `cmr 2 dtt` một mặt, trên tim lối xe, căn giữa khung 01 (2600), quay mặt về khung. Cách đặt như 02 lẻ (copy từ `189608`, xoay 180° nếu khung ở trên, lối dọc dùng bản xoay ±90°).
+- Chỉ đặt khi khung 01 cách các 01/02 khác > 4500 (không chồng thân camera). Cụm 01 liền kề, 01 sát camera sẵn có, hoặc lối xe lệch tim (ví dụ y = tim − 250) thì hỏi chủ dự án.
+
+### Đối diện còn ô thì dùng camera 6 ô hai mặt (chủ dự án sửa, lối dọc)
+- Khung 03 SPACE ở một phía lối xe mà phía đối diện còn **một ô bất kỳ** (kể cả 01 SPACE lệch, chỉ phủ một phần nhịp), thì **không** dùng camera 3 ô một mặt: dùng `cmr 6dtt` hai mặt, đặt tim lối xe, căn giữa nhịp 03.
+- Cách kiểm: với mỗi camera 3 ô, tìm khung 01/02/03 ở phía đối diện (ax ≈ tim lối xe ± 3000) có đoạn chồng lên nhịp 3 ô (> 60 mm). Có thì đổi sang 6dtt. Áp dụng cả lối ngang và lối dọc; chưa kiểm cho camera 2 ô.
+- Trước khi copy hàng loạt, kiểm trùng vị trí: chủ dự án có thể đã đặt tay camera tại cùng chỗ.
+
+### Ca khó: cột 01 SPACE đối diện 03/02 (chủ dự án minh họa, lối dọc x=70579)
+Ảnh: khung 03/02 một phía; phía đối diện là hai cặp 01 SPACE xen lẫn.
+- 03 không có gì đối diện: camera cyan 3 ô một mặt.
+- 03 có 01 đối diện chồng một phần: camera xanh dương 6 ô hai mặt, căn giữa khung 03.
+- 02 + cặp 01 đối diện (`BFC` + `BF9/BFA`): một camera 6 ô hai mặt, **y = tâm của hợp (02 ∪ các 01 đối diện)**, ví dụ -41622..-33947 → tâm -37785 (chủ dự án đặt -37752).
+- 01 còn thừa, không nằm trong tầm 6 ô nào (`BF7`): camera lime 2 ô một mặt, căn giữa khung 01 đó.
+- Chủ dự án thường đã đặt tay ví dụ này trong DWG: **trước khi copy luôn quét camera đã có (extents) quanh vị trí để khỏi trùng**; handle nhảy số bất thường (A0C6–A0CE) là dấu hiệu.
+
+## NGUYÊN TẮC CHUNG cho ca khó (chủ dự án xác nhận bằng lời)
+Khi vị trí khó bố trí (cụm ô lẻ, hai phía không đều nhau):
+1. **Ưu tiên camera 6 (hai mặt) trước**, sao cho phủ đủ các chỗ trống đối xứng hai phía.
+2. **Sau đó mới bổ sung** camera 2 ô hoặc 3 ô một mặt cho phần còn thừa.
+3. Sức chứa mỗi loại:
+   - Camera 6 (`cmr 6dtt`, hai mặt): phủ 2, 3, 4, 5 hoặc 6 chỗ, các chỗ nằm **đối xứng hai phía** lối xe.
+   - Camera 3 (`cmr 3 dtt`, một mặt): phủ 3 hoặc 2 chỗ, một chiều.
+   - Camera 2 (`cmr 2 dtt`, một mặt): phủ 2 hoặc 1 chỗ, một chiều.
+Ví dụ ảnh chủ dự án: ba 01 SPACE phía trên + 02 SPACE phía dưới (tổng 5 chỗ) → một camera 6 xanh dương phủ cả hai phía, cộng một camera 2 ô lime cho phần 01 còn thừa.
+
+### Lối ngang: camera 3 ô → 6 ô khi phía đối diện còn khung lệch lưới (chủ dự án xác nhận qua ảnh trước/sau)
+- Nhịp 03 SPACE một phía, phía đối diện có 01/02 SPACE **lệch lưới** (chỉ chồng một phần nhịp 03): vẫn đổi camera 3 ô thành camera 6, căn giữa nhịp 03 (giữ nguyên tâm nhịp).
+- Camera 6 quét được khung đối diện nằm trong ±3800 quanh tâm. Khung nào vắt ngang hai nhịp, 6 không quét hết: **bổ sung camera 2 ô lime một mặt**, căn giữa khung đó.
+- Kiểm: với mỗi camera một mặt, tìm khung phía đối diện (cách tim 3000) có đoạn chồng lên nhịp > 60 mm. Đây là bước bổ sung cho kiểm tra "nằm trọn trong nhịp" ở trên.
+- Chủ dự án đã tự đổi 3 nhịp (x=22179/30379/38579, y=-5547). Tôi đổi thêm 10 nhịp: x 383979 (y -38347), 136979 và 251779 (y -87347), 202579 (y -71147), 153379, 161579, 235379, 400362 (y -5547), 235379 (y -21947), 467674 (y 6003).
+
+### Lối dọc: cột 01/02 hai phía lệch nhau (chủ dự án xác nhận qua ảnh trước/sau)
+- Bước 1: camera 6 ở chỗ có khung hai phía nằm trong tầm ±3800 (kể cả khung 01/02 lệch nhau), tâm đặt ở giữa nhóm khung được phủ.
+- Bước 2: khung còn lại không vào tầm camera 6 nào → camera 2 ô lime một mặt (hoặc 3 ô nếu đủ 3 chỗ), căn giữa khung/cụm khung đó.
+- Quy trình quét tự động đã dùng: tính tâm mọi camera `cmr` hiện có từ vị trí chèn (bù offset theo góc xoay, lấy từ camera mẫu), kiểm khung nào chưa nằm trong tầm camera cùng phía rồi mới đề xuất; như vậy không trùng camera chủ dự án đặt tay.
+
+### Ưu tiên 6 trước, 2/3 ô sau (chủ dự án sửa "SAI" → "ĐÚNG")
+- Cấu hình SAI: hai camera 2 ô một mặt đặt cho hai khung 02 đối diện nhau lệch nhau, bỏ sót 01 ở phía kia.
+- ĐÚNG: một camera 6 đặt giữa cặp khung đối diện (vd 01 bên này + 02 bên kia), camera 2 ô chỉ dành cho phần còn lại.
+- Thuật toán đã chạy trên cả bản vẽ DRC607 (xem scratchpad `sweep2.py`, `plan_sweep2.py`): chỉ giữ camera 6 cố định; với mọi khung chưa nằm trong tầm 6 → chọn tâm c sao cho nhiều chỗ đối xứng nhất (cần cả hai phía, khung nằm trong c ± 3800 + 700); lặp; phần dư gộp cùng phía thành camera 2 ô (≤2 chỗ, dài ≤ 5800) hoặc 3 ô (3 chỗ). Camera 2/3 ô cũ trùng vị trí thì giữ, không đặt lại; camera 2/3 ô cũ không còn trong kế hoạch thì xóa.
+- Cạm bẫy đã gặp: nguồn copy phải kiểm tâm bằng extents trước (camera 2 ô: tâm = max extents − 663 theo phương quay mặt); 18A082 từng bị tính nhầm tâm y lệch 4555 mm, làm 5 camera sai rồi phải đặt lại.
+- Sau khi đặt xong luôn quét lại: số khung chưa phủ và camera trùng (cùng loại, cùng hướng, cách < 400 mm).
+
+### Khung xoay 60°/300° (chủ dự án đặt mẫu và xác nhận "ĐÚNG")
+- Dãy khung xoay chéo dùng camera 3 ô (`cmr 3 dtt`) **xoay cùng góc với khung** (khung 60° → camera 59.99°; khung 300° → 299.99°), kể cả khi nhóm chỉ có 2 chỗ.
+- Tim lối xe là đường chéo (đường xanh lá). Camera cách mép phía lối xe của khung đúng **3000** theo phương vuông góc, căn giữa nhóm theo phương dọc dãy, quay mặt vào khung.
+- Chia nhóm theo dãy: mỗi camera ≤ 3 chỗ; nếu có 02 thì bắt đầu từ đầu có 02 (02 + 01 kề = 3 chỗ, phần còn lại một nhóm); dãy toàn 01 chia đều (6 → 3+3, 4 → 2+2).
+- Công thức: u = (cosθ, sinθ) dọc dãy, v = (−sinθ, cosθ) là phương độ sâu, phía lối xe lấy từ đèn C-PRKG. Tâm camera = tâm khoảng bao nhóm theo u; theo v = tâm khung + phía × (sâu/2 + 3000). Góc camera = (hướng nhìn vào khung − 90°). Copy từ `1891EF` (quay 180°, tâm biết trước) rồi xoay (góc − 180°) quanh tâm đích.
+- Đã đặt: 6 camera (`18A1B6`–`18A1BB`) cho 3 cụm còn lại; cụm đầu (khung 60° quanh x≈-8000) chủ dự án đặt tay (`18A16F`, `18A18C`), sai lệch với công thức khoảng 0,2–0,4 m.
+
+### Rà soát cuối (dung sai)
+- Kiểm "khung nằm trong tầm camera" với dung sai nhỏ (≤ 400 mm), không dùng 700: dung sai lớn che lỗi camera 6 đặt lệch tâm (ví dụ 03/03 đối diện lệch 400 mm, 02/02 lệch 1350 mm).
+- Camera 6 cho cặp đối diện luôn đặt đúng tâm khoảng bao của cặp; khung 02/01 chỉ lọt mép tầm 6 (ngoài 400–600 mm) thì bổ sung camera 2 ô căn giữa khung đó.
+- Quét lại sau mỗi đợt: khung chưa phủ (dung sai 400), camera trùng cùng loại/hướng cách < 1500 mm.
+
+## Chi phí camera (chủ dự án): tối ưu tiền khi vẫn quét đủ
+- Giá: camera 2 ô **185 USD**, camera 3 ô **200 USD**, camera 6 **250 USD**.
+- Hai camera 2 ô (370 USD) cho hai chỗ cùng phía trong một nhịp ≤ 7600 (kể cả 7700): thay bằng **một camera 3 ô** (200 USD), đặt giữa khoảng bao hai chỗ, quay mặt vào khung. Ví dụ: hai 01 SPACE dọc cách nhau 2500 → một camera 3 ô cyan (xác nhận "ĐÚNG").
+- Gộp khi: cùng phía, cùng tim lối xe, tổng ≤ 3 chỗ, khoảng bao ≤ 7600 + 300. Ngược lại giữ hai camera.
+- Ưu tiên thứ tự: camera 6 cho các chỗ đối xứng → gộp 3 ô cho phần còn lại → 2 ô chỉ khi chỉ còn 1–2 chỗ lẻ không gộp được.
+- Quét tổng chi phí sau mỗi đợt (đếm theo loại × giá) để báo chủ dự án. Bản vẽ DRC607 sau đợt gộp: 167 camera 6, ~107 camera 3 ô, 88 camera 2 ô ≈ 79.6k USD (chưa tính phụ kiện).
+
+### Cặp 02 + 02 đối diện: camera 6 đặt đúng tâm cặp (chủ dự án sửa qua ảnh trước/sau)
+- Hai khung 02 SPACE đối diện nhau cùng khoảng x (rộng 5100): camera 6 đặt **đúng giữa cặp** (tâm = trung bình bốn mép), không căn theo nhịp 7600 như cặp 03/03 (ô trống 2500 bên cạnh bị bỏ qua). Ảnh ĐÚNG: tia từ camera tới hai đầu nhịp 7600 quanh tâm cặp.
+- Đã dời 16 camera 6 ở các cặp 02/02 về đúng tâm (lệch cũ 400–1350 mm).
+- Khung 01 kề sát (vd 186DF7) nằm ngoài tầm ±3800 của camera 6 → bổ sung camera 2 ô.
+
+## Lối xe rộng 7600 (xác nhận bởi chủ dự án)
+- Lối xe rộng 7600 (hoặc ~7300) giữa hai khung đối diện: tim camera đặt ở GIỮA lối, cách mép khung 3800 (không phải 3000).
+- Hai bên đối xứng thì dùng 1 camera 6 ô tại tim lối, căn giữa theo nhịp khung dài hơn (thay cho 3 ô + 2 ô cũ).
+- Phát hiện: cặp khung đối diện có (mép ± 3000) lệch 300–3500 và chồng nhau dọc lối.

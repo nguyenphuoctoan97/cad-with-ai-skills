@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Kho Revit - MCP AI – Hướng dẫn</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 18px;color:#222;line-height:1.55}
+h1{color:#D97757;margin-bottom:4px}h2{border-bottom:2px solid #eee;padding-bottom:4px;margin-top:34px}
+h3{margin:22px 0 6px}
+code,pre{background:#f4f4f4;border-radius:4px;padding:2px 5px;font-family:Consolas,monospace}pre{padding:10px;overflow:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#fafafa}.ok{color:#10A37F;font-weight:600}.warn{color:#c47a00;font-weight:600}.no{color:#d33;font-weight:600}
+.box{background:#fff7f2;border-left:4px solid #D97757;padding:10px 14px;margin:14px 0}
+.tip{background:#f1f8ff;border-left:4px solid #4285F4;padding:10px 14px;margin:14px 0}
+ol li,ul li{margin:3px 0}
+</style></head><body>
+<h1>Kho Revit - MCP AI</h1>
+<p>Ra lệnh cho <b>AutoCAD</b> và <b>Revit</b> (2021–2027) bằng AI: Claude, ChatGPT, Gemini, Grok. Đăng nhập bằng <b>tài khoản</b>, không cần API key.</p>
+
+<div class="box"><b>Bắt đầu nhanh (3 bước):</b>
+<ol>
+<li>Mở AutoCAD hoặc Revit, mở một bản vẽ / mô hình.</li>
+<li>Vào tab <b>Kho Revit - MCP AI</b>, kiểm tra nút <b>Bridge</b> đang <span class="ok">xanh (ĐANG BẬT)</span>.</li>
+<li>Bấm <b>Claude Desktop</b>, đăng nhập tài khoản Claude, rồi gõ yêu cầu, ví dụ: <i>"đọc thông tin bản vẽ AutoCAD đang mở"</i>.</li>
+</ol>
+Claude Desktop đã được bộ cài nối sẵn, không cần làm gì thêm. Các AI khác xem mục 3.</div>
+
+<h2>1. Tab "Kho Revit - MCP AI"</h2>
+<p>Có ở cả AutoCAD và Revit, gồm 3 nhóm nút:</p>
+<table>
+<tr><th>Nút</th><th>Chức năng</th><th>Lệnh AutoCAD</th></tr>
+<tr><td><b>Claude Desktop</b></td><td>Mở app Claude Desktop. <span class="ok">Điều khiển được CAD/Revit ngay.</span></td><td><code>AICLAUDE</code></td></tr>
+<tr><td><b>ChatGPT</b></td><td>Mở app ChatGPT Desktop. Muốn điều khiển CAD/Revit cần chạy Remote (mục 3).</td><td><code>AIGPT</code></td></tr>
+<tr><td><b>Gemini</b></td><td>Mở <b>Antigravity CLI (agy)</b>, bản Gemini điều khiển được CAD/Revit. Máy chưa có agy thì nút hỏi và <b>tự cài</b> (mục 3).</td><td><code>AIGEMINI</code></td></tr>
+<tr><td><b>Grok</b></td><td>Mở app/web Grok. Muốn điều khiển CAD/Revit cần chạy Remote.</td><td><code>AIGROK</code></td></tr>
+<tr><td><b>Bridge</b></td><td>Bật/tắt cổng cho AI điều khiển. <span class="ok">Xanh = bật</span>, xám = tắt. Mặc định tự bật khi mở phần mềm. Cổng: Revit <code>48884</code>, AutoCAD <code>48885</code>, chỉ nghe trong máy (127.0.0.1).</td><td><code>AIBRIDGE</code></td></tr>
+<tr><td><b>Hướng dẫn</b></td><td>Mở file này.</td><td><code>AIHELP</code></td></tr>
+<tr><td><b>Khung chat web</b></td><td>Khung chat nhúng (claude.ai, chatgpt.com…) ngay trong phần mềm. <span class="warn">Chỉ để chat</span>, không tự điều khiển CAD/Revit.</td><td><code>AICHAT</code></td></tr>
+<tr><td><b>Thư mục dữ liệu</b></td><td>Mở <code>%LOCALAPPDATA%\McpAiCadRevit</code> (cấu hình, đăng nhập khung chat).</td><td><code>AIFOLDER</code></td></tr>
+</table>
+<p>Máy không có app desktop của AI nào thì nút đó mở trang web bằng trình duyệt.</p>
+
+<h2>2. Hiểu đúng: AI nào điều khiển được CAD/Revit?</h2>
+<p>AI chỉ điều khiển được phần mềm khi app của nó <b>hỗ trợ MCP</b> và đã được nối với máy bạn. Chỉ mở app/web lên chat thì <b>chưa đủ</b>.</p>
+<table>
+<tr><th>App</th><th>Điều khiển CAD/Revit?</th></tr>
+<tr><td>Claude Desktop</td><td><span class="ok">Có – bộ cài nối sẵn</span></td></tr>
+<tr><td>Claude Code, Codex (tài khoản ChatGPT)</td><td><span class="ok">Có – bộ cài nối sẵn nếu máy đã cài</span></td></tr>
+<tr><td>Antigravity CLI (agy) – Gemini</td><td><span class="ok">Có – bộ cài nối sẵn</span>, chỉ cần cài agy và đăng nhập Google</td></tr>
+<tr><td>ChatGPT Desktop / web, Grok, claude.ai web</td><td><span class="warn">Có, nếu chạy Remote và dán URL vào app</span></td></tr>
+<tr><td>App / web Gemini</td><td><span class="no">Không</span> – Google chỉ cho người dùng ở Mỹ thêm MCP vào app Gemini</td></tr>
+<tr><td>Khung chat web trong tab</td><td><span class="no">Không</span> – chỉ để chat</td></tr>
+</table>
+
+<h2>3. Cách nối từng AI</h2>
+
+<h3>Claude Desktop <span class="ok">(khuyên dùng)</span></h3>
+<ol>
+<li>Cài Claude Desktop từ <code>claude.ai/download</code> (nếu chưa có), đăng nhập.</li>
+<li>Nếu đã mở Claude Desktop trước khi cài bộ này: thoát hẳn (cả biểu tượng ở khay hệ thống) rồi mở lại.</li>
+<li>Trong khung chat của Claude Desktop, mục công cụ sẽ có <code>mcp-ai-cad-revit</code>.</li>
+</ol>
+<p>Cài Claude Desktop <b>sau</b> bộ này: chạy Start Menu → thư mục <b>MCP Ai Cad - Revit</b> → <b>Cấu hình lại AI</b>, rồi mở lại Claude Desktop.</p>
+
+<h3>Gemini → Antigravity CLI (agy)</h3>
+<p>Gemini CLI cũ đã bị Google ngừng cho tài khoản thường từ 18/6/2026. Bản thay thế là <b>Antigravity CLI</b>, miễn phí, đăng nhập bằng tài khoản Google.</p>
+<ol>
+<li>Bấm nút <b>Gemini</b> trên tab → chọn <b>Yes</b> để tự cài. Một cửa sổ PowerShell sẽ cài agy và ghi cấu hình kết nối.<br>
+Hoặc cài tay: mở PowerShell, chạy <code>irm https://antigravity.google/cli/install.ps1 | iex</code>, rồi <b>mở cửa sổ PowerShell mới</b>.</li>
+<li>Lần đầu chạy agy: màn hình <i>Terms of Service &amp; Data Use</i> – ô đồng ý chia sẻ dữ liệu là <b>tùy chọn</b>; bấm <b>↓</b> tới <b>[Done]</b> rồi Enter. Sau đó đăng nhập Google.</li>
+<li>Mở AutoCAD/Revit (Bridge xanh). Trong agy gõ <code>/mcp</code> – thấy <code>mcp-ai-cad-revit</code> là đã nối.</li>
+<li>Gõ yêu cầu ngay trong cửa sổ đen của agy. Lần sau chỉ cần bấm nút <b>Gemini</b> là mở agy.</li>
+<li>agy <b>tự đồng ý</b> mọi công cụ CAD/Revit, không hỏi từng lần: bộ cài và nút <b>Gemini</b> tự thêm <code>mcp(mcp-ai-cad-revit/*)</code> vào <code>~/.gemini/antigravity-cli/settings.json</code>. Lệnh hệ thống như PowerShell, xóa file vẫn hỏi để an toàn. Nếu vẫn bị hỏi từng công cụ: đóng agy, mở lại bằng nút <b>Gemini</b> trên tab.</li>
+</ol>
+<div class="tip">Nếu đang hỏi trong <b>app Gemini</b> (giao diện trắng) và nó trả lời "không truy cập được localhost / máy chủ MCP cục bộ" – đó là đúng, app Gemini không nối được. Hãy gõ trong <b>agy</b>.</div>
+
+<h3>Claude Code / Codex</h3>
+<p>Bộ cài tự nối nếu máy đã có lệnh <code>claude</code> (Claude Code) hoặc thư mục <code>~/.codex</code> (Codex, đăng nhập bằng tài khoản ChatGPT). Cài sau thì chạy <b>Cấu hình lại AI</b>.</p>
+
+<h3>ChatGPT, Grok, claude.ai web – chế độ Remote</h3>
+<ol>
+<li>Start Menu → <b>Kết nối ChatGPT - Grok (Remote)</b>. Cửa sổ hiện URL dạng <code>https://…trycloudflare.com/mcp/…</code> và tự copy vào clipboard. <b>Để cửa sổ này mở</b> suốt lúc dùng.</li>
+<li>Dán URL vào app:
+<ul>
+<li><b>ChatGPT</b>: Settings → Apps/Connectors → Advanced → bật <b>Developer mode</b> → tạo app, dán URL, Authentication: <i>No auth</i>.</li>
+<li><b>Grok</b>: grok.com/connectors → New Connector → Custom MCP → dán URL. Grok giới hạn khoảng 128 tool: dùng shortcut <i>Remote - chỉ Revit</i> hoặc <i>Remote - chỉ CAD</i>.</li>
+<li><b>claude.ai web</b>: Settings → Connectors → Add custom connector → dán URL.</li>
+</ul></li>
+</ol>
+<p class="warn">Lưu ý Remote: URL đổi mỗi lần chạy (phải dán lại); ai có URL đều điều khiển được phần mềm trên máy bạn – không chia sẻ. Đóng cửa sổ Remote là ngắt kết nối. Quyền và menu của từng app có thể thay đổi theo gói tài khoản.</p>
+
+<h2>4. Bộ 180 skill (96 Revit, 84 AutoCAD)</h2>
+<ul>
+<li><b>Mọi AI đã nối MCP</b>: có sẵn tool <code>skills_search</code> / <code>skill_get</code>, AI tự tra quy trình phù hợp.</li>
+<li><b>Claude Desktop / claude.ai</b>: có thể tải thêm skill: Settings → Skills (Capabilities) → Upload <code>%LOCALAPPDATA%\McpAiCadRevit\skills\mcp-ai-cad-revit-skill.zip</code>.</li>
+<li><b>Claude Code</b>: bộ cài tự chép skill vào <code>~/.claude/skills</code>.</li>
+</ul>
+
+<h2>5. Câu lệnh mẫu</h2>
+<pre>Revit:
+- Liệt kê các level trong mô hình
+- Vẽ lưới trục 5x4, khoảng cách 6000mm theo X và 5000mm theo Y, đặt tên A,B,C.. và 1,2,3..
+- Vẽ tường bao 30m x 18m ở Level 1, cao 3600, dùng loại tường 200mm
+- Đặt cột 300x300 tại tất cả giao điểm lưới trục
+- Tạo sàn theo đường bao tường ở Level 2, offset -100
+
+AutoCAD:
+- Đọc thông tin bản vẽ đang mở, tóm tắt các layer và số đối tượng
+- Tạo layer "TUONG" màu đỏ, vẽ hình chữ nhật 6000x4000 tại gốc trên layer đó
+- Liệt kê tất cả polyline trên layer "COT"</pre>
+
+<h2>6. Lỗi thường gặp</h2>
+<table>
+<tr><th>Hiện tượng</th><th>Cách xử lý</th></tr>
+<tr><td>AI báo không kết nối được Revit/AutoCAD</td><td>Mở phần mềm và mở một file; kiểm tra nút Bridge xanh. Nếu đang mở 2 Revit (hoặc 2 AutoCAD) cùng lúc, chỉ cái mở đầu tiên giữ được cổng – đóng bớt.</td></tr>
+<tr><td>App Gemini nói không truy cập được localhost / MCP</td><td>App Gemini không nối được (mục 2). Dùng nút Gemini → agy.</td></tr>
+<tr><td>Claude Desktop không thấy công cụ <code>mcp-ai-cad-revit</code></td><td>Thoát hẳn Claude ở khay hệ thống rồi mở lại; nếu vẫn không có: Start Menu → <b>Cấu hình lại AI</b>.</td></tr>
+<tr><td>agy gõ <code>/mcp</code> không thấy <code>mcp-ai-cad-revit</code></td><td>Chạy <b>Cấu hình lại AI</b>, đóng agy rồi mở lại. Máy cần Node.js (bộ cài tự cài qua winget; nếu lỗi, cài Node.js LTS từ nodejs.org).</td></tr>
+<tr><td>AutoCAD không thấy tab</td><td>Gõ lệnh <code>AICHAT</code> để kiểm tra add-in đã nạp; đổi workspace một lần hoặc mở lại AutoCAD.</td></tr>
+<tr><td>Nút AI mở sai app / không mở</td><td>Sửa file <code>%LOCALAPPDATA%\McpAiCadRevit\desktop-apps.txt</code>, mỗi dòng <code>Tên=đường_dẫn_exe</code> (vd <code>Claude=C:\…\claude.exe</code>); hoặc xóa dòng đó để nút tự tìm lại.</td></tr>
+<tr><td>Khung chat web trắng</td><td>Cài <i>Microsoft Edge WebView2 Runtime</i>.</td></tr>
+<tr><td>Revit báo "đang bận"</td><td>Thoát lệnh/hộp thoại đang mở trong Revit rồi hỏi lại AI.</td></tr>
+</table>
+<p style="color:#888">Muốn thay icon trên tab: đặt file PNG vào thư mục <code>Icons</code> cạnh file DLL của add-in (vd <code>claude32.png</code>, <code>claude16.png</code>). Gỡ cài đặt: Start Menu → Gỡ cài đặt.</p>
+</body></html>
