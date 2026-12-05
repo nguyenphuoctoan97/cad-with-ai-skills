@@ -196,3 +196,4 @@ Ví dụ ảnh chủ dự án: ba 01 SPACE phía trên + 02 SPACE phía dưới 
 - Lane chỉ có khung một phía: giữ tim của đoạn lane liền kề đã đo (cùng đường). Không có đoạn đo nào để tham chiếu thì hỏi chủ dự án, không mặc định 3000.
 - Sau khi xác định, kiểm line xanh chủ dự án kẻ có trùng tim đo được không (lệch > 8 mm thì báo); camera sai trục thì dời vuông góc với line.
 - Ví dụ chủ dự án minh họa (lối dọc, 03 SPACE và 02 SPACE bên trái, 03 SPACE bên phải): lane rộng 6000 giữa hai mép đối diện, line xanh ở giữa nên cách mép khung 3000; camera 3 ô (cyan) và 2 ô (lime) nằm đúng trên line xanh, hướng về khung bên trái.
+- Lane hẹp 5000 (chủ dự án minh họa): hai ranh của lane là mép tường/kết cấu và đường lưới (không phải hai khung SPACE), line xanh vẫn ở giữa, cách mỗi ranh 2500. Quy tắc tổng quát: bề rộng lane = khoảng cách giữa hai ranh lối xe đối diện (mép khung SPACE, tường hoặc kết cấu), line xanh = trung điểm.
