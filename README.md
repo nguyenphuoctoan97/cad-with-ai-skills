@@ -1,5 +1,10 @@
 # CAD WITH AI — Bố trí ô đỗ xe và camera trong AutoCAD bằng AI
 
+
+## Thứ tự làm việc
+
+Với mỗi bản vẽ bãi xe, đọc **[skill 01/02/03 SPACE](skills/cad-parking-layout/SKILL.md) đầu tiên** và làm/rà khung chỗ đỗ xe trước khi bố trí camera. Quy trình cho AI nằm trong [AGENTS.md](AGENTS.md).
+
 Bộ skill và tài liệu để dạy AI (Claude Code + MCP `mcp-ai-cad-revit`) bố trí khung ô đỗ xe `01/02/03 SPACE` và camera 2/3/6 ô trong AutoCAD.
 
 - **Cài add-in và nối AI:** xem [HUONG-DAN-CAI-ADDIN.md](HUONG-DAN-CAI-ADDIN.md)
@@ -9,4 +14,6 @@ Bộ skill và tài liệu để dạy AI (Claude Code + MCP `mcp-ai-cad-revit`)
 - `BAN-GIAO-AI-CAD.md`, `TOM-TAT-TOAN-BO-CUOC-TRO-CHUYEN.md`: bàn giao ngữ cảnh dự án
 - `.mcp.json.example`: mẫu cấu hình MCP cho Claude Code
 
-Không có file DWG trong repo. AI không tự lưu bản vẽ: nhớ Ctrl+S.
+Không có file DWG trong dự án này. Chỉ báo DWG đã lưu sau khi kiểm tra file; việc lưu đè bản gốc cần được phép và không được vượt quyết định từ chối lưu.
+
+

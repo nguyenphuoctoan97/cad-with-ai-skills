@@ -1,0 +1,9 @@
+# Quy trình bắt đầu trên bản vẽ bãi xe
+
+Khi bắt đầu làm việc trên **mỗi bản vẽ bãi xe** trong dự án này:
+
+1. Đọc `skills/cad-parking-layout/SKILL.md` **đầu tiên**. Đây là skill nền tảng để nhận diện và bố trí các khung `01 SPACE`, `02 SPACE`, `03 SPACE`.
+2. Đọc `BAN-GIAO-AI-CAD.md` để biết bản vẽ, các quyết định của chủ dự án và trạng thái lưu; kiểm tra lại DWG đang mở qua MCP. Đọc `TOM-TAT-TOAN-BO-CUOC-TRO-CHUYEN.md` nếu cần bối cảnh.
+3. Rà và hoàn thiện khung chỗ đỗ xe theo skill đầu tiên trước khi dùng `skills/cad-camera-layout/SKILL.md` để bố trí camera trên các cụm ô đó.
+4. Với bản vẽ khác, giữ quy trình nhưng kiểm tra lại block, layer, kích thước, hướng và ngoại lệ của chính bản vẽ đó. Không sao chép tọa độ hoặc số lượng của DWG DRC607 sang bản vẽ khác.
+5. Luôn phân biệt thao tác trong phiên AutoCAD với file DWG đã lưu. Kiểm tra trạng thái lưu trước khi báo hoàn tất.

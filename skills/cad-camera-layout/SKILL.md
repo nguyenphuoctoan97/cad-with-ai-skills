@@ -174,3 +174,5 @@ Ví dụ ảnh chủ dự án: ba 01 SPACE phía trên + 02 SPACE phía dưới 
 - Lối xe rộng 7600 (hoặc ~7300) giữa hai khung đối diện: tim camera đặt ở GIỮA lối, cách mép khung 3800 (không phải 3000).
 - Hai bên đối xứng thì dùng 1 camera 6 ô tại tim lối, căn giữa theo nhịp khung dài hơn (thay cho 3 ô + 2 ô cũ).
 - Phát hiện: cặp khung đối diện có (mép ± 3000) lệch 300–3500 và chồng nhau dọc lối.
+- Camera 1 mặt (3 ô, 2 ô) trên lối rộng 7600 cũng phải đặt trên trục tim lối (cách mép khung 3800), cùng trục với camera 6 ô. Không để ở 3000 như lối 6000.
+- Cách làm: dời ngang camera 1 mặt từ trục cũ (mép+3000) sang trục tim lối; giữ nguyên hướng quay và vị trí dọc lối.

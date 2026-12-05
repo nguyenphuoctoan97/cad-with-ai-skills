@@ -1,16 +1,41 @@
 ---
 name: cad-parking-layout
-description: Đọc và bố trí block 01/02/03 SPACE cho bãi xe tầng hầm AutoCAD theo mẫu dự án, kiểm tra hình học và báo trạng thái lưu DWG.
+description: Bố trí và rà soát block khung 01/02/03 SPACE trên mặt bằng bãi đỗ xe AutoCAD theo mẫu đã được chủ dự án duyệt.
 ---
 
-# Bố trí SPACE trong bản vẽ bãi xe
+# Bố trí khung chỗ đỗ xe
 
-Đọc `../../BAN-GIAO-AI-CAD.md` để biết DWG và trạng thái; đọc `../../TOM-TAT-TOAN-BO-CUOC-TRO-CHUYEN.md` khi cần bối cảnh; xem ảnh trong `../../tham-khao/vi-du/` khi cần mẫu hình ảnh.
+Đọc `../../BAN-GIAO-AI-CAD.md` để biết đường dẫn DWG và trạng thái lưu. Xem bốn ảnh mẫu khung SPACE trong `../../tham-khao/vi-du/` trước khi bố trí. Tệp `../../TOM-TAT-TOAN-BO-CUOC-TRO-CHUYEN.md` ghi bối cảnh và các quyết định của chủ dự án. Quy tắc camera nằm ở skill khác, không áp dụng cho khung SPACE.
 
-1. Xác nhận đúng DWG đang mở, Bridge/MCP hoạt động, đơn vị, layer và block mẫu. Không dùng ảnh chụp để đo tọa độ.
-2. Nhận diện cụm một, hai hoặc ba ô đỗ từ hình học và ký hiệu đỗ xe; đặt block chuẩn `01/02/03 SPACE`, xoay theo dãy, ký hiệu xanh ở mép phía lối xe. Tránh chồng khung và vùng không phải ô đỗ.
-3. Ô xe lăn dùng `01 SPACE` rộng 2,6 m ở giữa ô. Hai ô dọc cạnh khu trả khách giữ khung sâu 5 m như chủ dự án đã quyết định.
-4. Trước khi nhân rộng, kiểm tra vùng mẫu hoặc dùng mẫu đã được chủ dự án duyệt. Rà toàn bản vẽ bằng đối chiếu số space của block với số ký hiệu đỗ xe bên trong.
-5. Báo số lượng trước/sau, vùng còn thiếu, ngoại lệ, ảnh kiểm tra và trạng thái lưu DWG. Việc đã sửa trong phiên AutoCAD không đồng nghĩa đã lưu vào file.
+## Kết quả cần tạo
 
-Ảnh camera thuộc ngữ cảnh bố trí camera riêng; không áp quy tắc camera cho khung `SPACE`. Khi cần thao tác CAD, dùng công cụ MCP thực tế đang có; tra `skills_search`/`skill_get` của bộ cài nếu xuất hiện. Không giả định công cụ hoặc kết nối tồn tại chỉ vì tài liệu nói có.
+Mỗi cụm đỗ xe hợp lệ được bao bởi một khung đỏ có nhãn trắng `01 SPACE`, `02 SPACE` hoặc `03 SPACE`. Số ký hiệu tròn xanh trên mép phía lối xe bằng số chỗ đỗ trong khung. Dùng block/layer/kiểu chữ/màu/tỷ lệ đã có trong DWG làm chuẩn; không dựng mẫu mới theo ảnh nếu có thể sao chép block hiện hữu.
+
+## Khảo sát trước khi đặt block
+
+1. Xác nhận AutoCAD và MCP đang kết nối với đúng DWG, đúng Model Space; đọc đơn vị, layer, block definition/reference liên quan. Chụp hoặc xem vùng làm việc.
+2. Kiểm kê các khung đã tồn tại để tránh đặt trùng. Xác định các dãy chỗ đỗ dựa trên đường phân ô, ký hiệu xanh, lối xe, tường/cột và ranh chức năng. Ảnh chỉ thể hiện quy ước; tọa độ và kích thước phải lấy từ CAD.
+3. Xác định phía lối xe và trục dãy. Với dãy nghiêng, dùng góc thực của đường phân ô để xoay block. Với dãy đối diện nhau, mỗi bên có mép đặt ký hiệu xanh riêng.
+
+## Chọn khung và đặt
+
+1. Một ô riêng lẻ dùng `01 SPACE`; hai ô liên tiếp dùng `02 SPACE`; ba ô liên tiếp dùng `03 SPACE`. Chỉ gộp các ô cùng dãy, cùng hướng và liền nhau theo mẫu. Không gộp qua cột, tường, khe chức năng hoặc chỗ ngắt dãy.
+2. Chọn block mẫu đúng số space, tính điểm chèn/góc xoay từ hình học CAD, rồi đặt khung ôm đúng cụm. Đảm bảo nhãn đọc được và ký hiệu xanh nằm ở mép giáp lối xe, tương ứng từng ô. Cần nhìn cả block trước/sau chỗ ngắt dãy để tránh chồng hoặc bỏ sót.
+3. Ô xe lăn rộng: chủ dự án yêu cầu `01 SPACE` rộng chuẩn 2,6 m, đặt giữa ô; không kéo rộng khung theo toàn bộ bề rộng ô. Hai ô dọc cạnh khu trả khách: giữ khung chuẩn sâu 5 m dù vượt ranh ô ngắn.
+4. Không suy một ký hiệu xanh đơn lẻ là một ô đỗ nếu không có đường ô phù hợp. Ký hiệu tại khoảng `(92589.1195, -15446.7266)` cạnh góc phòng đã được loại trừ trong lần rà trước.
+
+## Rà và báo cáo
+
+- Sau mỗi vùng, kiểm tra số block, số space, hình bao, góc xoay, vị trí nhãn và ký hiệu xanh. Mỗi block mới phải chứa đúng số ký hiệu đỗ xe theo nhãn; không có block chồng nhau hoặc phủ vùng không phải ô đỗ.
+- Rà toàn mặt bằng theo dãy để tìm vùng còn thiếu và các ô đặc biệt. Dùng ảnh/vùng nhìn CAD để người dùng kiểm tra các trường hợp đại diện.
+- Ghi số lượng trước/sau và ngoại lệ. Lần trước **đã báo cáo** thêm 411 block (74 `01`, 98 `02`, 239 `03`), tổng 554 khung trên E-SEC; phải đếm lại trong bản vẽ hiện tại, vì chưa xác nhận DWG đã được lưu.
+- Tách rõ: thao tác đã áp dụng trong phiên AutoCAD, kiểm tra đã chạy, và DWG đã ghi xuống đĩa. Không tuyên bố hoàn tất trên file nếu chưa xác minh lưu thành công.
+
+## Ảnh mẫu đã được duyệt
+
+- `ca3e68ec-22a0-409e-b22a-e3380d38d72a.png`: một dãy có ví dụ `01`, `02`, `03 SPACE`, vị trí ký hiệu xanh ở cạnh lối xe.
+- `72c9f919-c103-4c3c-a747-aab7ff4ee70d.png`: hai `01 SPACE` sát vùng xe lăn.
+- `9b9ffaa5-9cea-4385-8a63-d03672304818.png`: hai khung `01 SPACE` tại khu ô xe lăn rộng.
+- `3f4adfb2-b750-4bd2-811e-c15415251e67.png`: hai cụm `03 SPACE` liền dãy, ba ký hiệu xanh mỗi cụm.
+
+Nếu bộ MCP hiện có `skills_search`/`skill_get`, tra công cụ thao tác block phù hợp. Tên và khả năng công cụ phải kiểm tra trong phiên đang làm. Không dùng lưu gián tiếp để vượt một quyết định từ chối lưu đè DWG gốc.
