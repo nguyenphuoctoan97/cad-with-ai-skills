@@ -187,3 +187,11 @@ Ví dụ ảnh chủ dự án: ba 01 SPACE phía trên + 02 SPACE phía dưới 
 - Cẩn thận dương tính giả: camera của lối vuông góc có thể nằm gần một line ngang chỉ vì trùng vị trí. Kiểm tra camera có phục vụ khung thuộc line đó (khung cùng phương, camera hướng về khung) rồi mới dời.
 - Line vẽ lệch (nghiêng vài chục mm hoặc 100 mm so với khung) cần báo chủ dự án sửa line trước khi căn camera vào.
 - Số liệu đọc từ CAD, không đo trên ảnh chụp. Dữ liệu từ lần quét trước có thể cũ sau khi dời camera: quét lại trước khi kết luận.
+
+## Cách xác định line xanh: đo bề rộng lane giữa hai ô đối diện (chủ dự án xác nhận)
+- Muốn biết line xanh nằm đâu, **đo khoảng cách giữa hai mép khung đối diện nhau qua lane** (mép phía lối xe của hai dãy ô). Đó là bề rộng lane thật; không giả định luôn 6000.
+- Line xanh = **trung điểm** của khoảng đó: mỗi bên cách mép khung bằng một nửa bề rộng lane (6000 → 3000; 7600 → 3800; 7300 → 3650; ...).
+- Camera đặt trên line xanh này để các mặt của camera 2 mặt quét **cân đối** hai phía (cùng khoảng cách tới hai dãy ô).
+- Quy trình đo từ CAD: lấy hình chữ nhật thật của khung (vị trí + góc xoay + bbox cục bộ), xác định phía lối xe bằng đèn C-PRKG, rồi với mỗi cặp khung đối diện chồng nhau dọc lane: `rộng = |mép phía này − mép phía kia|`, `tim = (mép1 + mép2) / 2`.
+- Lane chỉ có khung một phía: giữ tim của đoạn lane liền kề đã đo (cùng đường). Không có đoạn đo nào để tham chiếu thì hỏi chủ dự án, không mặc định 3000.
+- Sau khi xác định, kiểm line xanh chủ dự án kẻ có trùng tim đo được không (lệch > 8 mm thì báo); camera sai trục thì dời vuông góc với line.
