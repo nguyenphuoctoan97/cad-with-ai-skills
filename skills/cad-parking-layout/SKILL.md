@@ -7,6 +7,8 @@ description: Bố trí và rà soát block khung 01/02/03 SPACE trên mặt bằ
 
 Đọc `../../BAN-GIAO-AI-CAD.md` để biết đường dẫn DWG và trạng thái lưu. Xem bốn ảnh mẫu khung SPACE trong `../../tham-khao/vi-du/` trước khi bố trí. Tệp `../../TOM-TAT-TOAN-BO-CUOC-TRO-CHUYEN.md` ghi bối cảnh và các quyết định của chủ dự án. Quy tắc camera nằm ở skill khác, không áp dụng cho khung SPACE.
 
+> **Bắt buộc đọc thêm:** `BAI-HOC-HAM-2.md` (cùng thư mục) — công thức khung 0°/90°/xiên, các lỗi đã gặp ở hầm 2 và quy trình kiểm tra. Đọc trước khi dựng hàng loạt.
+
 ## Kết quả cần tạo
 
 Mỗi cụm đỗ xe hợp lệ được bao bởi một khung đỏ có nhãn trắng `01 SPACE`, `02 SPACE` hoặc `03 SPACE`. Số ký hiệu tròn xanh trên mép phía lối xe bằng số chỗ đỗ trong khung. Dùng block/layer/kiểu chữ/màu/tỷ lệ đã có trong DWG làm chuẩn; không dựng mẫu mới theo ảnh nếu có thể sao chép block hiện hữu.

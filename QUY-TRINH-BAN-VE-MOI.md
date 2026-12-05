@@ -69,3 +69,8 @@ Bản tóm tắt cho AI/người mới. Chi tiết từng ca: `skills/cad-parkin
 - Quét toàn bộ block, kiểm mỗi khung nằm trong tầm một camera (dung sai ≤ 400 mm), kiểm camera trùng (cùng loại, cách < 400–1500 mm), tính tổng chi phí theo loại × giá.
 - Người dùng hay tự đặt/sửa tay camera trong lúc làm: luôn quét lại trước khi đặt thêm.
 - Báo rõ ba việc tách biệt: đã thao tác, đã kiểm tra, đã lưu.
+
+
+## Lưu ý khi dựng khung SPACE hàng loạt
+
+Đọc `skills/cad-parking-layout/BAI-HOC-HAM-2.md` trước: xác định vùng làm việc, bind/explode xref hoặc chụp ảnh để biết phía ô đỗ, không đoán, và chạy đủ bước kiểm tra độ phủ sau mỗi lần sửa hàng loạt.
