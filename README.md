@@ -7,6 +7,7 @@ Với mỗi bản vẽ bãi xe, đọc **[skill 01/02/03 SPACE](skills/cad-parki
 
 Bộ skill và tài liệu để dạy AI (Claude Code + MCP `mcp-ai-cad-revit`) bố trí khung ô đỗ xe `01/02/03 SPACE` và camera 2/3/6 ô trong AutoCAD.
 
+- **Bản vẽ mới (chưa có gì):** [QUY-TRINH-BAN-VE-MOI.md](QUY-TRINH-BAN-VE-MOI.md)
 - **Cài add-in và nối AI:** xem [HUONG-DAN-CAI-ADDIN.md](HUONG-DAN-CAI-ADDIN.md)
 - `skills/cad-parking-layout/SKILL.md`: quy tắc đặt khung ô đỗ xe
 - `skills/cad-camera-layout/SKILL.md`: quy tắc camera (ưu tiên 6 ô, lối 7600 tim 3800, gộp 2 ô thành 3 ô...)
