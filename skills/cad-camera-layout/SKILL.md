@@ -176,3 +176,14 @@ Ví dụ ảnh chủ dự án: ba 01 SPACE phía trên + 02 SPACE phía dưới 
 - Phát hiện: cặp khung đối diện có (mép ± 3000) lệch 300–3500 và chồng nhau dọc lối.
 - Camera 1 mặt (3 ô, 2 ô) trên lối rộng 7600 cũng phải đặt trên trục tim lối (cách mép khung 3800), cùng trục với camera 6 ô. Không để ở 3000 như lối 6000.
 - Cách làm: dời ngang camera 1 mặt từ trục cũ (mép+3000) sang trục tim lối; giữ nguyên hướng quay và vị trí dọc lối.
+
+## Line tim đường (xanh lá) = trục đặt camera (chủ dự án xác nhận)
+- Chủ dự án kẻ tim các tuyến đường giao thông bằng line màu xanh lá (ACI 3) trên layer `C-PRKG` hoặc `E-SEC`. Đó là trục đặt camera: tim camera nằm trên line, dọc theo trung điểm lối.
+- Khi bản vẽ có line xanh lá, đọc chúng trước (`cad_list_entities` type Line, `cad_get_entity` để xem màu) và dùng làm trục. Không tự suy trục từ khung nữa.
+- Rà soát một line: lấy các khung SPACE cùng phương, có (mép khung ± 3000) trùng line và chồng nhau dọc theo line.
+  - Lệch 0: lối 6000, camera cách mép 3000.
+  - Lệch ±800 (hoặc ±650/±250): lối rộng; camera phải dời vào đúng line. Camera 1 mặt cũng vậy.
+- Tìm camera lệch line: camera 1 mặt/2 mặt có tọa độ ngang (lối dọc) hoặc dọc (lối ngang) khác line quá ~8 mm thì dời bằng `cad_move_entities`, chỉ theo phương vuông góc với line.
+- Cẩn thận dương tính giả: camera của lối vuông góc có thể nằm gần một line ngang chỉ vì trùng vị trí. Kiểm tra camera có phục vụ khung thuộc line đó (khung cùng phương, camera hướng về khung) rồi mới dời.
+- Line vẽ lệch (nghiêng vài chục mm hoặc 100 mm so với khung) cần báo chủ dự án sửa line trước khi căn camera vào.
+- Số liệu đọc từ CAD, không đo trên ảnh chụp. Dữ liệu từ lần quét trước có thể cũ sau khi dời camera: quét lại trước khi kết luận.
