@@ -1,6 +1,6 @@
 # Hướng dẫn cài add-in "Kho Revit - MCP AI" cho AutoCAD và cho AI nối vào CAD
 
-Add-in này mở một cổng cục bộ (AutoCAD 48885, chỉ nghe 127.0.0.1) để AI (Claude, Codex, Gemini qua agy...) điều khiển AutoCAD/Revit qua MCP. Bộ cài do tác giả add-in cung cấp, không nằm trong repo này: hỏi người chia sẻ lấy file cài đặt. Chi tiết đầy đủ xem `tham-khao/HUONG-DAN-MCP.html`.
+Add-in này mở một cổng cục bộ (AutoCAD 48885, chỉ nghe 127.0.0.1) để AI (Claude, Codex, Gemini qua agy...) điều khiển AutoCAD/Revit qua MCP. Bộ cài do Kho Revit cung cấp, không nằm trong repo này. Tải/mua tại trang chính thức: https://khorevit.com/product/addin-mcp-ai-cad-revit-2-0-ket-noi-qua-chat-tren-may-tinh/ (file cài dạng `MCP-Ai-Cad-Revit-Setup-2.1.0.exe`; chỉ chạy file tải từ trang này). Chi tiết đầy đủ xem `tham-khao/HUONG-DAN-MCP.html`.
 
 ## 1. Cài add-in vào AutoCAD
 1. Đóng AutoCAD, chạy file cài `MCP Ai Cad - Revit` (bộ cài tự cài Node.js qua winget nếu thiếu; lỗi thì cài Node.js LTS từ nodejs.org).
