@@ -1,6 +1,10 @@
 # CAD WITH AI — Bố trí ô đỗ xe và camera trong AutoCAD bằng AI
 
 
+## Bản vẽ mới (chưa có gì)
+
+Xem tóm tắt từng bước: [QUY-TRINH-BAN-VE-MOI.md](QUY-TRINH-BAN-VE-MOI.md).
+
 ## Thứ tự làm việc
 
 Với mỗi bản vẽ bãi xe, đọc **[skill 01/02/03 SPACE](skills/cad-parking-layout/SKILL.md) đầu tiên** và làm/rà khung chỗ đỗ xe trước khi bố trí camera. Quy trình cho AI nằm trong [AGENTS.md](AGENTS.md).
