@@ -200,3 +200,11 @@ Ví dụ ảnh chủ dự án: ba 01 SPACE phía trên + 02 SPACE phía dưới 
 - Ví dụ lối ngang 6000 (chủ dự án minh họa): hai dãy 03 SPACE đối diện (trên và dưới) cách nhau 6000 giữa hai mép đỏ phía lối xe. Line xanh nằm ngang ở giữa, cách mỗi mép 3000. Camera 6 ô (xanh dương) và camera 3 ô (cyan) đều đặt đúng trên line này; tia vàng đi từ camera tới hai góc đầu cuối của mỗi dải 3 ô. Cách xác định line: đo mép đỏ trên → mép đỏ dưới = 6000, lấy trung điểm.
 - Ví dụ lối dọc 7600 với các 01 SPACE hai phía (chủ dự án minh họa): đo 7600 giữa mép khung 01 bên phải và mép khung bên trái, line xanh dọc ở trung điểm (cách mỗi mép 3800). Camera 6 ô (xanh dương) và các camera 2 ô (lime) đều nằm trên line, quay mặt về khung.
 - **Quy trình chuẩn của chủ dự án để có line xanh: dim khoảng cách lane (giữa hai mép đối diện), rồi vẽ line xanh tại trung điểm lane.** Khi vẽ line bằng MCP, tính trung điểm từ hình học CAD (không từ ảnh), vẽ line ACI 3 trên layer `C-PRKG`, và dim để người dùng kiểm.
+
+## Lane đầu dốc / lối xiên (bài học hầm 2 DRC607)
+
+- Không nối thẳng một đường xiên cắt chéo qua ô đỗ để làm line xanh. Đoạn lane xiên (dốc) chỉ bắt đầu từ chỗ lối đi hết ô đỗ.
+- Cách vẽ đúng (chủ dự án duyệt): từ line ngang ở đáy lane, kẻ **đoạn đứng ở trung điểm lane** (đo khoảng cách giữa hai cạnh đối nhau, ví dụ 6000 thì 3000 mỗi bên) lên tới đường tường đầu dốc; từ đó rẽ **xiên 60°** (cùng góc với dãy khung xiên) lên line ngang phía trên. Hai điểm giao với đường thẳng là điểm giao nhau, dừng tại đó.
+- Line cùng trục nối với nhau và dừng ở điểm giao với lane vuông góc (kéo tối đa ~15000, cắt phần thừa tối đa ~4000); không bắc qua khoảng trống lớn (lõi thang, kỹ thuật).
+- Lane một phía không đo được bề rộng thì tạm đặt cách cạnh đèn 3000 (giả định 6000), ghi rõ cho chủ dự án kiểm tra.
+- Điểm rẽ của 3 lối xiên còn lại lấy theo cùng độ dốc và cao độ với lối đã duyệt; đối chiếu bằng hình với mặt bằng.
