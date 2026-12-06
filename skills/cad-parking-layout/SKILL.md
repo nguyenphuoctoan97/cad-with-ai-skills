@@ -41,3 +41,10 @@ Mỗi cụm đỗ xe hợp lệ được bao bởi một khung đỏ có nhãn t
 - `3f4adfb2-b750-4bd2-811e-c15415251e67.png`: hai cụm `03 SPACE` liền dãy, ba ký hiệu xanh mỗi cụm.
 
 Nếu bộ MCP hiện có `skills_search`/`skill_get`, tra công cụ thao tác block phù hợp. Tên và khả năng công cụ phải kiểm tra trong phiên đang làm. Không dùng lưu gián tiếp để vượt một quyết định từ chối lưu đè DWG gốc.
+
+## Khung ô khuyết tật `01 SPACE KT` (hầm 1 DRC607, do chủ dự án tạo)
+
+- Ô khuyết tật rộng **3600 mm** (gồm dải xám lối xuống xe ~1000 mm), sâu 5000; khung `01 SPACE` thường chỉ rộng 2600.
+- Chủ dự án đã tạo block **`01 SPACE KT`** (đo lại từ extents của handle `1A687F`: rộng 3600 × sâu 5000, màu đỏ, layer `C-PRKG`, đặt xoay 60° ở tuyến xiên trái hầm 1). Dùng block này cho mọi ô có biểu tượng xe lăn, không dùng `01 SPACE` 2600.
+- Khi tính độ phủ camera, khung KT rộng hơn 1000 mm nên đo khoảng cách theo tâm khung KT; không dựng lại khung 01 cho ô khuyết tật.
+- Điểm chèn và hướng dải xám lấy từ khung mẫu đã đặt tay, đừng đoán.
