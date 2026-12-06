@@ -208,3 +208,12 @@ Ví dụ ảnh chủ dự án: ba 01 SPACE phía trên + 02 SPACE phía dưới 
 - Line cùng trục nối với nhau và dừng ở điểm giao với lane vuông góc (kéo tối đa ~15000, cắt phần thừa tối đa ~4000); không bắc qua khoảng trống lớn (lõi thang, kỹ thuật).
 - Lane một phía không đo được bề rộng thì tạm đặt cách cạnh đèn 3000 (giả định 6000), ghi rõ cho chủ dự án kiểm tra.
 - Điểm rẽ của 3 lối xiên còn lại lấy theo cùng độ dốc và cao độ với lối đã duyệt; đối chiếu bằng hình với mặt bằng.
+
+## Đặt camera hàng loạt bằng cad_draw_entities (đã kiểm chứng ở hầm 2 DRC607)
+
+Có thể đặt camera hàng loạt (≤100/lần) bằng `cad_draw_entities` type `block` nếu truyền **đúng tỷ lệ** và tính điểm chèn theo công thức; đừng truyền scale=1 (sai tỷ lệ). Phải kiểm bằng `cad_get_entity` (extents) trước khi chạy hàng loạt.
+- Tỷ lệ block trong bản vẽ này: `cmr 6dtt` và `cmr 2 dtt` = 2.8283215, `cmr 3 dtt` = 2.81769 (đo bằng cách so extents với bản mẫu; dự án khác phải đo lại).
+- Mỗi block có điểm chèn rất xa hình học, nên điểm chèn = tâm đích − R(rot)·(tâm local). Tâm local lấy từ một camera mẫu: local = R(−rot_mẫu)·(tâm_mẫu − điểm_chèn_mẫu).
+- Mẫu quay xuống (rot 180 với 6/3 ô, 359.95 với 2 ô; thân 2 ô lệch 0.05° là bình thường). Quay mặt: lên +180°, trái −90°, phải +90° so với rot mẫu.
+- Thuật toán gom: với mỗi line xanh, gắn khung có cạnh đèn cách line 2400–4300; camera 6 ô trước (tâm khoảng bao khung hai phía, tầm ±(3800+400), cần cả hai phía), phần dư gom về camera 3 ô (≤3 chỗ, ≤7900) rồi 2 ô. Khung xiên 60°/300°: camera 3 ô xoay cùng góc, tâm cách cạnh đèn 3000.
+- Kết quả hầm 2: 210 camera 6, 81 camera 3 (kể cả 14 xiên), 79 camera 2, đã khớp bộ đếm `cad_count_block_references`.
