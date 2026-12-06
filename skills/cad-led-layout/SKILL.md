@@ -34,7 +34,15 @@ Làm sau khi khung SPACE và camera đã xong. Cần line xanh (ACI 3, layer `C-
 - Dùng script để dựng danh sách, rồi cad_draw_entities (tối đa 500 đối tượng một lần). Xóa bằng cad_delete_entities theo handle.
 - Đừng ZOOM bằng lisp có dấu nháy '(x y): dùng (list x y) để khỏi kẹt dòng lệnh.
 
+## Hai cửa vào (nhiều gốc BFS)
+- Luồng vào hầm có thể có nhiều cửa. Mỗi cửa là một gốc BFS; duyệt đa nguồn, mỗi nút lấy nhánh dẫn về cửa gần nhất.
+- Nhánh dẫn về cửa là nhánh bảng "nhánh cụt chỉ mặt hướng ramp" giữ lại. Khi thêm cửa, nhánh này đổi ở một số nút chữ T: xóa mặt cũ, thêm mặt mới (cặp ±392 và ngã tư không đổi).
+- Hầm 1 có hai cửa vào: trạm 1 (nút (112379,-54747)) và trạm 2 (nút (433179,-38348), đám mây x 431..444k). Đám mây x 122..142k, y -64..-76k là dốc xuống hầm 2, không phải cửa vào.
+- Đã sửa hầm 1 theo hai cửa: bỏ 3 mặt (375779,-87347), (294479,-5547), (433179,-54597); thêm 2 mặt (294479,-38348), (294479,-54597), cách nút 4800 hướng đông.
+- Hầm 2 có hai dốc ("trạm 1" phía tây x 128..152k và "trạm 2" phía đông x 397..422k) cùng làn y=-71147. Xe từ hầm 1 xuống: dốc tây ra ở đầu đông, dốc đông ra ở đầu tây. Gốc là đầu làn xanh chạm ra khỏi dốc: (144574,-71147) và (398764,-71147). Đầu còn lại là lối lên hầm 1, không tính cửa vào.
+- Khi chủ dự án chỉnh khoảng hở làn xanh hoặc nối/cắt nhánh, phải dựng lại danh sách nút rồi so với block đang có (đọc ssget "X" INSERT layer THIET BI vào file), chỉ xóa/thêm phần chênh.
+- Xe VN đi bên tay phải nhưng LED vẫn đặt giữa tim đường (đường xanh), không dịch sang làn.
+- Hầm 2: chỉ có ngã ba (không ngã tư) nên chỉ dùng `LAYER 2-2` (hệ số 1.1989, cùng offset như hầm 1). Hai nút lệch 160 mm gộp một nút. Nhánh cụt ngắn hơn 40 m không có LED, trừ nhánh dẫn về cửa. Kết quả hầm 2: 76 LED kèm 76 mũi tên.
+
 ## Việc còn lại
-- Áp dụng cho hầm 2 sau khi hầm 1 được duyệt hoàn toàn (cần mặt bằng, ramp và line xanh của hầm 2).
-- Chưa có block LED 2 hướng riêng ngoài `LAYER 2-2`; xác nhận tên khi sang hầm 2.
 - Nhớ nhắc Ctrl+S, plugin không lưu file.
