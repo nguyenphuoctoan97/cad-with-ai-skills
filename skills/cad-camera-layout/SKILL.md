@@ -231,3 +231,5 @@ Có thể đặt camera hàng loạt (≤100/lần) bằng `cad_draw_entities` t
 - Phép quét hình học cho khung xiên 01 cách nhau ~4500 sẽ báo "chưa phủ" dù camera ba chỗ đã đặt đúng; đó là sai lệch của phép kiểm, cần xem hình.
 
 - **Sửa lại (chủ dự án, hầm 1 DRC607, ưu tiên 6 → 3 → 2):** tuyến xiên có **2 chỗ 01 kề nhau** cũng dùng camera 3 ô `cmr 3 dtt` (không dùng 2 ô); camera 3 ô giữ cùng tâm với camera 2 ô cũ (tâm cách mép đèn 3000, giữa nhóm), xoay = góc camera 2 ô − 359.94758 + 180, scale 2.81769. Chỉ nhóm **1 chỗ lẻ** mới dùng camera 2 ô. Quy tắc này thay cho dòng "nhóm 1–2 chỗ dùng camera 2 ô" phía trên đối với cặp 2 chỗ.
+
+- **Sửa (chủ dự án, hầm 1 DRC607): tuyến xiên khung 01 cách nhau ~4100–5400 (tâm–tâm), nên một camera 3 ô chỉ phủ tối đa 2 khung** (3 khung có span ~8900 > tầm ~7600 → bị coi là SAI). Quy tắc gom: đi từ đầu 02; `02 + 01` kề = 1 cam3 (span ≤ 8200); các 01 còn lại ghép **từng cặp** = cam3; dư 1 khung lẻ = cam2. Sáu khung 01 = 3 cam3 (2+2+2), không còn 3+3. Tâm camera = tâm nhóm khung + 4320 mm theo pháp tuyến về phía line xanh (cách mép đèn 3000), xoay cùng góc cũ của tuyến.
