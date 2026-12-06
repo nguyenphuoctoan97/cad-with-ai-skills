@@ -22,6 +22,14 @@ Người dùng xuống bằng thang máy rồi nhập biển số tại kiosk đ
 - Cụm tâm khoảng (87301,-56561), (278206,-57157) và (452296,-56209): 2 kiosk mỗi cụm.
 - Ngoài ra có 1 kiosk lẻ ở (-90420,-32630) quay 0 ngoài các cụm, chưa xác định mục đích.
 
+## Hầm 2 (đã làm xong, 10 kiosk ở 7 cụm)
+- Hầm 2 có 7 cụm thang máy cùng vị trí với hầm 1 (xref khác nhưng thang trùng tọa độ), nên dùng đúng vị trí kiosk đã chỉnh tay ở hầm 1.
+- Cụm tâm khoảng (87301,-56561), (278206,-57157), (452296,-56209): 2 kiosk mỗi cụm. Cụm tâm khoảng (521,6), (175645,341), (385238,1741), (530930,630): 1 kiosk mỗi cụm.
+- Cách làm: hầm 2 chỉ có một kiosk mẫu người dùng dán sẵn (ở tọa độ xa). Sao chép mẫu đó (cad_copy_entities, vector = tâm đích trừ tâm mẫu), rồi xoay quanh tâm đích bằng cad_rotate_entities (cụm thẳng 270°: +180°; cụm nghiêng 30°: -59.92°; cụm nghiêng 330°: +240.2°). Tâm kiosk lấy từ khung bao, không phải điểm chèn.
+- Tâm đích hầm 1/hầm 2 (khung bao): (3725,-1646) rot 29.93; (176696,-4076) rot 330.05; (83049,-58370) rot 269.85; (92114,-53499) rot 89.85; (273049,-58370) rot 269.85; (282114,-53499) rot 89.85; (447055,-53499) rot 269.85; (456098,-58374) rot 89.85; (389752,-1535) rot 29.93; (530441,-4071) rot 330.05.
+- Đã xem ảnh từng cụm hầm 2: kiosk nằm ngoài thang và tường. Kiosk mẫu còn lại ở tọa độ xa do người dùng dán, không xóa.
+- ZOOM W đôi khi chụp trước khi khung nhìn cập nhật: dùng ZOOM C với (list x y) rồi chờ 2 giây trước khi chụp ảnh.
+
 ## Bài học
 - LỖI ĐÃ GẶP: sao chép theo vector giữa các khung chữ nhật làm kiosk đè lên thang ở các cụm nghiêng (khung không khít cụm). Cụm thẳng thì tịnh tiến đúng.
 - Sau khi đặt phải zoom từng cụm (ZOOM W, rồi chụp ảnh), xem có đè không; chủ dự án chỉnh tay xong thì lấy vị trí đó làm mẫu cho cụm cùng loại.
