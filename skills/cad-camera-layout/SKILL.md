@@ -217,3 +217,4 @@ Có thể đặt camera hàng loạt (≤100/lần) bằng `cad_draw_entities` t
 - Mẫu quay xuống (rot 180 với 6/3 ô, 359.95 với 2 ô; thân 2 ô lệch 0.05° là bình thường). Quay mặt: lên +180°, trái −90°, phải +90° so với rot mẫu.
 - Thuật toán gom: với mỗi line xanh, gắn khung có cạnh đèn cách line 2400–4300; camera 6 ô trước (tâm khoảng bao khung hai phía, tầm ±(3800+400), cần cả hai phía), phần dư gom về camera 3 ô (≤3 chỗ, ≤7900) rồi 2 ô. Khung xiên 60°/300°: camera 3 ô xoay cùng góc, tâm cách cạnh đèn 3000.
 - Kết quả hầm 2: 210 camera 6, 81 camera 3 (kể cả 14 xiên), 79 camera 2, đã khớp bộ đếm `cad_count_block_references`.
+- **Sửa (chủ dự án, tuyến xiên hầm 2):** tuyến xiên cũng theo loại camera theo số chỗ: nhóm 1–2 chỗ (một 02 hoặc một 01) dùng camera 2 ô `cmr 2 dtt` xoay cùng góc; chỉ nhóm đủ 3 chỗ (02 + 01 kề) mới dùng camera 3 ô. Không mặc định camera 3 ô cho cả dãy xiên.
