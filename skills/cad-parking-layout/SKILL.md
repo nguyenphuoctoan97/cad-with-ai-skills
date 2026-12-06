@@ -48,3 +48,10 @@ Nếu bộ MCP hiện có `skills_search`/`skill_get`, tra công cụ thao tác 
 - Chủ dự án đã tạo block **`01 SPACE KT`** (đo lại từ extents của handle `1A687F`: rộng 3600 × sâu 5000, màu đỏ, layer `C-PRKG`, đặt xoay 60° ở tuyến xiên trái hầm 1). Dùng block này cho mọi ô có biểu tượng xe lăn, không dùng `01 SPACE` 2600.
 - Khi tính độ phủ camera, khung KT rộng hơn 1000 mm nên đo khoảng cách theo tâm khung KT; không dựng lại khung 01 cho ô khuyết tật.
 - Điểm chèn và hướng dải xám lấy từ khung mẫu đã đặt tay, đừng đoán.
+
+### Quy tắc đặt `01 SPACE KT` (rút từ mẫu chủ dự án đặt tay, hầm 1 DRC607)
+
+- Tâm khung KT **trùng tâm khung `01 SPACE` cũ** (dải 1000 mm chia đều 2 bên, ±500), cùng góc xoay, cùng chiều sâu 5000. Chỉ rộng hơn: 3600 thay vì 2600.
+- Tâm cục bộ của block KT (tính từ điểm chèn): k = (−102925.593, −12451.857). Điểm chèn = tâm khung − R(góc)·k, scale 1.
+- Ô khuyết tật = block `...3500_Disabled...` trong mặt bằng; tâm khung 01 nằm cách điểm gốc block đó đúng 2500 mm. Đây là cách nhận diện khung 01 cần đổi.
+- Bài học: đừng dùng lệnh xóa theo cửa sổ chọn khi bản vẽ đang zoom ở vùng khác (chọn nhầm đối tượng đang hiển thị); xóa theo handle hoặc theo bộ lọc rõ ràng.
