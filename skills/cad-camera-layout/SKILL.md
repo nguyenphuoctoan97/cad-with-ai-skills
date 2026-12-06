@@ -218,3 +218,9 @@ Có thể đặt camera hàng loạt (≤100/lần) bằng `cad_draw_entities` t
 - Thuật toán gom: với mỗi line xanh, gắn khung có cạnh đèn cách line 2400–4300; camera 6 ô trước (tâm khoảng bao khung hai phía, tầm ±(3800+400), cần cả hai phía), phần dư gom về camera 3 ô (≤3 chỗ, ≤7900) rồi 2 ô. Khung xiên 60°/300°: camera 3 ô xoay cùng góc, tâm cách cạnh đèn 3000.
 - Kết quả hầm 2: 210 camera 6, 81 camera 3 (kể cả 14 xiên), 79 camera 2, đã khớp bộ đếm `cad_count_block_references`.
 - **Sửa (chủ dự án, tuyến xiên hầm 2):** tuyến xiên cũng theo loại camera theo số chỗ: nhóm 1–2 chỗ (một 02 hoặc một 01) dùng camera 2 ô `cmr 2 dtt` xoay cùng góc; chỉ nhóm đủ 3 chỗ (02 + 01 kề) mới dùng camera 3 ô. Không mặc định camera 3 ô cho cả dãy xiên.
+
+## Quét độ phủ camera bằng hình học (hầm 2 DRC607, kết quả 588/588 khung)
+- Lấy toàn bộ block `cmr` và khung SPACE bằng `cad_list_entities`; tâm camera = điểm chèn + R(rot)·local (local tính từ camera mẫu). Hướng quay mặt: f = (cos(rot − rot_mẫu − 90°), sin(...)).
+- Một khung được phủ khi có camera: khoảng cách vuông góc từ tâm camera tới cạnh đèn của khung ∈ [2400, 4300]; camera 3 ô và 2 ô phải quay mặt về khung (f · n < −0.9), camera 6 ô thì không cần; và khung nằm trọn trong tầm dọc lane |u| + nửa bề rộng khung ≤ tầm + 400 (tầm: 6 ô và 3 ô 3800, 2 ô 2550).
+- Phải đạt: 0 khung chưa phủ, 0 khung bị phủ hai lần, 0 cặp camera cùng loại/hướng cách < 1500 mm. Sau mỗi lần sửa camera chạy lại.
+- Nhắc người dùng Ctrl+S; phép quét này chỉ kiểm hình học, vẫn cần chủ dự án xem hình ở các lane một phía (giả định rộng 6000).
