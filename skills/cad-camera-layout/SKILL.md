@@ -251,3 +251,18 @@ Có thể đặt camera hàng loạt (≤100/lần) bằng `cad_draw_entities` t
 - Hụt tầm theo tính toán dưới khoảng 330 mm mà chủ dự án xem ảnh và thấy góc quét đủ thì giữ nguyên, không thêm camera. Chủ dự án duyệt bằng mắt từng vị trí; hình học 4200/2950 là ngưỡng thận trọng hơn thực tế.
 - Kết quả hầm 1: 556 khung, 360 camera (172 cam6, 104 cam3, 84 cam2), không khung nào thiếu camera. Một vị trí tách hai cam2 (thay cam3 18A965 bằng hai cam2 cho KT 1B7C3D và 02 186BEC); năm vị trí còn lại giữ nguyên.
 - Đồng bộ layer: mọi `01 SPACE KT` nằm cùng layer `E-SEC` với 01/02/03 SPACE (khung chủ dự án tự đặt trước đó nằm C-PRKG, đã chuyển).
+
+## Tham khảo: mô phỏng camera theo mặt cắt (block `tham khao`)
+Nguồn: block `tham khao` (layer `C-PRKG`, điểm chèn (0,0), khung bao khoảng x -214065..-148172, y -43440..2536 trong hầm 2) do chủ dự án cung cấp để hiểu hệ thống giám sát chỗ trống đậu xe và đọc biển số. Đây là tài liệu đối chiếu, không dùng làm tọa độ bố trí.
+
+- Ba loại camera, ống kính 3.6 mm, ghi trên tiêu đề từng cột:
+  - Phát hiện 2 chỗ trống (`cmr 2 dtt`): góc H 52.7°, V 30.27°, D 60.23°.
+  - Phát hiện 3 chỗ trống (`cmr 3 dtt`): góc H 101.9°, V 54.1°, D 121°.
+  - Phát hiện 6 chỗ trống (`cmr 6dtt`): góc H 83.7°, V 45.7°, D 99.1°.
+- Hai hàng mô phỏng, lặp hai lần: hàng trên là mặt cắt đứng (camera treo trên trần phía đầu ô, tia nhìn xuống xe), hàng dưới là mặt bằng (cánh quạt phủ các ô).
+  - Camera 2: camera ở phía đầu dãy ô, hai tia riêng cho hai ô liền kề trong dãy 3 xe xếp dọc.
+  - Camera 3: một camera đặt đầu dãy, một cánh quạt rộng phủ cả 3 ô xếp dọc.
+  - Camera 6: camera đặt giữa hai dãy xe đối đầu nhau (mỗi bên 3 ô), hai cánh quạt chéo nhau (hình chữ X) phủ cả 6 ô.
+- Kích thước thể hiện: ô rộng 2400-2500, dài 5000 (xe dài khoảng 4300), nhiều kích thước 2900 trên mặt cắt đứng (cao lắp camera so với sàn).
+- Chú giải thiết bị đi kèm: camera 6/3/2 chỗ trống, bảng LED trong nhà 2 layer (`LAYER 2-2`) và 3 layer (`LED 3 LAYER`), kiosk tìm xe thông minh (`KIOSK - LOCATION CAR`), bảng LED hiển thị chỗ trống ngoài trời, bộ cấp nguồn 220VAC sang 54VDC 120W PoE (`PS 220V 54V 120W`).
+- Ứng dụng: camera nào phủ bao nhiêu ô được quyết định bởi góc H (ngang) và độ cao lắp; khi bố trí phải khớp số ô với loại camera (2/3/6), không gán cam 6 cho dãy ít hơn 6 ô.
