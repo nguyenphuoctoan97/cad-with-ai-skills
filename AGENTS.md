@@ -11,3 +11,5 @@ Khi bắt đầu làm việc trên **mỗi bản vẽ bãi xe** trong dự án n
 6. Sau khi camera xong, đọc `skills/cad-led-layout/SKILL.md` để bố trí LED chỉ hướng tại các nút giao của line xanh.
 
 7. Sau LED, đọc `skills/cad-kiosk-layout/SKILL.md` để đặt kiosk tìm xe cạnh các cụm thang máy.
+
+8. Sau kiosk, đọc `skills/cad-device-naming/SKILL.md` để đặt tên thiết bị theo tủ rack (PLxx-ITC/LED/LEDOUT/KIOSK-yy), xếp nhãn không chồng và tổng hợp số cổng PoE mỗi tủ.

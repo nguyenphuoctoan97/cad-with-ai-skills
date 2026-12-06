@@ -1,0 +1,48 @@
+---
+name: cad-device-naming
+description: Gán tủ rack PoE (vòng 40 m), đặt tên thiết bị PLxx-ITC/LED/LEDOUT/KIOSK-yy, xếp nhãn không chồng, tổng hợp số cổng switch theo tủ, sau khi đã làm camera, LED và kiosk
+---
+
+# Đặt tên thiết bị theo tủ rack và tổng hợp cổng PoE
+
+Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị PoE có tên `PL<tủ>-<loại>-<số>`, nhãn gọn không chồng, và bảng số cổng mỗi tủ.
+
+## 1. Tủ rack và vòng 40 m
+- Block `RACK PLOT` (layer `C-PRKG`) chứa sẵn: vòng tròn bán kính 40000 mm (layer `0`), chữ `LOCAL RACK 6U-D600`, switch 24 port, ODF. Vòng 40 m là phạm vi đường thẳng cho thiết bị PoE (cáp thực đi vòng nên dài hơn, giới hạn 90 đến 100 m).
+- Tâm vòng = điểm chèn trừ (113422, 29031). Điểm chèn của block rất xa hình học, luôn tính bằng tâm vòng, không dùng điểm chèn.
+- Nhãn tên tủ là MText `PARKING LOT 01` (màu vàng, layer `ELV-DAY IBS`, căn giữa-trên), đặt ngay dưới dòng `LOCAL RACK` của tủ: lệch (+5, -863) so với tâm vòng. Sao chép MText mẫu rồi đổi số; không sửa block.
+- Đánh số tủ từ tây sang đông, cùng cột thì từ trên xuống dưới. Tủ 01 là tủ tây-bắc.
+
+## 2. Thiết bị nằm ở đâu
+- Mặt bằng thật (xref) và các bản sao thiết bị (CCTV, ZCU, màn hình...) có thể nằm ở các khung khác nhau lệch hàng trăm mét theo X. Trước khi tính khoảng cách phải biết thiết bị đang nằm trên mặt bằng nào. Người dùng có thể đã đưa thiết bị về mặt bằng thật. Khung màu vàng, đỏ, xanh (layer `Defpoints`) chia các bản sao; thiết bị trong khung người dùng nói "không phải của mình" thì bỏ qua.
+- Muốn biết độ lệch giữa hai bản sao: thử nhiều độ lệch và đếm thiết bị rơi vào vòng của các tủ đã có. Chỉ tin khi có đỉnh rõ ràng; hai tủ cùng phía chưa đủ.
+- Vị trí thiết bị: luôn dùng tâm khung bao (vla-getboundingbox) hoặc hình học thật, không dùng điểm chèn (block base xa hình học).
+- Camera `cmr 2 dtt`, `cmr 3 dtt`, `cmr 6dtt`: khung bao gồm cả vùng quét nên lệch. Dùng khung thân camera (icon) tính từ khung bao cục bộ của các thực thể layer `ME-E-Text-VN` rồi biến đổi theo điểm chèn, tỉ lệ, góc quay và điểm gốc block (hàm của block). Không dùng tâm ba chấm vàng, vì ở các loại khác nhau nó nằm ở các đầu khác nhau.
+- LED (`LAYER 2-2` ngã ba, `LED 3 LAYER` ngã tư): tính cả hai loại. Số LED bằng số mũi tên `MUI TEN HUONG LED`. `FT-COT LED` là LED ngoài trời, tách riêng (`LEDOUT`).
+
+## 3. Quy tắc đặt tên (chủ dự án)
+- Camera: `PL01-ITC-01` (ITC là camera giám sát chỗ trống và nhận diện biển số). LED chỉ hướng: `PL01-LED-01`. LED ngoài trời: `PL05-LEDOUT-01`. Kiosk: `PL01-KIOSK-01`. `PLxx` là tủ, số cuối đánh tịnh tiến 01, 02, 03... trong mỗi tủ.
+- Gán thiết bị cho tủ gần nhất (khoảng cách tâm vòng). Thiết bị ngoài vòng 40 m vẫn gán tủ gần nhất, số tiếp nối sau số cuối của tủ; báo người dùng danh sách các thiết bị đó.
+- Đánh số: từ tây sang đông, cùng cột thì từ trên xuống. Nếu người dùng đã đặt một nhãn mẫu thì nhãn mẫu giữ số 01 của tủ đó.
+- Nhãn là `TEXT` (DBText), layer `RH-FA-CABLE (ADDRESSABLE)`, font `RH-TEXT-ARIAL`, cao 249.24, màu THEO LAYER (ByLayer, group 62 = 256). Mẫu căn lề phải, giữa dọc (72 = 2, 73 = 2). Sao chép nhãn mẫu của người dùng bằng entget/entmake, bỏ nhóm -1, 5, 330 và đặt lại nhóm 10, 11 (căn phải) và 1. Nhãn tạo bằng entmake có thể bị màu cố định, sau đó đặt lại `vla-put-color` = 256.
+
+## 4. Bố trí nhãn gọn
+- Mẫu "đúng chốt": nhãn nằm ngay trên thân thiết bị, chừa khe khoảng 56 mm, căn giữa theo thân. Tham số: tâm nhãn = (tâm thân X, cạnh trên thân + 56 + nửa cao chữ).
+- Nếu cạnh trên bị vướng: xuống dưới thân; rồi dịch ngang theo bậc 600 mm; rồi dịch xa dần theo bậc 330 mm. Giải theo thứ tự thiết bị đông nhất trước.
+- Chướng ngại: khung thân camera, khung bao LED, mũi tên, kiosk, LED ngoài trời, nhãn `PARKING LOT`, và các nhãn đã đặt. Chừa lề 30 đến 40 mm.
+- Đừng đặt nhãn theo hướng vùng quét: dễ lệch và xa thân. Đừng đặt nhãn LED ở phía đối diện mũi tên mà không kiểm tra, dễ đè thiết bị khác.
+- Sau khi dời, đo lại số nhãn chồng thiết bị và số cặp nhãn chồng nhau (phải về 0). Việc đo bằng số liệu không thay được việc nhìn bản vẽ: nhờ người dùng xem vài cụm đông và gửi ảnh nếu còn xấu.
+- Chưa kiểm tra được tường, cột, đường xanh, vùng quét: nói rõ với người dùng.
+
+## 5. Tổng hợp cổng PoE
+- Mỗi thiết bị 1 cổng: camera, LED, kiosk, LED ngoài trời (xác nhận kiosk với người dùng). Màn hình hiển thị và ZCU không tính khi chưa gán tủ.
+- Bảng theo tủ: số camera, LED, kiosk, LEDOUT, tổng cổng, số switch 24 cổng (nhãn tủ ghi `SWITCH 24 Port`) và số switch 48 cổng. Chưa trừ cổng switch có sẵn trong block và chưa chừa dự phòng; hỏi người dùng tỉ lệ dự phòng (thường 10 đến 20%).
+- Hầm 1 DRC607 (tham khảo, không sao chép sang dự án khác): 15 tủ, 360 camera, 83 LED, 10 kiosk, 2 LEDOUT, tổng 455 cổng; PL05 và PL10 vừa 24 cổng, các tủ còn lại cần hơn 24.
+
+## 6. Kỹ thuật MCP đã dùng
+- Nhiều đối tượng: viết lisp ra file `.lsp` trong scratchpad rồi `(load "đường/dẫn.lsp")` qua cad_run_command, tránh gửi chuỗi dài. Lệnh chạy bất đồng bộ, đọc lại kết quả sau vài giây.
+- Xuất dữ liệu bằng lisp ghi file rồi đọc bằng Python; không có `cad_find_text` với toạ độ nên dùng cad_get_entity khi cần.
+- Chuyển giữa các bản vẽ: `vla-activate` trên tài liệu có tên chứa `BASEMENT 1` hoặc `BASEMENT 2`, rồi kiểm tra bằng cad_status (có thể trễ một nhịp).
+- `t` là hằng số trong AutoLISP: không dùng làm tên biến.
+- Chụp màn hình qua computer-use chỉ thấy cửa sổ AutoCAD khi nó đang ở trước; không bấm thêm vào các cửa sổ khác của người dùng.
+- Nhắc Ctrl+S sau khi sửa; phân biệt phiên AutoCAD và DWG đã lưu.
