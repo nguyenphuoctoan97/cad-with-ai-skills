@@ -7,3 +7,5 @@ Khi bắt đầu làm việc trên **mỗi bản vẽ bãi xe** trong dự án n
 3. Rà và hoàn thiện khung chỗ đỗ xe theo skill đầu tiên trước khi dùng `skills/cad-camera-layout/SKILL.md` để bố trí camera trên các cụm ô đó.
 4. Với bản vẽ khác, giữ quy trình nhưng kiểm tra lại block, layer, kích thước, hướng và ngoại lệ của chính bản vẽ đó. Không sao chép tọa độ hoặc số lượng của DWG DRC607 sang bản vẽ khác.
 5. Luôn phân biệt thao tác trong phiên AutoCAD với file DWG đã lưu. Kiểm tra trạng thái lưu trước khi báo hoàn tất.
+
+6. Sau khi camera xong, đọc `skills/cad-led-layout/SKILL.md` để bố trí LED chỉ hướng tại các nút giao của line xanh.
