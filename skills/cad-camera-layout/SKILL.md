@@ -224,3 +224,8 @@ Có thể đặt camera hàng loạt (≤100/lần) bằng `cad_draw_entities` t
 - Một khung được phủ khi có camera: khoảng cách vuông góc từ tâm camera tới cạnh đèn của khung ∈ [2400, 4300]; camera 3 ô và 2 ô phải quay mặt về khung (f · n < −0.9), camera 6 ô thì không cần; và khung nằm trọn trong tầm dọc lane |u| + nửa bề rộng khung ≤ tầm + 400 (tầm: 6 ô và 3 ô 3800, 2 ô 2550).
 - Phải đạt: 0 khung chưa phủ, 0 khung bị phủ hai lần, 0 cặp camera cùng loại/hướng cách < 1500 mm. Sau mỗi lần sửa camera chạy lại.
 - Nhắc người dùng Ctrl+S; phép quét này chỉ kiểm hình học, vẫn cần chủ dự án xem hình ở các lane một phía (giả định rộng 6000).
+
+## Rà soát hầm 1 theo quy tắc hầm 2 (DRC607)
+- Khung có số đèn không khớp loại: kiểm vị trí đèn trước. Một khung 03 chỉ có 2 đèn → đổi thành 02 SPACE căn tâm theo hai đèn (camera 6 đối diện vẫn giữ nếu tâm khoảng bao không đổi). Một khung 03 đủ 2 đèn trên hàng và một đèn nằm lệch hàng ~2000 mm → đèn bị đặt sai, dời đèn về hàng thay vì đổi khung.
+- Tuyến xiên: nhóm theo số chỗ, không theo khoảng cách. Bắt đầu từ đầu có 02: 02 + 01 kề (khoảng bao ≤ 8200) = camera 3 ô; 02 đứng riêng hoặc nhóm 1–2 khung 01 = camera 2 ô; ba khung 01 = camera 3 ô; sáu 01 = 3+3; bốn 01 = 2+2 (camera 2 ô).
+- Phép quét hình học cho khung xiên 01 cách nhau ~4500 sẽ báo "chưa phủ" dù camera ba chỗ đã đặt đúng; đó là sai lệch của phép kiểm, cần xem hình.
