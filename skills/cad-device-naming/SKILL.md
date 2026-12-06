@@ -34,6 +34,14 @@ Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị PoE có tên `PL<t�
 - Sau khi dời, đo lại số nhãn chồng thiết bị và số cặp nhãn chồng nhau (phải về 0). Việc đo bằng số liệu không thay được việc nhìn bản vẽ: nhờ người dùng xem vài cụm đông và gửi ảnh nếu còn xấu.
 - Chưa kiểm tra được tường, cột, đường xanh, vùng quét: nói rõ với người dùng.
 
+## 4b. LED đè lên camera: giữ camera, dịch LED
+- Kiểm tra khung bao từng LED (`LAYER 2-2`, `LED 3 LAYER`, rộng 784 x cao 3787 hoặc xoay) với khung thân camera. Chủ dự án chốt: GIỮ NGUYÊN CAMERA, DỊCH CHUYỂN LED.
+- LED đi thành cặp liền kề (hai mặt tại một nút giao). Cặp đè một camera: đặt hai LED đối xứng hai bên camera theo trục vuông góc với tấm (tâm cặp trùng tâm camera, mỗi LED cách mép camera khoảng 700 mm). LED đơn: đẩy ra khỏi camera theo trục vuông góc, chừa 300 mm.
+- Mũi tên `MUI TEN HUONG LED` đi cùng LED (ghép mỗi LED với mũi tên gần nhất, một-một) và dịch cùng một đoạn.
+- Dùng `vla-move` cho dịch chuyển. Sau đó đo lại: không LED nào đè camera, kiosk hay LED khác; rồi xếp lại toàn bộ nhãn (bước 4).
+- Cẩn thận khi chuyển giữa hai bản vẽ: lệnh `vla-activate` có thể chưa kịp đổi, và lệnh dịch chuyển theo handle sẽ chạy sai bản vẽ. Luôn đọc cad_status (đường dẫn file) ngay trước khi nạp lisp sửa bản vẽ. Mọi lệnh dịch tương đối chỉ chạy MỘT lần, đo lại trước khi chạy lại.
+- Người dùng có thể đã tự dời LED sau khi đặt tên: khi ghép nhãn với LED, ghép một-một theo khoảng cách (tham lam), không dùng toạ độ cũ.
+
 ## 5. Tổng hợp cổng PoE
 - Mỗi thiết bị 1 cổng: camera, LED, kiosk, LED ngoài trời (xác nhận kiosk với người dùng). Màn hình hiển thị và ZCU không tính khi chưa gán tủ.
 - Bảng theo tủ: số camera, LED, kiosk, LEDOUT, tổng cổng, số switch 24 cổng (nhãn tủ ghi `SWITCH 24 Port`) và số switch 48 cổng. Chưa trừ cổng switch có sẵn trong block và chưa chừa dự phòng; hỏi người dùng tỉ lệ dự phòng (thường 10 đến 20%).
