@@ -243,3 +243,11 @@ Có thể đặt camera hàng loạt (≤100/lần) bằng `cad_draw_entities` t
 - **ĐÍNH CHÍNH quan trọng (đo lại, hầm 1 DRC607):** vị trí camera cam3/cam2 đặt bằng tâm khối (vị trí chèn + R(góc)·k, k3 = (−5316231.5565, −1571184.7699) cho `cmr 3 dtt` scale 2.81769) **nằm đúng trên line xanh (sai số ≤ 2 mm)**, kể cả tuyến xiên. Phần "đo bằng trung điểm extents" và "dời 1170–1225 mm" ở mục ngay trên là **SAI**: extents của khối camera lệch ~1170 mm so với tâm thật vì quạt vàng chỉ về một phía. Khi kiểm camera có nằm trên line hay không, phải dùng tâm khối (insert + R·k), không dùng extents/ảnh. Không tự dời camera đã đặt theo tâm khối; chủ dự án đã chỉnh tay và đúng chuẩn, hãy dùng vị trí đó làm chuẩn.
 
 - **Nguyên tắc tổng cho tuyến xiên (chủ dự án chốt):** không áp công thức cứng. Dựa vào mặt bằng ô đỗ (xref) và các khung SPACE thực tế, chọn camera 3 ô hoặc 2 ô sao cho **đủ góc quét, không bỏ sót ô SPACE nào**, rồi dừng ở mức đó (ưu tiên loại rẻ nhất vẫn đủ phủ). Các mẫu 3+2+2 / cặp 01 = cam3 ở trên chỉ là ví dụ đã duyệt, không phải luật bắt buộc; luôn đối chiếu phạm vi quét thực tế của từng nhóm.
+
+## Khung 01 SPACE KT (3600) và tầm quét camera (hầm 1 DRC607, chủ dự án xác nhận từng vị trí qua ảnh)
+
+- Khung `01 SPACE KT` rộng 3600 (rộng hơn 01 thường 2600 một mét) nên camera dùng chung với khung kế bên có thể không phủ hết mép ngoài theo hình học (tầm quét tính: cam6/cam3 ±4200, cam2 ±2950 tính từ tâm camera, cộng nửa bề rộng khung).
+- Xử lý theo thứ tự: (1) nhích camera dọc lane (vẫn trên line xanh) cho đủ tầm mà không làm hụt khung kế bên; (2) nếu nhích làm hụt khung bên cạnh nhiều (cả hai khung đều cần phủ trọn) thì tách thành **hai cam2**, mỗi cam2 đặt đúng tâm một khung dọc lane, camera cũ (cam3/cam6/cam2 chung) xóa. Hướng cam2 = hướng cam3 cũ + 179.94758° (quay mặt về cùng phía ô).
+- Hụt tầm theo tính toán dưới khoảng 330 mm mà chủ dự án xem ảnh và thấy góc quét đủ thì giữ nguyên, không thêm camera. Chủ dự án duyệt bằng mắt từng vị trí; hình học 4200/2950 là ngưỡng thận trọng hơn thực tế.
+- Kết quả hầm 1: 556 khung, 360 camera (172 cam6, 104 cam3, 84 cam2), không khung nào thiếu camera. Một vị trí tách hai cam2 (thay cam3 18A965 bằng hai cam2 cho KT 1B7C3D và 02 186BEC); năm vị trí còn lại giữ nguyên.
+- Đồng bộ layer: mọi `01 SPACE KT` nằm cùng layer `E-SEC` với 01/02/03 SPACE (khung chủ dự án tự đặt trước đó nằm C-PRKG, đã chuyển).
