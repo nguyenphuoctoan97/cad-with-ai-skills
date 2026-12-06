@@ -9,3 +9,5 @@ Khi bắt đầu làm việc trên **mỗi bản vẽ bãi xe** trong dự án n
 5. Luôn phân biệt thao tác trong phiên AutoCAD với file DWG đã lưu. Kiểm tra trạng thái lưu trước khi báo hoàn tất.
 
 6. Sau khi camera xong, đọc `skills/cad-led-layout/SKILL.md` để bố trí LED chỉ hướng tại các nút giao của line xanh.
+
+7. Sau LED, đọc `skills/cad-kiosk-layout/SKILL.md` để đặt kiosk tìm xe cạnh các cụm thang máy.
