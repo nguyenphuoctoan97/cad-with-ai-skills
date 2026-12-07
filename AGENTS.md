@@ -13,3 +13,5 @@ Khi bắt đầu làm việc trên **mỗi bản vẽ bãi xe** trong dự án n
 7. Sau LED, đọc `skills/cad-kiosk-layout/SKILL.md` để đặt kiosk tìm xe cạnh các cụm thang máy.
 
 8. Sau kiosk, đọc `skills/cad-device-naming/SKILL.md` để đặt tên thiết bị theo tủ rack (PLxx-ITC/LED/LEDOUT/KIOSK-yy), xếp nhãn không chồng và tổng hợp số cổng PoE mỗi tủ.
+
+9. Sau khi đặt tên thiết bị, đọc `skills/cad-schematic-layout/SKILL.md` để vẽ sơ đồ nguyên lý từng tủ rack (số CAT6, số switch, xếp cột đều trong khung).
