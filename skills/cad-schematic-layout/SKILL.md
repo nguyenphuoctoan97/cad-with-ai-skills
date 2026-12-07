@@ -13,12 +13,12 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 - Chủ dự án thường chỉnh tay vài tủ sau khi xem. Tủ đã chỉnh là mẫu mới: một mẫu cho tủ không kiosk, một mẫu cho tủ có kiosk, một mẫu cho tủ có LED ngoài trời. Trước khi nhân tiếp phải đọc lại mẫu, không dùng bản copy cũ.
 
 ## 2. Quy tắc số liệu (chủ dự án)
-- `nnX CAT6 UTP` = tổng thiết bị PoE của tủ: camera + LED + kiosk + LED ngoài trời (suy từ mẫu: 21 + 3 + 1 = 25).
+- `nnX CAT6 UTP` = tổng sợi cáp của tủ: camera + LED + kiosk + 2 x LED ngoài trời (LED ngoài trời 2 layer cần 2 sợi CAT6, tức 2 cổng; ví dụ 16 + 3 + 1 + 2 = 22).
 - Switch 24 cổng: CAT6 lớn hơn 24 thì `2x`, từ 24 trở xuống thì `1x`. Không được giữ nguyên `2x` của tủ mẫu.
 - Số đếm lấy từ nhãn tên thiết bị `PLxx-...` đang có trong bản vẽ, đếm lại nếu thiết bị đã đổi.
 - Nhóm camera và LED chỉ ghi số đầu, `xN`, số cuối. LED từ 10 trở lên viết hai chữ số bình thường.
 - Tủ 2 kiosk: một biểu tượng, hai dòng chữ KIOSK-01 và KIOSK-02.
-- Tủ không có LED và kiosk: bỏ nhóm LED, nhánh dây và dây nguồn, cắt đường cáp tại camera cuối; báo chủ dự án xác nhận.
+- Tủ không có LED và kiosk: bỏ nhóm LED, nhánh dây và dây nguồn, cắt đường cáp tại camera cuối (chủ dự án đã xác nhận đúng ở PL21 DRC607).
 - LED ngoài trời dùng khối bảng `P` (block `PGS - Tuongcom`, có B1, B2) và đúng một nhãn `PLxx-LEDOUT-01`. Không thêm nhãn LEDOUT chồng lên chữ kiosk.
 
 ## 3. Bố trí
@@ -33,3 +33,14 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 - `ssget "C"` có thể bỏ sót đối tượng; quét bằng `ssget "X"` rồi lọc theo khung bao.
 - Sau khi chạy: đếm lại `PARKING LOT` (mỗi tủ đúng một), đọc lại nhãn CAT6 và số switch, so vị trí ngang của nhãn ITC đầu giữa các tủ. Nói rõ nếu chưa xem hình và nhờ chủ dự án xem.
 - Nhắc Ctrl+S.
+
+## 5. Phần chủ dự án vẽ thêm (tủ trung tâm, nhánh 2 sợi)
+- Nhánh tới LED ngoài trời và tới tủ có 2 kiosk ghi thêm `2 X CAT6 UTP`.
+- Phòng CCTV: mỗi tủ rack một sợi quang single 4FO (nhãn `nnX CÁP QUANG SINGLE 4FO` = tổng số tủ), ODF 24FO đủ 4 lõi mỗi tủ, switch SFP trung tâm, patch panel, UPS, dây nguồn.
+
+## 6. Danh sách rà soát sơ đồ
+- Mỗi tủ đúng một `PARKING LOT`, một nhãn CAT6 chính và một nhãn `1x`/`2x` đúng quy tắc.
+- Nhãn thiết bị đầu và cuối, kiosk, LEDOUT đúng tủ; không lẫn nhãn tủ khác; chữ không chồng.
+- Đối chiếu ba nguồn trên mặt bằng từng hầm: số nhãn tên, số khối thiết bị (camera, LED, mũi tên, kiosk), số trong sơ đồ. Không được trùng tên.
+- Số sợi quang bằng số tủ; số lõi ODF và số cổng SFP đủ (hỏi chủ dự án mỗi tủ mấy đường uplink).
+- Tủ ít LED (2 cái) không cần chữ `xN` giữa hai khối; tủ đầy 24 cổng thì báo là không còn dự phòng.
