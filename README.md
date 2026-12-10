@@ -13,6 +13,9 @@ Bộ skill và tài liệu để dạy AI (Claude Code + MCP `mcp-ai-cad-revit`)
 
 - **Bản vẽ mới (chưa có gì):** [QUY-TRINH-BAN-VE-MOI.md](QUY-TRINH-BAN-VE-MOI.md)
 - **Cài add-in và nối AI:** xem [HUONG-DAN-CAI-ADDIN.md](HUONG-DAN-CAI-ADDIN.md)
+- **Antigravity / Gemini:** [HUONG-DAN-ANTIGRAVITY-GEMINI.md](HUONG-DAN-ANTIGRAVITY-GEMINI.md)
+- `skills/cad-led-layout`, `cad-kiosk-layout`, `cad-device-naming`, `cad-schematic-layout`: LED, kiosk, đặt tên, sơ đồ nguyên lý
+- `skills/TEN-BLOCK-EBS.md`: tên block chuẩn
 - `skills/cad-parking-layout/SKILL.md`: quy tắc đặt khung ô đỗ xe
 - `skills/cad-camera-layout/SKILL.md`: quy tắc camera (ưu tiên 6 ô, lối 7600 tim 3800, gộp 2 ô thành 3 ô...)
 - `tham-khao/`: ảnh mẫu, hướng dẫn MCP, tài liệu skill của add-in

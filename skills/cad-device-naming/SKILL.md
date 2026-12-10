@@ -24,7 +24,7 @@ Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị PoE có tên `PL<t�
 - Camera: `PL01-ITC-01` (ITC là camera giám sát chỗ trống và nhận diện biển số). LED chỉ hướng: `PL01-LED-01`. LED ngoài trời: `PL05-LEDOUT-01`. Kiosk: `PL01-KIOSK-01`. `PLxx` là tủ, số cuối đánh tịnh tiến 01, 02, 03... trong mỗi tủ.
 - Gán thiết bị cho tủ gần nhất (khoảng cách tâm vòng). Thiết bị ngoài vòng 40 m vẫn gán tủ gần nhất, số tiếp nối sau số cuối của tủ; báo người dùng danh sách các thiết bị đó.
 - Đánh số: từ tây sang đông, cùng cột thì từ trên xuống. Nếu người dùng đã đặt một nhãn mẫu thì nhãn mẫu giữ số 01 của tủ đó.
-- Nhãn là `TEXT` (DBText), layer `RH-FA-CABLE (ADDRESSABLE)`, font `RH-TEXT-ARIAL`, cao 249.24, màu THEO LAYER (ByLayer, group 62 = 256). Mẫu căn lề phải, giữa dọc (72 = 2, 73 = 2). Sao chép nhãn mẫu của người dùng bằng entget/entmake, bỏ nhóm -1, 5, 330 và đặt lại nhóm 10, 11 (căn phải) và 1. Nhãn tạo bằng entmake có thể bị màu cố định, sau đó đặt lại `vla-put-color` = 256.
+- Nhãn là `TEXT` (DBText), layer `RH-FA-CABLE (ADDRESSABLE)` (DRC607). Bản vẽ không có lớp đó (vd CT5-GLC) thì dùng lớp riêng của bộ `EBS-SMART-PARKING-DEVICE-NAME` (đã có sẵn trong template, màu 6, nhãn ByLayer), không tạo lớp RH mới. Font `RH-TEXT-ARIAL`, cao 249.24, màu THEO LAYER (ByLayer, group 62 = 256). Mẫu căn lề phải, giữa dọc (72 = 2, 73 = 2). Sao chép nhãn mẫu của người dùng bằng entget/entmake, bỏ nhóm -1, 5, 330 và đặt lại nhóm 10, 11 (căn phải) và 1. Nhãn tạo bằng entmake có thể bị màu cố định, sau đó đặt lại `vla-put-color` = 256.
 
 ## 4. Bố trí nhãn gọn
 - Mẫu "đúng chốt": nhãn nằm ngay trên thân thiết bị, chừa khe khoảng 56 mm, căn giữa theo thân. Tham số: tâm nhãn = (tâm thân X, cạnh trên thân + 56 + nửa cao chữ).
@@ -54,3 +54,8 @@ Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị PoE có tên `PL<t�
 - `t` là hằng số trong AutoLISP: không dùng làm tên biến.
 - Chụp màn hình qua computer-use chỉ thấy cửa sổ AutoCAD khi nó đang ở trước; không bấm thêm vào các cửa sổ khác của người dùng.
 - Nhắc Ctrl+S sau khi sửa; phân biệt phiên AutoCAD và DWG đã lưu.
+
+## 7. Bài học thêm
+- LED bị mirror có xscale âm: tính tâm bằng khung bao AutoCAD, không tính từ điểm chèn và offset.
+- LED ngoài trời đôi: một thiết bị, một nhãn `PLxx-LEDOUT-01`, tính 2 cổng.
+- Nhiều hầm: đánh số tủ theo hầm (hầm 1 từ PL01, hầm sau nối tiếp), trong hầm từ tây sang đông.

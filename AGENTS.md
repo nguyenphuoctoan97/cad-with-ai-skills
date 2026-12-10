@@ -15,3 +15,11 @@ Khi bắt đầu làm việc trên **mỗi bản vẽ bãi xe** trong dự án n
 8. Sau kiosk, đọc `skills/cad-device-naming/SKILL.md` để đặt tên thiết bị theo tủ rack (PLxx-ITC/LED/LEDOUT/KIOSK-yy), xếp nhãn không chồng và tổng hợp số cổng PoE mỗi tủ.
 
 9. Sau khi đặt tên thiết bị, đọc `skills/cad-schematic-layout/SKILL.md` để vẽ sơ đồ nguyên lý từng tủ rack (số CAT6, số switch, xếp cột đều trong khung).
+
+## Tên block
+Đọc `skills/TEN-BLOCK-EBS.md`: bản vẽ mới dùng tên `EBS-`, bản cũ dùng tên gốc.
+
+## An toàn khi chạy AutoLISP qua MCP
+- `cad_run_command` chạy bất đồng bộ: cho script ghi file kết quả có dòng `END`, chờ thấy `END` mới đọc, rồi kiểm chứng lại bằng công cụ đọc.
+- Người dùng có thể đổi tab bản vẽ bất cứ lúc nào: script sửa bản vẽ phải tự kiểm `(getvar "DWGNAME")`, và gọi `cad_status` trước khi chạy.
+- Lệnh dịch/phóng tương đối chỉ chạy một lần; đo lại trước khi chạy lại.

@@ -44,3 +44,11 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 - Đối chiếu ba nguồn trên mặt bằng từng hầm: số nhãn tên, số khối thiết bị (camera, LED, mũi tên, kiosk), số trong sơ đồ. Không được trùng tên.
 - Số sợi quang bằng số tủ; số lõi ODF và số cổng SFP đủ (hỏi chủ dự án mỗi tủ mấy đường uplink).
 - Tủ ít LED (2 cái) không cần chữ `xN` giữa hai khối; tủ đầy 24 cổng thì báo là không còn dự phòng.
+
+## 7. Bài học khi chép sơ đồ mẫu sang dự án khác
+- Mỗi tủ trong mẫu nằm PHÍA TRÊN nhãn `PARKING LOT`. Gán đối tượng vào tủ theo tâm khung bao, dải Y `[L - 700, L + 2034)` với L là đáy nhãn, bước tủ 2734 (đo lại ở mẫu khác). Cắt dải đối xứng quanh nhãn sẽ mất biểu tượng.
+- Sơ đồ đủ gồm: các cụm tủ, phòng trung tâm, trục đứng cáp quang và dây nguồn của TỪNG cột, đoạn ngang nối trên cùng. Trục của cột thứ hai chạy từ đoạn ngang xuống tủ cuối.
+- LED ngoài trời đấu từ phía PHẢI tủ (khối biểu tượng, nhãn `2 X CAT6 UTP`, nhãn `PLxx-LEDOUT-01`, hai nhánh dây).
+- Trước khi vẽ lại phải xóa sạch lô cũ (theo handle đã ghi), không vẽ chồng.
+- Phải xuất ảnh vùng sơ đồ (PNGOUT) và nhìn trước khi báo xong. Đếm chữ đúng chưa đủ.
+- Số phòng trung tâm (ODF, switch SFP, UPS) chép từ mẫu: liệt kê cho chủ dự án duyệt.
