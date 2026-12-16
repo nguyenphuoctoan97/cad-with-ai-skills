@@ -1,6 +1,6 @@
 ---
 name: cad-schematic-layout
-description: Vẽ sơ đồ nguyên lý từng tủ rack bãi xe (PARKING LOT nn) bằng cách sao chép tủ mẫu, đổi số CAT6, số switch và tên thiết bị, xếp cột đều trong khung; làm sau khi đã đặt tên thiết bị
+description: Vẽ sơ đồ nguyên lý từng tủ rack bãi xe (PARKING LOT nn) bằng cách sao chép tủ mẫu, đổi số CAT6, số switch và tên thiết bị, xếp cột đều trong khung; làm sau khi đã đặt tên thiết bị; cũng dùng khi rà soát SĐNL, lập danh sách tủ rack, bóc khối lượng car parking
 ---
 
 # Sơ đồ nguyên lý tủ rack bãi xe
@@ -52,3 +52,26 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 - Trước khi vẽ lại phải xóa sạch lô cũ (theo handle đã ghi), không vẽ chồng.
 - Phải xuất ảnh vùng sơ đồ (PNGOUT) và nhìn trước khi báo xong. Đếm chữ đúng chưa đủ.
 - Số phòng trung tâm (ODF, switch SFP, UPS) chép từ mẫu: liệt kê cho chủ dự án duyệt.
+
+## 8. Rà soát SĐNL CCTV / VDP-ACS theo tủ rack (bài học B5-CT02)
+- File SĐNL có thể có HAI sơ đồ trong Model: khung trên là bản bên khác gửi (giữ nguyên), khung dưới là bản EBS vẽ lại theo thực tế (chỉ sửa khung này). Hỏi hoặc xác nhận trước khi sửa. Khác nhau giữa hai khung là chủ ý, không phải lỗi.
+- Đối chiếu ba nguồn cho từng tủ: sơ đồ nguyên lý, bản chi tiết tủ rack, sheet RACK trong BOQ. So số switch 24/48, patch panel, ODF.
+- Kiểm tra nhãn `x nn` khớp dải tên thiết bị (đầu đến cuối).
+- Cỡ tủ (U, D600) chỉ ghi ở bản chi tiết; khi được yêu cầu xóa cỡ tủ ở sơ đồ thì chỉ xóa trong khung được phép sửa.
+- Người dùng tự sửa file BOQ: báo chỗ lệch, không tự ghi vào BOQ gốc.
+
+## 9. Danh sách tủ rack gửi đơn vị cấp tủ
+- Cột: tên tủ, vị trí, cỡ tủ (U), loại ODF, số PDU.
+- Tên và cỡ tủ lấy theo tiêu đề `CHI TIẾT TỦ RACK ...` và block tủ; không tự đặt tên tủ trung tâm.
+- Đọc lại bản vẽ ngay trước khi lập (người dùng có thể vừa vẽ thêm). PDU đếm theo ghi chú `PDU n PORT`, tủ trung tâm có thể có 2 PDU.
+- Gán chữ vào tủ theo cột X và đáy tủ; chữ ODF/PDU có thể nằm ngoài khung bao của block.
+- File Excel đang mở thì không ghi đè được: lưu tên mới và nói rõ.
+
+## 10. Bóc khối lượng car parking và sụt áp
+- Đếm camera theo nhãn `...-Zn-mm` (dải `01...03` tính 3); loại 3/6 vị trí theo block đứng trên nhãn (`sensor - tuong` = 3, `2 car` = 6), bảng chỉ dẫn là block riêng. Kiểm tra lại tên block ở mỗi dự án.
+- Excel: chia theo tủ và zone, công thức sống (SUBTOTAL, công suất x 1.3, sụt áp tính từ ô chiều dài cáp). Chiều dài cáp chưa có thì để ô trống, không tự đoán.
+- W/cái lấy tạm theo dự án mẫu phải ghi rõ là tạm, thay theo datasheet.
+
+## 11. Đổi cỡ tủ rack
+- `tu-rack-u.lsp` (cùng thư mục): lệnh `DOIU`, chọn block `TU-RACK-*U`, nhập số U (6..47). Cần sẵn block `TU-RACK-12U`.
+- Lỗi "Unable to load": kiểm tra tên file bản tải về (đuôi ` (1)`), đường dẫn và Trusted Locations.
