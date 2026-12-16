@@ -76,6 +76,6 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 - `tu-rack-u.lsp` (cùng thư mục): lệnh `DOIU`, chọn block `TU-RACK-*U`, nhập số U (6..47). Cần sẵn block `TU-RACK-12U`.
 - Lỗi "Unable to load": kiểm tra tên file bản tải về (đuôi ` (1)`), đường dẫn và Trusted Locations.
 
-## 8. Cỡ tủ và khung tham chiếu (chủ dự án)
+## 12. Cỡ tủ và khung tham chiếu (chủ dự án)
 - Cỡ tủ rack (U, D600) chỉ quản lý ở bản vẽ chi tiết tủ. Sơ đồ nguyên lý chỉ cần tên tủ, không thêm dòng quy cách (kể cả khi tủ mẫu cũ còn dòng `LOCAL RACK 6U-D600`: hỏi trước khi chép). Một tủ dùng chung nhiều hệ nên ghi ở nhiều sơ đồ dễ lệch nhau.
 - File sơ đồ có thể chứa hai bản trong Model: bản người khác gửi (tham chiếu, giữ nguyên) và bản EBS đưa vào layout. Hỏi bản nào được sửa, lọc theo vùng tọa độ, không quét sửa cả file. Khác nhau giữa hai bản là chủ ý, không báo là lỗi.
