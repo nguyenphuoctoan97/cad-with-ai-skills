@@ -54,10 +54,10 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 - Số phòng trung tâm (ODF, switch SFP, UPS) chép từ mẫu: liệt kê cho chủ dự án duyệt.
 
 ## 8. Rà soát SĐNL CCTV / VDP-ACS theo tủ rack (bài học B5-CT02)
-- File SĐNL có thể có HAI sơ đồ trong Model: khung trên là bản bên khác gửi (giữ nguyên), khung dưới là bản EBS vẽ lại theo thực tế (chỉ sửa khung này). Hỏi hoặc xác nhận trước khi sửa. Khác nhau giữa hai khung là chủ ý, không phải lỗi.
+- File SĐNL có thể có HAI sơ đồ trong Model: khung trên là bản bên khác gửi (giữ nguyên), khung dưới là bản EBS vẽ lại theo thực tế (chỉ sửa khung này). Hỏi hoặc xác nhận trước khi sửa. Khác nhau giữa hai khung là chủ ý, không phải lỗi. Lọc theo vùng tọa độ, không quét sửa cả file.
 - Đối chiếu ba nguồn cho từng tủ: sơ đồ nguyên lý, bản chi tiết tủ rack, sheet RACK trong BOQ. So số switch 24/48, patch panel, ODF.
 - Kiểm tra nhãn `x nn` khớp dải tên thiết bị (đầu đến cuối).
-- Cỡ tủ (U, D600) chỉ ghi ở bản chi tiết; khi được yêu cầu xóa cỡ tủ ở sơ đồ thì chỉ xóa trong khung được phép sửa.
+- Cỡ tủ (U, D600) chỉ ghi ở bản chi tiết; khi được yêu cầu xóa cỡ tủ ở sơ đồ thì chỉ xóa trong khung được phép sửa. Một tủ dùng chung nhiều hệ nên không thêm dòng quy cách vào sơ đồ; tủ mẫu cũ còn dòng `LOCAL RACK 6U-D600` thì hỏi trước khi chép.
 - Người dùng tự sửa file BOQ: báo chỗ lệch, không tự ghi vào BOQ gốc.
 
 ## 9. Danh sách tủ rack gửi đơn vị cấp tủ
@@ -75,7 +75,3 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 ## 11. Đổi cỡ tủ rack
 - `tu-rack-u.lsp` (cùng thư mục): lệnh `DOIU`, chọn block `TU-RACK-*U`, nhập số U (6..47). Cần sẵn block `TU-RACK-12U`.
 - Lỗi "Unable to load": kiểm tra tên file bản tải về (đuôi ` (1)`), đường dẫn và Trusted Locations.
-
-## 12. Cỡ tủ và khung tham chiếu (chủ dự án)
-- Cỡ tủ rack (U, D600) chỉ quản lý ở bản vẽ chi tiết tủ. Sơ đồ nguyên lý chỉ cần tên tủ, không thêm dòng quy cách (kể cả khi tủ mẫu cũ còn dòng `LOCAL RACK 6U-D600`: hỏi trước khi chép). Một tủ dùng chung nhiều hệ nên ghi ở nhiều sơ đồ dễ lệch nhau.
-- File sơ đồ có thể chứa hai bản trong Model: bản người khác gửi (tham chiếu, giữ nguyên) và bản EBS đưa vào layout. Hỏi bản nào được sửa, lọc theo vùng tọa độ, không quét sửa cả file. Khác nhau giữa hai bản là chủ ý, không báo là lỗi.
