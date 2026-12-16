@@ -1,6 +1,6 @@
 ---
 name: cad-camera-layout
-description: Bố trí camera giám sát các ô đỗ xe tầng hầm trên AutoCAD theo từng ca chủ dự án đã dạy. Bản nháp đang học, mới có Ca 1; ghi thêm khi có ca mới được xác nhận.
+description: Bố trí camera giám sát chỗ trống (2/3/6 ô) cho bãi xe tầng hầm trên AutoCAD theo quy tắc chủ dự án đã dạy, gồm các ca mẫu, đặt hàng loạt, rà độ phủ và bài học từng dự án.
 ---
 
 # Bố trí camera giám sát bãi xe (đang học)
@@ -251,6 +251,16 @@ Có thể đặt camera hàng loạt (≤100/lần) bằng `cad_draw_entities` t
 - Hụt tầm theo tính toán dưới khoảng 330 mm mà chủ dự án xem ảnh và thấy góc quét đủ thì giữ nguyên, không thêm camera. Chủ dự án duyệt bằng mắt từng vị trí; hình học 4200/2950 là ngưỡng thận trọng hơn thực tế.
 - Kết quả hầm 1: 556 khung, 360 camera (172 cam6, 104 cam3, 84 cam2), không khung nào thiếu camera. Một vị trí tách hai cam2 (thay cam3 18A965 bằng hai cam2 cho KT 1B7C3D và 02 186BEC); năm vị trí còn lại giữ nguyên.
 - Đồng bộ layer: mọi `01 SPACE KT` nằm cùng layer `E-SEC` với 01/02/03 SPACE (khung chủ dự án tự đặt trước đó nằm C-PRKG, đã chuyển).
+
+## Bài học dự án CT5 (bản vẽ thứ hai, chủ dự án đã chỉnh và duyệt)
+
+Số liệu của riêng dự án này; dự án khác phải đo lại.
+
+- **Tỷ lệ block camera theo mẫu của bản vẽ:** CT5 đúng là 2.843841 (chủ dự án chỉnh mẫu). Đừng chèn scale 1.
+- **Khung không có line lane gần:** camera 2 ô ở phía lối xe, căn giữa khung, tâm cách mép khung 3000 đến 3400 (2500 vẫn chấp nhận).
+- **Hai ô khuyết tật kề nhau:** một camera 3 ô giữa cặp, đặt trên line, quay về cặp KT, dù cách mép khung 4000 đến 4900. Việc ưu tiên line hơn cự ly chuẩn mới chỉ thấy ở một vị trí; chưa áp hàng loạt khi chưa hỏi.
+- **Bám bill:** hỏi số lượng hoặc giá trị hạng mục trước khi bố trí. Ở CT5, chủ dự án cho đổi số lượng từng loại miễn giá trị gần bill, phải phủ đủ, không dồn cụm. Bài toán chọn loại và vị trí đã giải được bằng tối ưu nguyên (`scipy.optimize.milp`).
+- **Khung tính toán báo chưa phủ:** khoanh tròn trên layer không in (`EBS-SMART-PARKING-REVIEW`) để chủ dự án xem bằng mắt; có vị trí chủ dự án xem và giữ nguyên. Xóa vòng khoanh sau khi duyệt.
 
 ## Tham khảo: mô phỏng camera theo mặt cắt (block `tham khao`)
 Nguồn: block `tham khao` (layer `C-PRKG`, điểm chèn (0,0), khung bao khoảng x -214065..-148172, y -43440..2536 trong hầm 2) do chủ dự án cung cấp để hiểu hệ thống giám sát chỗ trống đậu xe và đọc biển số. Đây là tài liệu đối chiếu, không dùng làm tọa độ bố trí.

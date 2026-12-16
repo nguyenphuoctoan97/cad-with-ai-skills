@@ -44,5 +44,10 @@ Làm sau khi khung SPACE và camera đã xong. Cần line xanh (ACI 3, layer `C-
 - Xe VN đi bên tay phải nhưng LED vẫn đặt giữa tim đường (đường xanh), không dịch sang làn.
 - Hầm 2: chỉ có ngã ba (không ngã tư) nên chỉ dùng `LAYER 2-2` (hệ số 1.1989, cùng offset như hầm 1). Hai nút lệch 160 mm gộp một nút. Nhánh cụt ngắn hơn 40 m không có LED, trừ nhánh dẫn về cửa. Kết quả hầm 2: 76 LED kèm 76 mũi tên.
 
+## Bài học dự án CT5
+- **Hỏi cửa vào trước khi tính LED.** Lần đầu giả định sai đầu lane, phải bố trí lại toàn bộ; chủ dự án sau đó khoanh cửa vào bằng đám mây.
+- **Bám số lượng bill** (số bảng 2 lớp và 3 lớp) ngay từ đầu. Cách đã làm: mọi nút giữ mặt hướng xe đi từ cửa vào, rồi thêm mặt chiều ngược ở các nút có nhiều ô.
+- Ngã tư (X) nhiều mặt: kiểm các bảng có đè nhau không.
+
 ## Việc còn lại
 - Nhớ nhắc Ctrl+S, plugin không lưu file.

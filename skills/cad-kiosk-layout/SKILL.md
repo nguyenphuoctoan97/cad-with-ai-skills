@@ -31,6 +31,7 @@ Người dùng xuống bằng thang máy rồi nhập biển số tại kiosk đ
 - ZOOM W đôi khi chụp trước khi khung nhìn cập nhật: dùng ZOOM C với (list x y) rồi chờ 2 giây trước khi chụp ảnh.
 
 ## Bài học
+- **Hỏi trước dự án có dùng kiosk tìm xe không.** Dự án CT5 không dùng: 10 kiosk đã đặt phải xóa hết. Không dùng thì bỏ bước này, không có nhãn `PLxx-KIOSK`.
 - LỖI ĐÃ GẶP: sao chép theo vector giữa các khung chữ nhật làm kiosk đè lên thang ở các cụm nghiêng (khung không khít cụm). Cụm thẳng thì tịnh tiến đúng.
 - Sau khi đặt phải zoom từng cụm (ZOOM W, rồi chụp ảnh), xem có đè không; chủ dự án chỉnh tay xong thì lấy vị trí đó làm mẫu cho cụm cùng loại.
 - Hầm khác: quét lại cụm thang máy (xref), xác nhận số cụm, cụm nào cần 1 hay 2, đừng sao chép tọa độ của DRC607.
