@@ -1,5 +1,7 @@
 # Bàn giao dự án CAD cho AI khác
 
+> **Lưu ý:** tệp này ghi trạng thái ban đầu của DRC607 hầm 1 (đầu tháng 12/2026). Khung, camera, LED và các bước sau đã làm tiếp; dự án khác (CT5...) có bản vẽ riêng. Quy tắc đang hiệu lực nằm trong `skills/`; trạng thái thật phải đọc từ bản vẽ đang mở.
+
 Đọc tệp này trước khi thao tác. Dự án đang xử lý bố trí các khung `01 SPACE`, `02 SPACE`, `03 SPACE` cho mặt bằng bãi xe tầng hầm trong AutoCAD 2022.
 
 ## Bản vẽ và kết nối
@@ -13,7 +15,7 @@
 1. Khung đỏ ôm đúng cụm ô đỗ theo các mẫu ảnh trong `tham-khao/vi-du/`: một ô dùng `01 SPACE`, hai ô liền nhau dùng `02 SPACE`, ba ô liền nhau dùng `03 SPACE`.
 2. Mỗi ô có một ký hiệu tròn xanh tại mép tiếp giáp lối xe; số ký hiệu phải bằng số space của khung. Giữ hướng khung, chiều sâu và mép lối xe phù hợp từng dãy, kể cả ô đỗ xoay góc.
 3. Không đặt khung lên phòng, lối đi, cột hoặc vùng không phải ô đỗ. Ký hiệu xanh đơn lẻ tại góc phòng không được tính thành ô xe.
-4. Ô xe lăn rộng: giữ khung `01 SPACE` chuẩn rộng 2,6 m, đặt giữa ô; không kéo rộng theo toàn bộ ô.
+4. Ô xe lăn: dùng block `01 SPACE KT` rộng 3600 (xem `skills/cad-parking-layout/SKILL.md`). Quy tắc cũ "khung 2,6 m đặt giữa ô" đã bị thay.
 5. Hai ô dọc cạnh khu trả khách có chiều sâu ngắn: vẫn giữ khung chuẩn sâu 5 m theo quyết định của chủ dự án, dù khung có thể vượt ranh ô.
 6. Dùng block, layer, màu, chữ, tỷ lệ và cách xoay sẵn trong bản vẽ làm mẫu. Đọc kích thước thực từ CAD, không suy từ pixel ảnh chụp.
 
@@ -33,6 +35,6 @@
 
 Các ảnh mẫu là ví dụ do chủ dự án gửi và đã xác nhận là cách bố trí đúng. Tài liệu này là bàn giao ngữ cảnh; phải kiểm chứng trên bản vẽ sống trước mọi thao tác mới.
 
-## Giai đoạn mới: dạy bố trí camera (đang học)
+## Bố trí camera
 
-Chủ dự án đang dạy bố trí camera giám sát cho các ô đỗ xe, từng ca một. Quy tắc nằm ở `skills/cad-camera-layout/SKILL.md`, ảnh mẫu ở `tham-khao/camera/`. Hiện có Ca 1 (6 ô đối xứng, mỗi bên 3 ô, camera ở tim lối xe), Ca 2 (camera 3 ô một mặt và hai mặt) và Ca 3 (camera 2 ô một mặt). Chưa vẽ camera nào trên DWG. Việc đang chờ: chủ dự án yêu cầu đặt thử 3 camera còn thiếu trong vùng thử 01; kế hoạch và ảnh ở `tham-khao/camera/vung-thu-01-ke-hoach.md`, chưa vẽ vì phiên đó không có công cụ CAD. Camera dựa trên các khung SPACE đã có, nên cần xác minh khung SPACE (và việc lưu DWG) trước. Quy tắc camera không áp dụng cho khung SPACE và ngược lại.
+Quy tắc đang hiệu lực ở `skills/cad-camera-layout/SKILL.md`, ảnh mẫu ở `tham-khao/camera/`. Khung SPACE phải xong trước camera.

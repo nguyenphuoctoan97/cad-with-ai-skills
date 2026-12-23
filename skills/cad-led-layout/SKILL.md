@@ -1,6 +1,17 @@
-# Bố trí LED chỉ hướng chỗ trống trong hầm (đang học, DRC607 Basement 1)
+---
+name: cad-led-layout
+description: Đặt bảng LED chỉ hướng chỗ trống (2 và 3 hướng) kèm mũi tên tại các nút giao của line tim lane trong bãi xe tầng hầm, sau khi đã làm khung SPACE và camera.
+---
 
-Làm sau khi khung SPACE và camera đã xong. Cần line xanh (ACI 3, layer `C-PRKG` và `E-SEC`) làm trục đường đi. Xác nhận bằng ảnh từng bước với chủ dự án.
+# Bố trí LED chỉ hướng chỗ trống trong hầm (đang học, số liệu DRC607)
+
+Tên block bản mới: xem `../TEN-BLOCK-EBS.md`.
+
+## Hỏi trước khi tính
+- Cửa vào và luồng xe (không tự giả định).
+- Số bảng 2 hướng và 3 hướng theo bill. Có khóa số lượng thì giữ mọi nút có mặt hướng xe đi từ cửa vào, rồi thêm mặt chiều ngược ở nút nhiều ô (cách làm CT5). Không khóa thì đề xuất phương án D + E2 (DRC607) và chờ duyệt.
+
+Làm sau khi khung SPACE và camera đã xong. Cần line tim lane làm trục đường đi. Kiểm layer và màu thật: DRC607 là line xanh ACI 3 trên `C-PRKG`/`E-SEC`, CT5 trên `EBS-SMART-PARKING-DRIVEWAY`. Xác nhận bằng ảnh từng bước với chủ dự án.
 
 ## Block và kích thước (lấy từ mẫu chủ dự án đặt, hầm 1)
 - LED 2 hướng (ngã ba): block `LAYER 2-2`, tỉ lệ 1.1989, layer `THIET BI`, kích thước khoảng 3787 x 784. Tâm bảng lệch khỏi điểm chèn: tại rot 0 tâm = điểm chèn + (312794.5, -114100.4); rot 90 tâm = điểm chèn + (114100.4, 312794.5).
@@ -8,6 +19,7 @@ Làm sau khi khung SPACE và camera đã xong. Cần line xanh (ACI 3, layer `C-
 - Mũi tên kiểm tra hướng: block `MUI TEN HUONG LED` (dài 3000, tạo bằng entmake, màu ByBlock), đặt cách tâm LED 900 theo hướng mặt LED quay vào mắt người lái, màu 1, cùng layer.
 - Offset tâm phải đo lại ở bản vẽ khác (đo bằng extents của mẫu).
 - Vị trí tâm lấy từ block-origin + offset, không đo bằng extents của block khác.
+- LED bị mirror (xscale âm): công thức offset không đúng, tính tâm bằng khung bao AutoCAD của chính block đó.
 
 ## Quy tắc chủ dự án xác nhận
 - LED một mặt: mỗi hướng xe tới cần một mặt riêng, mặt quay vào mắt người lái.
@@ -27,7 +39,7 @@ Làm sau khi khung SPACE và camera đã xong. Cần line xanh (ACI 3, layer `C-
 - Muốn tiết kiệm hơn nữa cần luồng một chiều (hỏi chủ dự án).
 
 ## Cách tính nút (script, bài học)
-- Lấy các đoạn line xanh (LINE, LWPOLYLINE) màu 3 trên `C-PRKG` và `E-SEC`, đầu mút gần nhau dưới 60 mm là một nút, thêm giao điểm giữa các cặp đoạn.
+- Lấy các đoạn line tim lane (LINE, LWPOLYLINE) trên đúng layer và màu của bản vẽ (xem đầu file), đầu mút gần nhau dưới 60 mm là một nút, thêm giao điểm giữa các cặp đoạn.
 - LỖI ĐÃ GẶP: khoảng cách tới đoạn phải kẹp t trong [0,1]. Đoạn thẳng hàng nhưng không nối nhau KHÔNG được tính là đi xuyên qua nút (làm ngã ba thành ngã tư).
 - LỖI ĐÃ GẶP: chỉ lấy đầu mút bỏ sót chỗ hai line cắt nhau ở giữa đoạn; phải tính cả giao điểm.
 - Hướng "về phía ramp" tính bằng duyệt đồ thị (BFS) từ nút gần ramp; mỗi nút lấy nhánh dẫn về ramp.

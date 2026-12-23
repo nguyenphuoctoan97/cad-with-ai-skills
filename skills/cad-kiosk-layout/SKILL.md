@@ -7,6 +7,8 @@ description: Đặt kiosk tìm xe (block KIOSK - LOCATION CAR) cạnh các cụm
 
 Người dùng xuống bằng thang máy rồi nhập biển số tại kiosk để tìm xe nhanh.
 
+**Hỏi trước: dự án có dùng kiosk tìm xe không.** Không dùng thì bỏ qua skill này.
+
 ## Dữ liệu (hầm 1 DRC607)
 - Block `KIOSK - LOCATION CAR`, layer `RH-ELEC-SWITCH BOARD`. Điểm chèn của block nằm rất xa hình học; muốn tính vị trí phải dùng tâm khung bao (vla-getboundingbox) và độ lệch cục bộ. Tốt nhất là sao chép block mẫu bằng cad_copy_entities rồi xoay bằng cad_rotate_entities, không vẽ mới bằng cad_draw_entities (vẽ mới ra sai tỉ lệ và màu).
 - Cụm thang máy nằm trong xref mặt bằng nên không đọc được từ model space. Người dùng khoanh mỗi cụm bằng một hình chữ nhật 12656 x 8480 trên layer `C-PRKG` (chọn rồi cad_get_selection). Khung này CHỈ để xác định cụm, không khít với thang.

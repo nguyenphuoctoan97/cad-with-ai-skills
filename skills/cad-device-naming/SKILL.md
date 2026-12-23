@@ -43,9 +43,9 @@ Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị PoE có tên `PL<t�
 - Người dùng có thể đã tự dời LED sau khi đặt tên: khi ghép nhãn với LED, ghép một-một theo khoảng cách (tham lam), không dùng toạ độ cũ.
 
 ## 5. Tổng hợp cổng PoE
-- Mỗi thiết bị 1 cổng: camera, LED, kiosk, LED ngoài trời (xác nhận kiosk với người dùng). Màn hình hiển thị và ZCU không tính khi chưa gán tủ.
-- Bảng theo tủ: số camera, LED, kiosk, LEDOUT, tổng cổng, số switch 24 cổng (nhãn tủ ghi `SWITCH 24 Port`) và số switch 48 cổng. Chưa trừ cổng switch có sẵn trong block và chưa chừa dự phòng; hỏi người dùng tỉ lệ dự phòng (thường 10 đến 20%).
-- Hầm 1 DRC607 (tham khảo, không sao chép sang dự án khác): 15 tủ, 360 camera, 83 LED, 10 kiosk, 2 LEDOUT, tổng 455 cổng; PL05 và PL10 vừa 24 cổng, các tủ còn lại cần hơn 24.
+- Camera, LED chỉ hướng, kiosk: mỗi thiết bị 1 cổng (xác nhận kiosk với người dùng). **LED ngoài trời: số cổng PoE bằng số hầm** (2 hầm: 2 cổng; 3 hầm: 3 cổng; 4 hầm: 4 cổng). Màn hình hiển thị và ZCU không tính khi chưa gán tủ.
+- Bảng theo tủ: số camera, LED, kiosk, LEDOUT (kèm số cổng của nó), tổng cổng, số switch 24 cổng (nhãn tủ ghi `SWITCH 24 Port`) và số switch 48 cổng. Chưa trừ cổng switch có sẵn trong block và chưa chừa dự phòng; hỏi người dùng tỉ lệ dự phòng (thường 10 đến 20%).
+- Hầm 1 DRC607 (tham khảo, không sao chép sang dự án khác): 15 tủ, 360 camera, 83 LED, 10 kiosk, 2 LEDOUT, tổng 455 cổng (bảng cũ tính mỗi LEDOUT 1 cổng, đếm lại theo quy tắc trên trước khi dùng); PL05 và PL10 vừa 24 cổng, các tủ còn lại cần hơn 24.
 
 ## 6. Kỹ thuật MCP đã dùng
 - Nhiều đối tượng: viết lisp ra file `.lsp` trong scratchpad rồi `(load "đường/dẫn.lsp")` qua cad_run_command, tránh gửi chuỗi dài. Lệnh chạy bất đồng bộ, đọc lại kết quả sau vài giây.
@@ -57,5 +57,6 @@ Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị PoE có tên `PL<t�
 
 ## 7. Bài học thêm
 - LED bị mirror có xscale âm: tính tâm bằng khung bao AutoCAD, không tính từ điểm chèn và offset.
-- LED ngoài trời đôi: một thiết bị, một nhãn `PLxx-LEDOUT-01`, tính 2 cổng.
+- LED ngoài trời nhiều lớp (mỗi hầm một lớp): một thiết bị, một nhãn `PLxx-LEDOUT-01`, số cổng bằng số hầm.
+- DRC607 cấp nguồn và tín hiệu qua PoE, không đặt bộ nguồn `PS 220V 54V 120W`. Dự án khác hỏi lại.
 - Nhiều hầm: đánh số tủ theo hầm (hầm 1 từ PL01, hầm sau nối tiếp), trong hầm từ tây sang đông.

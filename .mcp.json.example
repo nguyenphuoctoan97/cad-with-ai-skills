@@ -1,9 +1,9 @@
 {
   "mcpServers": {
     "mcp-ai-cad-revit": {
-      "command": "C:\Program Files\nodejs\node.exe",
+      "command": "C:\\Program Files\\nodejs\\node.exe",
       "args": [
-        "C:\Users\<TEN_MAY>\AppData\Local\McpAiCadRevit\mcp\mcp-ai-cad-revit.js"
+        "C:\\Users\\<TEN_MAY>\\AppData\\Local\\McpAiCadRevit\\mcp\\mcp-ai-cad-revit.js"
       ]
     }
   }

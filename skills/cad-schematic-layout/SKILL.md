@@ -13,13 +13,13 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 - Chủ dự án thường chỉnh tay vài tủ sau khi xem. Tủ đã chỉnh là mẫu mới: một mẫu cho tủ không kiosk, một mẫu cho tủ có kiosk, một mẫu cho tủ có LED ngoài trời. Trước khi nhân tiếp phải đọc lại mẫu, không dùng bản copy cũ.
 
 ## 2. Quy tắc số liệu (chủ dự án)
-- `nnX CAT6 UTP` = tổng sợi cáp của tủ: camera + LED + kiosk + 2 x LED ngoài trời (LED ngoài trời 2 layer cần 2 sợi CAT6, tức 2 cổng; ví dụ 16 + 3 + 1 + 2 = 22).
-- Switch 24 cổng: CAT6 lớn hơn 24 thì `2x`, từ 24 trở xuống thì `1x`. Không được giữ nguyên `2x` của tủ mẫu.
+- `nnX CAT6 UTP` = tổng sợi cáp của tủ: camera + LED + kiosk + N x LED ngoài trời, với **N = số hầm** (mỗi hầm một sợi CAT6, một cổng PoE). Ví dụ dự án 2 hầm: 16 + 3 + 1 + 2 = 22; dự án 3 hầm: 16 + 3 + 1 + 3 = 23.
+- Switch 24 cổng: CAT6 lớn hơn 24 thì `2x`, từ 24 trở xuống thì `1x`. Không được giữ nguyên `2x` của tủ mẫu. Quá 48 sợi thì hỏi chủ dự án.
 - Số đếm lấy từ nhãn tên thiết bị `PLxx-...` đang có trong bản vẽ, đếm lại nếu thiết bị đã đổi.
 - Nhóm camera và LED chỉ ghi số đầu, `xN`, số cuối. LED từ 10 trở lên viết hai chữ số bình thường.
 - Tủ 2 kiosk: một biểu tượng, hai dòng chữ KIOSK-01 và KIOSK-02.
 - Tủ không có LED và kiosk: bỏ nhóm LED, nhánh dây và dây nguồn, cắt đường cáp tại camera cuối (chủ dự án đã xác nhận đúng ở PL21 DRC607).
-- LED ngoài trời dùng khối bảng `P` (block `PGS - Tuongcom`, có B1, B2) và đúng một nhãn `PLxx-LEDOUT-01`. Không thêm nhãn LEDOUT chồng lên chữ kiosk.
+- LED ngoài trời dùng khối bảng `P` (block `PGS - Tuongcom`; mẫu 2 hầm có B1, B2, số hầm khác thì sửa theo) và đúng một nhãn `PLxx-LEDOUT-01`. Không thêm nhãn LEDOUT chồng lên chữ kiosk.
 
 ## 3. Bố trí
 - Một cột, cùng X, bước Y đều bằng khoảng cách hai tủ mẫu chủ dự án đã xếp (DRC607: 2734 mm; dự án khác phải đo lại).
@@ -35,7 +35,7 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 - Nhắc Ctrl+S.
 
 ## 5. Phần chủ dự án vẽ thêm (tủ trung tâm, nhánh 2 sợi)
-- Nhánh tới LED ngoài trời và tới tủ có 2 kiosk ghi thêm `2 X CAT6 UTP`.
+- Nhánh tới LED ngoài trời và tới tủ có 2 kiosk ghi thêm `n X CAT6 UTP` (LED ngoài trời: n = số hầm; tủ 2 kiosk: n = 2).
 - Phòng CCTV: mỗi tủ rack một sợi quang single 4FO (nhãn `nnX CÁP QUANG SINGLE 4FO` = tổng số tủ), ODF 24FO đủ 4 lõi mỗi tủ, switch SFP trung tâm, patch panel, UPS, dây nguồn.
 
 ## 6. Danh sách rà soát sơ đồ
@@ -48,7 +48,7 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 ## 7. Bài học khi chép sơ đồ mẫu sang dự án khác
 - Mỗi tủ trong mẫu nằm PHÍA TRÊN nhãn `PARKING LOT`. Gán đối tượng vào tủ theo tâm khung bao, dải Y `[L - 700, L + 2034)` với L là đáy nhãn, bước tủ 2734 (đo lại ở mẫu khác). Cắt dải đối xứng quanh nhãn sẽ mất biểu tượng.
 - Sơ đồ đủ gồm: các cụm tủ, phòng trung tâm, trục đứng cáp quang và dây nguồn của TỪNG cột, đoạn ngang nối trên cùng. Trục của cột thứ hai chạy từ đoạn ngang xuống tủ cuối.
-- LED ngoài trời đấu từ phía PHẢI tủ (khối biểu tượng, nhãn `2 X CAT6 UTP`, nhãn `PLxx-LEDOUT-01`, hai nhánh dây).
+- LED ngoài trời đấu từ phía PHẢI tủ (khối biểu tượng, nhãn `N X CAT6 UTP` (N = số hầm), nhãn `PLxx-LEDOUT-01`, hai nhánh dây).
 - Trước khi vẽ lại phải xóa sạch lô cũ (theo handle đã ghi), không vẽ chồng.
 - Phải xuất ảnh vùng sơ đồ (PNGOUT) và nhìn trước khi báo xong. Đếm chữ đúng chưa đủ.
 - Số phòng trung tâm (ODF, switch SFP, UPS) chép từ mẫu: liệt kê cho chủ dự án duyệt.

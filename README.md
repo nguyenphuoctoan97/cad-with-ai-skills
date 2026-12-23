@@ -17,7 +17,7 @@ Bộ skill và tài liệu để dạy AI (Claude Code + MCP `mcp-ai-cad-revit`)
 - `skills/cad-led-layout`, `cad-kiosk-layout`, `cad-device-naming`, `cad-schematic-layout`: LED, kiosk, đặt tên, sơ đồ nguyên lý
 - `skills/TEN-BLOCK-EBS.md`: tên block chuẩn
 - `skills/cad-parking-layout/SKILL.md`: quy tắc đặt khung ô đỗ xe
-- `skills/cad-camera-layout/SKILL.md`: quy tắc camera (ưu tiên 6 ô, lối 7600 tim 3800, gộp 2 ô thành 3 ô...)
+- `skills/cad-camera-layout/SKILL.md`: quy tắc camera đang hiệu lực (`BAI-HOC-CAMERA.md` là lịch sử)
 - `tham-khao/`: ảnh mẫu, hướng dẫn MCP, tài liệu skill của add-in
 - `BAN-GIAO-AI-CAD.md`, `TOM-TAT-TOAN-BO-CUOC-TRO-CHUYEN.md`: bàn giao ngữ cảnh dự án
 - `.mcp.json.example`: mẫu cấu hình MCP cho Claude Code

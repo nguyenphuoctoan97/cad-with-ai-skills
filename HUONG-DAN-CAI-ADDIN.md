@@ -1,6 +1,6 @@
 # Hướng dẫn cài add-in "Kho Revit - MCP AI" cho AutoCAD và cho AI nối vào CAD
 
-Add-in này mở một cổng cục bộ (AutoCAD 48885, chỉ nghe 127.0.0.1) để AI (Claude, Codex, Gemini qua agy...) điều khiển AutoCAD/Revit qua MCP. Bộ cài do Kho Revit cung cấp, không nằm trong repo này. Tải/mua tại trang chính thức: https://khorevit.com/product/addin-mcp-ai-cad-revit-2-0-ket-noi-qua-chat-tren-may-tinh/ (file cài dạng `MCP-Ai-Cad-Revit-Setup-2.1.0.exe`; chỉ chạy file tải từ trang này). Chi tiết đầy đủ xem `tham-khao/HUONG-DAN-MCP.html`.
+Add-in này mở một cổng cục bộ (AutoCAD 48885, chỉ nghe 127.0.0.1) để AI (Claude, Codex, Gemini qua agy...) điều khiển AutoCAD/Revit qua MCP. Bộ cài do Kho Revit cung cấp; trong repo có kèm file `MCP-Ai-Cad-Revit-Setup-2.1.0.exe`. Trang chính thức: https://khorevit.com/product/addin-mcp-ai-cad-revit-2-0-ket-noi-qua-chat-tren-may-tinh/ (nên chạy bản tải từ trang này). Chi tiết đầy đủ xem `tham-khao/HUONG-DAN-MCP.html`.
 
 ## 1. Cài add-in vào AutoCAD
 1. Đóng AutoCAD, chạy file cài `MCP Ai Cad - Revit` (bộ cài tự cài Node.js qua winget nếu thiếu; lỗi thì cài Node.js LTS từ nodejs.org).
@@ -16,7 +16,7 @@ Add-in này mở một cổng cục bộ (AutoCAD 48885, chỉ nghe 127.0.0.1) �
 
 ## 3. Dùng skill của repo này
 1. Mở dự án trong thư mục repo, mở AutoCAD với bản vẽ cần làm, kiểm tra Bridge xanh.
-2. Bảo AI: "đọc `skills/cad-camera-layout/SKILL.md` và `skills/cad-parking-layout/SKILL.md` rồi làm theo" (hoặc chép hai thư mục đó vào `~/.claude/skills`).
+2. Bảo AI: "đọc `AGENTS.md` rồi làm theo". Giữ nguyên cấu trúc thư mục repo vì các skill trỏ đường dẫn tương đối tới nhau.
 3. AI chạy `cad_status` đầu tiên để xác nhận đúng bản vẽ.
 4. Plugin không có lệnh lưu: **tự bấm Ctrl+S** khi duyệt xong.
 

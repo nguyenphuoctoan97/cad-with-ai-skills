@@ -18,6 +18,8 @@ Bản vẽ mới và template dùng tên `EBS-`. Bản vẽ cũ (vd DRC607) và 
 | `01 SPACE` / `02 SPACE` / `03 SPACE` | `EBS-01-SPACE` / `EBS-02-SPACE` / `EBS-03-SPACE` |
 | `01 SPACE KT` | `EBS-01-SPACE-KT` |
 
+Chưa có tên chuẩn EBS, dùng tên trong bản vẽ: `RACK PLOT` (tủ và vòng 40 m), `TU-RACK-*U` (chi tiết tủ), `PGS - Tuongcom` (bảng LED ngoài trời trên sơ đồ).
+
 Đổi tên định nghĩa block bằng `vla-put-name` (đổi luôn mọi bản chèn). Hỏi chủ dự án bộ tên trước khi đổi.
 
 ## Phóng bảng ghi chú cho khớp mặt bằng

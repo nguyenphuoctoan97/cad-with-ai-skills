@@ -1,5 +1,7 @@
 # Tóm tắt toàn bộ cuộc trò chuyện CAD
 
+> Tệp lịch sử. Một số quyết định đã thay đổi (vd ô xe lăn nay dùng `01 SPACE KT`); quy tắc đang hiệu lực nằm trong `skills/`.
+
 Tài liệu này bàn giao **ngữ cảnh của cuộc trò chuyện**, không thay thế việc đọc bản vẽ DWG. AI tiếp nhận đọc tệp này, `BAN-GIAO-AI-CAD.md`, ảnh mẫu và hướng dẫn MCP trước khi vẽ.
 
 ## 1. Mục tiêu và cách làm việc của chủ dự án
