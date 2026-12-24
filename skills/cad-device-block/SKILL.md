@@ -1,0 +1,99 @@
+---
+name: cad-device-block
+description: Quy trình dựng bộ block CAD thiết bị 1:1 (mm) từ catalogue và bản vẽ DIMENSIONS/INSTALLATION của hãng; tách nét PDF vector hoặc dò nét từ ảnh, đặt tên EBS-<loại>-<cỡ>-<mặt>, gom vỏ chung, dựng theo cỡ cho lệnh DOIDOI, kiểm hộp bao và phối hợp 3 AI
+---
+
+# Dựng block thiết bị từ catalogue hãng
+
+Dựng bộ block 2D/3D đúng kích thước thật từ tài liệu hãng để dùng cho mặt bằng, chi tiết lắp đặt và thư viện đổi cỡ.
+
+## 1. Tài liệu cần chuẩn bị
+- Cần đủ 4 nguồn: bản vẽ **DIMENSIONS**, bản vẽ **INSTALLATION**, **datasheet** và ảnh sản phẩm.
+- Ảnh sản phẩm thường dùng chung giữa nhiều biến thể (khác mặt ống kính, mặt sau, số dòng hiển thị). Luôn lấy **datasheet** và bản vẽ kích thước làm căn cứ chốt cấu hình; ảnh chỉ dùng đối chiếu hình dáng bề mặt.
+
+## 2. Tách nét từ PDF vector và bản vẽ ảnh
+- **PDF vector**: tách trực tiếp đoạn thẳng, đường cong Bézier (chia đoạn nhỏ) và hình chữ nhật; chú ý trang xoay **90 độ** (nhân tọa độ với ma trận xoay trang `rotation_matrix` trước khi cắt vùng).
+- Lọc nét theo khung hình chiếu, bỏ nét trùng, nối các đoạn liền đầu mút thành polyline khép kín/liền mạch và giản lược đỉnh thẳng hàng.
+- **Nét tách từ PDF chỉ là số đo để dựng lại, không dùng thẳng làm block.** Nét tách ra hay đứt ở góc bo, chồng nhau và lệch trái phải. Vẽ lại vỏ bằng polyline kín, đối xứng qua tim, góc bo bằng cung; bỏ các nét đôi quá sát. Riêng hình phối cảnh 3D được giữ nét tách.
+- **Tính tỉ lệ sang mm**: lấy một kích thước ghi trên hình để tính hệ số quy đổi `mm`, lật trục Y về hệ tọa độ CAD, rồi **kiểm chéo bằng kích thước thứ hai** (ưu tiên phương vuông góc) trước khi dựng.
+- **Bản vẽ là ảnh**: dò đường nét biên ngoài và lỗ trong bằng xử lý ảnh, quy đổi về mm theo kích thước danh định và **ghi rõ sai số** (mm).
+
+## 3. Quy tắc cố định
+- Mọi block luôn ở tỉ lệ **`1:1`**, đơn vị **`mm`** (`$INSUNITS = 4`, `$MEASUREMENT = 1`), đúng kích thước thật của thiết bị.
+- **Ngoại lệ duy nhất: ký hiệu camera trên mặt bằng** (`EBS-CAMERA-ITC-02/03/06`). Thân thật chỉ 120 x 136 nên in ra không thấy; thân được dựng sẵn **gấp 10** (1200 x 1360) ngay trong định nghĩa block, vẫn chèn tỉ lệ `1`. Nét chữ V vẫn dừng đúng vị trí ô đỗ thật. Không dùng ký hiệu này để đo kích thước máy; chi tiết lắp đặt dùng các block `EBS-CAMERA-CT-...` đúng 1:1.
+- Thiết bị khác muốn phóng ký hiệu thì hỏi chủ dự án trước.
+- **Mọi block camera có tim**: hai nét chấm gạch màu đỏ (màu 1) cắt nhau tại tâm thân, điểm chèn của mặt bằng trùng tim. Vẽ nét chấm gạch bằng đoạn thẳng thật để không phụ thuộc `LTSCALE`.
+- **Không** chèn block con có tỉ lệ khác `1`; các phần tử lặp (ô số, mũi tên, lỗ bu-lông) dựng đúng kích thước thật rồi chèn tỉ lệ `1`.
+
+## 4. Phân tách mặt, đặt tên và điểm chèn
+- Mỗi mặt là một block riêng: mặt bằng (nhìn trên `TREN`/`MAT-BANG`, nhìn dưới `DUOI`), mặt đứng trước (`TRUOC`), sau (`SAU`), hông (`HONG`), phối cảnh (`3D`) và mặt cắt lắp đặt (`LAP-...`).
+- Cách đặt tên: **`EBS-<loại>-<cỡ>-<mặt>`** (bỏ `<cỡ>` với các mặt dùng chung không thay đổi theo cỡ).
+- **Điểm chèn thống nhất giữa các mặt** để ghép chi tiết không bị lệch: mặt đứng và mặt cắt lắp đặt đặt gốc tại **giữa cạnh đáy thân/đế** (`0, 0`); mặt bằng nhìn trên và nhìn dưới đặt gốc tại **tâm thân** (`0, 0`).
+
+## 5. Vỏ dùng chung và dòng sản phẩm theo cỡ
+- Phần dùng chung vỏ chỉ dựng **một bộ block chung** cho các mặt giống nhau (hông, trên, 3D, đế); chỉ tách riêng các mặt khác nhau (mặt trước có ống kính hay bịt kín, mặt dưới theo số hướng nhìn).
+- Dòng sản phẩm thay đổi theo cỡ (**số chỗ, số hướng, số dòng**) thì dựng bằng **công thức** từ bảng thông số (kích thước vỏ, tâm tai treo, vị trí ô hiển thị, cửa bảo trì) và đưa vào lệnh đổi cỡ **`DOIDOI`** giữ nguyên điểm chèn.
+
+## 6. Mặt cắt lắp đặt
+- Tách bạch rõ phần hãng ghi và phần giả định trên cùng bản vẽ mặt cắt:
+  - **Phần hãng ghi**: kích thước thân máy, tai treo, bích đế, tâm lỗ bu-lông, khoảng hở lắp đặt theo tài liệu INSTALLATION.
+  - **Phần giả định**: máng cáp, chiều dài ty ren, bề dày trần, móng bê tông, ống luồn cáp.
+- Mọi chi tiết giả định phải nói rõ là **theo thiết kế** (nên tách màu/nét riêng để dễ chỉnh theo từng công trình).
+
+## 7. Kiểm tra trước khi chốt
+- **Phóng to soát góc và mép**: mọi đường bao phải kín, không hở, không chồng nét; giao điểm tim phải trùng điểm chèn.
+- **Thử trên bản vẽ sạch**: bản vẽ đã có block cùng tên sẽ giữ định nghĩa cũ, chèn lại không thấy bản mới.
+- **Đo hộp bao (bounding box)** của từng block theo X, Y rồi so với datasheet; ghi nhận sai số nếu tách từ ảnh.
+- Kiểm tỉ lệ mọi block và block con bằng **`1`**, đơn vị bản vẽ là **`mm`**.
+- Xuất và **xem ảnh từng block** (kiểm đủ nét, đúng chiều mũi tên/chữ, không vỡ hatch, không dính nét thừa từ hình chiếu kế bên).
+- **Chèn thử trong CAD**: kiểm khớp điểm chèn khi ghép mặt đứng – hông – mặt cắt, kiểm màu/nét, và thử chạy **`DOIDOI`** qua lại giữa các cỡ.
+
+## 8. Chia việc 3 AI
+- **Claude**: tách nét, dựng và sửa bản vẽ/block, cập nhật công thức vào lệnh `DOIDOI`.
+- **Codex**: đo hộp bao, kiểm tỉ lệ/đơn vị, đối chiếu thông số và soát chỉ đọc (không chỉnh sửa bản vẽ).
+- **Anty**: lập bảng thông số từ tài liệu hãng, tổng hợp sai số/giả định và viết tài liệu.
+
+## 9. Lỗi thường gặp và cách tránh
+- **Quên trang PDF xoay 90 độ**: cắt trượt khung hoặc hình quay sai chiều → luôn áp dụng ma trận xoay trang trước khi quy đổi tọa độ và cắt vùng.
+- **Tin ảnh sản phẩm dùng chung**: dựng sai số ống kính hoặc mặt sau → luôn đối chiếu từng biến thể theo datasheet và bản vẽ DIMENSIONS.
+- **Tính tỉ lệ từ một cạnh hoặc quên lật trục Y**: hình méo tỉ lệ hoặc ngược trên dưới → luôn kiểm chéo bằng kích thước thứ hai và đảo trục Y khi chuyển sang CAD.
+- **Đưa thẳng nét PDF vào block**: nét không liền, nhìn xấu, không có tim → dựng lại bằng đường kín theo mục 2 và 3.
+- **Phóng to ký hiệu ngoài ngoại lệ ở mục 3 hoặc chèn block con tỉ lệ khác `1`**: lệch kích thước khi ghép chi tiết → giữ cứng tỉ lệ `1:1`, đơn vị `mm` cho cả block cha và block con.
+- **Lệch điểm chèn giữa các mặt**: ghép mặt cắt bị nhảy vị trí hoặc `DOIDOI` làm lệch thiết bị → chốt quy ước gốc tọa độ thống nhất ngay từ đầu.
+- **Trộn phần giả định với thông số hãng**: dễ hiểu nhầm kích thước máng cáp, ty treo, móng là tiêu chuẩn hãng → tách nét và ghi chú rõ là *theo thiết kế*.
+- **Chỉ đọc số liệu mà không xem ảnh và chèn thử**: bỏ sót nét hở, vỡ hatch hoặc mất chi tiết → bắt buộc xem ảnh từng block và chèn thử trên CAD trước khi bàn giao.
+
+## 10. Bảng thiết bị bãi xe đã dựng
+Chỉ ghi mã gốc của hãng. **Không** ghi giá, **không** ghi mã đã đổi. Đổi thiết bị thì mở lại datasheet, không suy từ bảng này.
+
+### Camera tìm xe (vỏ chung, rộng 120 x sâu 136 x cao 105; ren M33 x 1.5, lắp đáy máng cáp; PoE/PoE+ hoặc 12 VDC)
+| Mã gốc | Số chỗ | Ống kính | Ký hiệu mặt bằng | Mặt dưới 1:1 |
+|---|---|---|---|---|
+| `ITC214-PH5B-F3-POE` | 2 | 1 x 3.6 mm | `EBS-CAMERA-ITC-02` | `EBS-CAMERA-CT-DUOI-02` |
+| `ITC414-PH5B-F2-POE` | 3 | 1 x 2.8 mm | `EBS-CAMERA-ITC-03` | `EBS-CAMERA-CT-DUOI-03` |
+| `ITC414-PH5B-TF2-POE` | 6 | 2 ống kính, hai phía | `EBS-CAMERA-ITC-06` | `EBS-CAMERA-CT-DUOI-06` |
+
+Mặt dùng chung: `EBS-CAMERA-CT-TRUOC`, `-SAU-KIN` (phía không có ống kính), `-HONG`, `-HONG-LOA`, `-TREN`, `-3D`, `-LAP-MANG`.
+
+### LED chỉ hướng trong nhà (cao 251, tính cả tai treo 277.5; dày 65; treo ty M8; 100-240 VAC, RJ-45 truyền dữ liệu)
+| Mã gốc | Số hướng | Rộng | Tâm tai treo từ tim | Block |
+|---|---|---|---|---|
+| `IPMPGI-1031` | 1 | 757 | ±251 | `EBS-LED-TRONG-1H-...` |
+| `IPMPGI-1032` | 2 | 1245 | ±450 | `EBS-LED-TRONG-2H-...` |
+| `IPMPGI-1033` | 3 | 1733 | ±671 | `EBS-LED-TRONG-3H-...` |
+
+Mặt: `TRUOC`, `SAU`, `TREN`, `LAP-TRAN`; dùng chung `EBS-LED-TRONG-HONG`, `EBS-LED-TRONG-HONG-LAP-TRAN`.
+
+### LED ngoài trời (thân rộng 700, dày 144.1; đế 840 x 260 x 6, 6 lỗ Ø24, bu lông M16 x 150; ô LED 320 x 160; 100-240 VAC, số cổng mạng = số dòng)
+| Mã gốc | Số dòng | Cao | Block |
+|---|---|---|---|
+| `IPMPGI-211AA` | 1 | 2006 | `EBS-LED-NGOAI-1D-...` |
+| `IPMPGI-221AB` | 2 | 2006 | `EBS-LED-NGOAI-2D-...` |
+| `IPMPGI-231AB` | 3 | 2006 | `EBS-LED-NGOAI-3D-...` |
+| `IPMPGI-241AB` | 4 | 2206 | `EBS-LED-NGOAI-4D-...` |
+| `IPMPGI-251AB` | 5 | 2406 | `EBS-LED-NGOAI-5D-...` |
+| `IPMPGI-261AB` | 6 | 2606 | `EBS-LED-NGOAI-6D-...` |
+
+Mặt: `TRUOC`, `SAU`, `HONG`; dùng chung `EBS-LED-NGOAI-MAT-BANG`, `-DE`, `-LAP-MONG`. Bản vẽ hãng của `231AB` và `261AB` là ảnh nên vị trí chi tiết trên thân sai số khoảng ±3 mm; kích thước bao theo số hãng ghi.
+
+**Nguồn LED:** datasheet các mã trên ghi nguồn 100-240 VAC. Nếu dự án định cấp nguồn LED qua PoE thì phải hỏi chủ dự án trước khi vẽ nguồn và tính công suất switch.

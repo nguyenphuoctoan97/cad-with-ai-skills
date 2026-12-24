@@ -18,9 +18,15 @@ Bản vẽ mới và template dùng tên `EBS-`. Bản vẽ cũ (vd DRC607) và 
 | `01 SPACE` / `02 SPACE` / `03 SPACE` | `EBS-01-SPACE` / `EBS-02-SPACE` / `EBS-03-SPACE` |
 | `01 SPACE KT` | `EBS-01-SPACE-KT` |
 
+## Bộ camera và LED dựng theo catalogue (từ 2026-12-25)
+Tên mới: `EBS-CAMERA-ITC-02/03/06` (ký hiệu mặt bằng), `EBS-CAMERA-CT-...`, `EBS-LED-TRONG-{1..3}H-...`, `EBS-LED-NGOAI-{1..6}D-...`. Bảng mã gốc, kích thước và các mặt: `skills/cad-device-block/SKILL.md` mục 10. Tên ở bảng trên vẫn đúng cho bản vẽ đã làm trước đó; hai bộ có kích thước và điểm chèn khác nhau, không thay lẫn bằng cách đổi tên.
+
 Chưa có tên chuẩn EBS, dùng tên trong bản vẽ: `RACK PLOT` (tủ và vòng 40 m), `TU-RACK-*U` (chi tiết tủ), `PGS - Tuongcom` (bảng LED ngoài trời trên sơ đồ).
 
 Đổi tên định nghĩa block bằng `vla-put-name` (đổi luôn mọi bản chèn). Hỏi chủ dự án bộ tên trước khi đổi.
 
 ## Phóng bảng ghi chú cho khớp mặt bằng
 Hệ số = tỉ lệ camera trên mặt bằng / tỉ lệ camera trong bảng (CT5: 2.8438 / 1.0136 = 2.806). Phóng toàn bộ đối tượng của bảng quanh một góc, chọn góc sao cho vùng nở ra đang trống.
+
+## Thư viện block và lệnh DOIDOI
+Các file DWG `EBS-...` và lệnh `DOIDOI` nằm trong thư mục `00. LIBRARY` ở máy của chủ dự án, **không có trên GitHub**. Máy khác cần dùng thì xin thư mục này; chưa có thì dựng lại theo `skills/cad-device-block/SKILL.md`.

@@ -16,6 +16,10 @@ Khi bắt đầu làm việc trên **mỗi bản vẽ bãi xe** trong dự án n
 
 9. Sau khi đặt tên thiết bị, đọc `skills/cad-schematic-layout/SKILL.md` để vẽ sơ đồ nguyên lý từng tủ rack (số CAT6, số switch, xếp cột đều trong khung).
 
+10. Sau chi tiết tủ, đọc `skills/cad-wiring-diagram/SKILL.md` để vẽ sơ đồ đấu nối trong tủ, đi dây theo từng hệ thống.
+
+11. Khi cần block thiết bị mới hoặc chi tiết lắp đặt (mặt bằng, mặt đứng, mặt cắt), đọc `skills/cad-device-block/SKILL.md`: dựng block từ catalogue hãng, có bảng mã gốc camera và LED.
+
 ## Tên block
 Đọc `skills/TEN-BLOCK-EBS.md`: bản vẽ mới dùng tên `EBS-`, bản cũ dùng tên gốc.
 

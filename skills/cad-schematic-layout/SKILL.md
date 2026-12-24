@@ -73,5 +73,5 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 - W/cái lấy tạm theo dự án mẫu phải ghi rõ là tạm, thay theo datasheet.
 
 ## 11. Đổi cỡ tủ rack
-- `tu-rack-u.lsp` (cùng thư mục): lệnh `DOIU`, chọn block `TU-RACK-*U`, nhập số U (6..47). Cần sẵn block `TU-RACK-12U`.
+- Đổi cỡ vỏ tủ bằng lệnh **`DOIDOI`** (`00. LIBRARY/lisp/doidoi.lsp`, dùng chung cho mọi vật tư): bấm vào block `EBS-RACK-xxU` (block cũ `RACK xxU`, `TU-RACK-xxU` cũng được), nhập số U (6..47). **Từ 10U có bánh xe**, 9U trở xuống không có (chủ dự án chốt). `RACK xxU` được đổi sang vỏ `EBS-RACK-xxU`, cùng điểm chèn. `TU-RACK-xxU` cần sẵn `TU-RACK-12U` trong bản vẽ.
 - Lỗi "Unable to load": kiểm tra tên file bản tải về (đuôi ` (1)`), đường dẫn và Trusted Locations.
