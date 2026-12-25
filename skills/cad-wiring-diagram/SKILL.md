@@ -61,7 +61,7 @@ Hệ khác ngoài tủ bãi xe (trung tâm CCTV, tủ tầng, quang, tổng đà
 ## Trước khi vẽ
 
 - Hỏi/chốt: dự án có đi qua patch panel không; các hệ thống trong tủ, switch nào chung hệ (để nối tầng).
-- Lấy danh sách thiết bị theo tủ từ file đặt tên; cộng cổng PoE (LED ngoài trời tính N cổng, N = số hầm).
+- Lấy danh sách thiết bị theo tủ từ file đặt tên; cộng cổng mạng (LED ngoài trời tính N cổng, N = số hầm).
 - Quang single mode hay multimode theo sơ đồ nguyên lý của dự án.
 - Không ghi model, tiết diện cáp hay tên tủ nguồn nếu chủ dự án chưa cho.
 - Kiểm vùng đặt khung đang trống; không sửa sơ đồ mẫu.

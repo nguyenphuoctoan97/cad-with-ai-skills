@@ -13,7 +13,7 @@ Làm sau `cad-device-naming`. Mỗi tủ một cụm sơ đồ, xếp thành m�
 - Chủ dự án thường chỉnh tay vài tủ sau khi xem. Tủ đã chỉnh là mẫu mới: một mẫu cho tủ không kiosk, một mẫu cho tủ có kiosk, một mẫu cho tủ có LED ngoài trời. Trước khi nhân tiếp phải đọc lại mẫu, không dùng bản copy cũ.
 
 ## 2. Quy tắc số liệu (chủ dự án)
-- `nnX CAT6 UTP` = tổng sợi cáp của tủ: camera + LED + kiosk + N x LED ngoài trời, với **N = số hầm** (mỗi hầm một sợi CAT6, một cổng PoE). Ví dụ dự án 2 hầm: 16 + 3 + 1 + 2 = 22; dự án 3 hầm: 16 + 3 + 1 + 3 = 23.
+- `nnX CAT6 UTP` = tổng sợi cáp của tủ: camera + LED + kiosk + N x LED ngoài trời, với **N = số hầm** (mỗi hầm một sợi CAT6, một cổng mạng; LED lấy nguồn 100-240 VAC từ tủ rack gần nhất, không qua PoE; sơ đồ phải có dây nguồn từ tủ tới nhóm LED). Ví dụ dự án 2 hầm: 16 + 3 + 1 + 2 = 22; dự án 3 hầm: 16 + 3 + 1 + 3 = 23.
 - Switch 24 cổng: CAT6 lớn hơn 24 thì `2x`, từ 24 trở xuống thì `1x`. Không được giữ nguyên `2x` của tủ mẫu. Quá 48 sợi thì hỏi chủ dự án.
 - Số đếm lấy từ nhãn tên thiết bị `PLxx-...` đang có trong bản vẽ, đếm lại nếu thiết bị đã đổi.
 - Nhóm camera và LED chỉ ghi số đầu, `xN`, số cuối. LED từ 10 trở lên viết hai chữ số bình thường.

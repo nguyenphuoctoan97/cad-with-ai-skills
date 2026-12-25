@@ -96,4 +96,4 @@ Mặt: `TRUOC`, `SAU`, `TREN`, `LAP-TRAN`; dùng chung `EBS-LED-TRONG-HONG`, `EB
 
 Mặt: `TRUOC`, `SAU`, `HONG`; dùng chung `EBS-LED-NGOAI-MAT-BANG`, `-DE`, `-LAP-MONG`. Bản vẽ hãng của `231AB` và `261AB` là ảnh nên vị trí chi tiết trên thân sai số khoảng ±3 mm; kích thước bao theo số hãng ghi.
 
-**Nguồn LED:** datasheet các mã trên ghi nguồn 100-240 VAC. Nếu dự án định cấp nguồn LED qua PoE thì phải hỏi chủ dự án trước khi vẽ nguồn và tính công suất switch.
+**Nguồn LED:** datasheet các mã trên ghi nguồn 100-240 VAC. Chủ dự án chốt 2026-12-25: LED (trong nhà và ngoài trời) cấp nguồn 100-240 VAC riêng, lấy từ tủ rack gần nhất, RJ-45 chỉ truyền dữ liệu; PoE chỉ dùng cho camera PoE. Không tính LED vào công suất PoE của switch.

@@ -1,14 +1,14 @@
 ---
 name: cad-device-naming
-description: Gán tủ rack PoE (vòng 40 m), đặt tên thiết bị PLxx-ITC/LED/LEDOUT/KIOSK-yy, xếp nhãn không chồng, tổng hợp số cổng switch theo tủ, sau khi đã làm camera, LED và kiosk
+description: Gán tủ rack (vòng 40 m), đặt tên thiết bị PLxx-ITC/LED/LEDOUT/KIOSK-yy, xếp nhãn không chồng, tổng hợp số cổng switch theo tủ, sau khi đã làm camera, LED và kiosk
 ---
 
-# Đặt tên thiết bị theo tủ rack và tổng hợp cổng PoE
+# Đặt tên thiết bị theo tủ rack và tổng hợp cổng mạng
 
-Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị PoE có tên `PL<tủ>-<loại>-<số>`, nhãn gọn không chồng, và bảng số cổng mỗi tủ.
+Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị nối về tủ có tên `PL<tủ>-<loại>-<số>`, nhãn gọn không chồng, và bảng số cổng mỗi tủ.
 
 ## 1. Tủ rack và vòng 40 m
-- Block `RACK PLOT` (layer `C-PRKG`) chứa sẵn: vòng tròn bán kính 40000 mm (layer `0`), chữ `LOCAL RACK 6U-D600`, switch 24 port, ODF. Vòng 40 m là phạm vi đường thẳng cho thiết bị PoE (cáp thực đi vòng nên dài hơn, giới hạn 90 đến 100 m).
+- Block `RACK PLOT` (layer `C-PRKG`) chứa sẵn: vòng tròn bán kính 40000 mm (layer `0`), chữ `LOCAL RACK 6U-D600`, switch 24 port, ODF. Vòng 40 m là phạm vi đường thẳng cho thiết bị nối CAT6 về tủ (cáp thực đi vòng nên dài hơn, giới hạn 90 đến 100 m).
 - Tâm vòng = điểm chèn trừ (113422, 29031). Điểm chèn của block rất xa hình học, luôn tính bằng tâm vòng, không dùng điểm chèn.
 - Nhãn tên tủ là MText `PARKING LOT 01` (màu vàng, layer `ELV-DAY IBS`, căn giữa-trên), đặt ngay dưới dòng `LOCAL RACK` của tủ: lệch (+5, -863) so với tâm vòng. Sao chép MText mẫu rồi đổi số; không sửa block.
 - Đánh số tủ từ tây sang đông, cùng cột thì từ trên xuống dưới. Tủ 01 là tủ tây-bắc.
@@ -42,8 +42,9 @@ Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị PoE có tên `PL<t�
 - Cẩn thận khi chuyển giữa hai bản vẽ: lệnh `vla-activate` có thể chưa kịp đổi, và lệnh dịch chuyển theo handle sẽ chạy sai bản vẽ. Luôn đọc cad_status (đường dẫn file) ngay trước khi nạp lisp sửa bản vẽ. Mọi lệnh dịch tương đối chỉ chạy MỘT lần, đo lại trước khi chạy lại.
 - Người dùng có thể đã tự dời LED sau khi đặt tên: khi ghép nhãn với LED, ghép một-một theo khoảng cách (tham lam), không dùng toạ độ cũ.
 
-## 5. Tổng hợp cổng PoE
-- Camera, LED chỉ hướng, kiosk: mỗi thiết bị 1 cổng (xác nhận kiosk với người dùng). **LED ngoài trời: số cổng PoE bằng số hầm** (2 hầm: 2 cổng; 3 hầm: 3 cổng; 4 hầm: 4 cổng). Màn hình hiển thị và ZCU không tính khi chưa gán tủ.
+## 5. Tổng hợp cổng mạng
+- **PoE chỉ cấp nguồn cho camera PoE.** LED trong nhà và ngoài trời dùng nguồn 100-240 VAC riêng lấy từ tủ rack gần nhất, cổng mạng chỉ truyền dữ liệu: vẫn tính cổng switch và sợi CAT6, không tính vào công suất PoE.
+- Camera, LED chỉ hướng, kiosk: mỗi thiết bị 1 cổng (xác nhận kiosk với người dùng). **LED ngoài trời: số cổng mạng bằng số hầm** (2 hầm: 2 cổng; 3 hầm: 3 cổng; 4 hầm: 4 cổng). Màn hình hiển thị và ZCU không tính khi chưa gán tủ.
 - Bảng theo tủ: số camera, LED, kiosk, LEDOUT (kèm số cổng của nó), tổng cổng, số switch 24 cổng (nhãn tủ ghi `SWITCH 24 Port`) và số switch 48 cổng. Chưa trừ cổng switch có sẵn trong block và chưa chừa dự phòng; hỏi người dùng tỉ lệ dự phòng (thường 10 đến 20%).
 - Hầm 1 DRC607 (tham khảo, không sao chép sang dự án khác): 15 tủ, 360 camera, 83 LED, 10 kiosk, 2 LEDOUT, tổng 455 cổng (bảng cũ tính mỗi LEDOUT 1 cổng, đếm lại theo quy tắc trên trước khi dùng); PL05 và PL10 vừa 24 cổng, các tủ còn lại cần hơn 24.
 
@@ -58,5 +59,5 @@ Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị PoE có tên `PL<t�
 ## 7. Bài học thêm
 - LED bị mirror có xscale âm: tính tâm bằng khung bao AutoCAD, không tính từ điểm chèn và offset.
 - LED ngoài trời nhiều lớp (mỗi hầm một lớp): một thiết bị, một nhãn `PLxx-LEDOUT-01`, số cổng bằng số hầm.
-- DRC607 cấp nguồn và tín hiệu qua PoE, không đặt bộ nguồn `PS 220V 54V 120W`. Dự án khác hỏi lại.
+- Không đặt bộ nguồn `PS 220V 54V 120W`: camera lấy nguồn PoE từ switch, LED lấy 100-240 VAC trực tiếp (chủ dự án chốt 2026-12-25, thay cách cấp nguồn LED qua PoE đã dùng ở DRC607).
 - Nhiều hầm: đánh số tủ theo hầm (hầm 1 từ PL01, hầm sau nối tiếp), trong hầm từ tây sang đông.
