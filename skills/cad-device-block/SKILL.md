@@ -75,6 +75,18 @@ Chỉ ghi mã gốc của hãng. **Không** ghi giá, **không** ghi mã đã đ
 
 Mặt dùng chung: `EBS-CAMERA-CT-TRUOC`, `-SAU-KIN` (phía không có ống kính), `-HONG`, `-HONG-LOA`, `-TREN`, `-3D`, `-LAP-MANG`.
 
+### Camera tìm xe bản nối tầng (không đuôi POE, vỏ và lắp đặt giống bản PoE)
+| Mã gốc | Số chỗ | Công suất | Nối tầng theo datasheet | Theo hướng dẫn sử dụng V2.0.0 |
+|---|---|---|---|---|
+| `ITC214-PH5B-F3` | 2 | < 8.5 W | 6 máy | 8 máy một cảm biến |
+| `ITC414-PH5B-F2` | 3 | < 8.5 W | 6 máy | 8 máy một cảm biến |
+| `ITC414-PH5B-TF2` | 6 | < 12 W | 4 máy | 4 máy hai cảm biến |
+
+- Nguồn vào 12-48 VDC, chuẩn 48 VDC; không nhận PoE. Chủ dự án chốt 2026-12-25: dùng bộ nguồn `FSP120-AWAN3` 54 VDC 120 W, đã chạy ổn định thực tế ở công trình. Đây là kinh nghiệm thực tế, cao hơn dải hãng ghi; hồ sơ trình duyệt có thể bị hỏi điểm này.
+- Đuôi dây 4 nhánh: RJ45 `IN`, RJ45 `OUT`, cầu đấu nguồn 2 chân (1: 48V_IN, 2: GND_IN), cầu đấu đèn ngoài 4 chân (12V_OUT, GND_OUT, RS-485 A, RS-485 B).
+- Đấu: camera đầu nhận mạng vào `IN` và nguồn DC vào cầu đấu 2 chân; `OUT` máy trước nối `IN` máy sau bằng một sợi cáp mạng, sợi này mang cả mạng lẫn nguồn. Hãng không ghi khoảng cách giữa hai máy.
+- Hai tài liệu hãng ghi số máy nối tầng khác nhau; **chủ dự án chốt 2026-12-25: 1 bộ nguồn 54V 120 W cấp tối đa 4 camera**, mọi loại, nên mỗi chuỗi tối đa 4 máy. Bộ nguồn đặt trong hộp nhựa 200 x 200 gắn trần, gần camera đầu line (phải đặt chéo và dùng đầu cắm AC cong 90 độ, khe hở chỉ khoảng 6 mm); CAT6 nhảy 1-2, 2-3, 3-4. Mỗi line về tủ một sợi CAT6 và một cổng switch.
+
 ### LED chỉ hướng trong nhà (cao 251, tính cả tai treo 277.5; dày 65; treo ty M8; 100-240 VAC, RJ-45 truyền dữ liệu)
 | Mã gốc | Số hướng | Rộng | Tâm tai treo từ tim | Block |
 |---|---|---|---|---|
@@ -108,6 +120,6 @@ Mặt: `TRUOC`, `SAU`, `HONG`, `MAT-BANG` (gốc ở tâm đế), `DE`, `LAP-SAN
 |---|---|---|---|
 | `FSP120-AWAN3` | 151.3 x 75.6 x 25.4 | vào 90-264 VAC (ổ C14), ra 54 VDC 2.22 A, 120 W | `EBS-PSU-54V-120W-...` |
 
-Mặt: `TREN`, `DUOI`, `HONG`, `DAU-AC`, `DAU-DC`. Dây ra dài 1500, giắc tròn 4 chân: chân 1-2 dương, 3-4 âm. Hãng ghi giắc DC có thể thay đổi, xác nhận khi đặt hàng. Tên `EBS-PSU-54V-120W` không có đuôi là ký hiệu sơ đồ. Cách đấu với camera: chờ chủ dự án hướng dẫn.
+Mặt: `TREN`, `DUOI`, `HONG`, `DAU-AC`, `DAU-DC`. Dây ra dài 1500, giắc tròn 4 chân: chân 1-2 dương, 3-4 âm. Hãng ghi giắc DC có thể thay đổi, xác nhận khi đặt hàng. Tên `EBS-PSU-54V-120W` không có đuôi là ký hiệu sơ đồ. Cấp cho camera bản nối tầng, xem mục camera ở trên.
 
 **Nguồn LED:** datasheet các mã trên ghi nguồn 100-240 VAC. Chủ dự án chốt 2026-12-25: LED (trong nhà và ngoài trời) cấp nguồn 100-240 VAC riêng, lấy từ tủ rack gần nhất, RJ-45 chỉ truyền dữ liệu; PoE chỉ dùng cho camera PoE. Không tính LED vào công suất PoE của switch.

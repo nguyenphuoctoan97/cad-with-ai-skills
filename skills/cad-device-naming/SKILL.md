@@ -60,5 +60,5 @@ Làm sau camera, LED, kiosk. Mục tiêu: mỗi thiết bị nối về tủ có
 - LED bị mirror có xscale âm: tính tâm bằng khung bao AutoCAD, không tính từ điểm chèn và offset.
 - LED ngoài trời nhiều lớp (mỗi hầm một lớp): một thiết bị, một nhãn `PLxx-LEDOUT-01`, số cổng bằng số hầm.
 - LED lấy 100-240 VAC trực tiếp (chủ dự án chốt 2026-12-25, thay cách cấp nguồn LED qua PoE đã dùng ở DRC607).
-- Camera 2/3/6 chỗ có hai giải pháp nguồn: PoE từ switch (không đặt bộ nguồn), hoặc không PoE, dùng bộ nguồn `PS 220V 54V 120W` (`EBS-PSU-54V-120W`). Hỏi chủ dự án dùng giải pháp nào. Cách đấu và số camera mỗi bộ nguồn: chưa có hướng dẫn, không tự suy ra.
+- Camera 2/3/6 chỗ có hai giải pháp nguồn: PoE từ switch (không đặt bộ nguồn), hoặc không PoE, dùng bộ nguồn `PS 220V 54V 120W` (`EBS-PSU-54V-120W`). Hỏi chủ dự án dùng giải pháp nào. Giải pháp không PoE dùng mã camera khác (không đuôi POE), nối tầng qua cáp mạng: xem `cad-device-block` mục 10. 1 bộ nguồn cấp tối đa 4 camera. Mỗi chuỗi tính 1 cổng switch và 1 sợi CAT6 về tủ, cộng các sợi nối giữa camera.
 - Nhiều hầm: đánh số tủ theo hầm (hầm 1 từ PL01, hầm sau nối tiếp), trong hầm từ tây sang đông.
