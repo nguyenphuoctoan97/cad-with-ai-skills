@@ -34,6 +34,11 @@ Dựng bộ block 2D/3D đúng kích thước thật từ tài liệu hãng đ�
 - Phần dùng chung vỏ chỉ dựng **một bộ block chung** cho các mặt giống nhau (hông, trên, 3D, đế); chỉ tách riêng các mặt khác nhau (mặt trước có ống kính hay bịt kín, mặt dưới theo số hướng nhìn).
 - Dòng sản phẩm thay đổi theo cỡ (**số chỗ, số hướng, số dòng**) thì dựng bằng **công thức** từ bảng thông số (kích thước vỏ, tâm tai treo, vị trí ô hiển thị, cửa bảo trì) và đưa vào lệnh đổi cỡ **`DOIDOI`** giữ nguyên điểm chèn.
 
+### Tai rack của thiết bị 19 inch (chủ dự án chốt 2026-12-25)
+- Mọi thiết bị gắn rack (patch panel, switch, ODF, PDU, UPS, đầu ghi, âm thanh, mâm) dùng chung một kiểu tai: lỗ hình bầu 11.8 x 5.2, bên trong có **dấu cộng 2 nét chạm mép lỗ**, đủ ở mọi góc.
+- Tâm dấu cộng là điểm bắt khi đặt vào tủ, nên phải **trùng tâm lỗ thanh rack**: hai bên cách nhau 464, cách đáy U 7.3 và 36.7. Tai phải đối xứng gương với tai trái.
+- Sửa kiểu tai thì sửa ở hàm dùng chung, rồi tạo lại toàn bộ block, file nguồn `DOIDOI` và bản mẫu; không sửa lẻ từng thiết bị.
+
 ## 6. Mặt cắt lắp đặt
 - Tách bạch rõ phần hãng ghi và phần giả định trên cùng bản vẽ mặt cắt:
   - **Phần hãng ghi**: kích thước thân máy, tai treo, bích đế, tâm lỗ bu-lông, khoảng hở lắp đặt theo tài liệu INSTALLATION.
