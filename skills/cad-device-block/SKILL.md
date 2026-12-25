@@ -11,6 +11,14 @@ Dựng bộ block 2D/3D đúng kích thước thật từ tài liệu hãng đ�
 - Cần đủ 4 nguồn: bản vẽ **DIMENSIONS**, bản vẽ **INSTALLATION**, **datasheet** và ảnh sản phẩm.
 - Ảnh sản phẩm thường dùng chung giữa nhiều biến thể (khác mặt ống kính, mặt sau, số dòng hiển thị). Luôn lấy **datasheet** và bản vẽ kích thước làm căn cứ chốt cấu hình; ảnh chỉ dùng đối chiếu hình dáng bề mặt.
 
+### Tra mã Dahua
+Có mã hàng Dahua thì tự tìm tài liệu, không chờ gửi file. Chỉ áp dụng cho hàng Dahua; hãng khác tìm ở web hãng đó.
+- Tay: vào `https://www.dahuatech.com/global`, tìm mã ở ô tìm kiếm, bấm kết quả, vào mục Download.
+- Tự động: `python cong-cu/tim-dahua.py <MÃ> --tai`, tài liệu tải về thư mục con tên mã. Công cụ tự bỏ `DHI-`/`DH-`, tự rút đuôi (web hay ghi `=S2` thay cho `-S2`) và báo mã nằm ở trang nào của PDF (cần `pymupdf`).
+- Nhiều mã chỉ có trong trang chung của cả dòng: phải thấy đúng mã trong tài liệu rồi mới dùng số liệu.
+- Mở từng file bản vẽ ra xem: tên file kích thước và kiểu lắp có khi bị hãng đặt lẫn nhau.
+- Chia việc: Codex đọc bản vẽ kích thước, Antigravity đọc phần chữ, Claude đối chiếu với bản gốc rồi vẽ.
+
 ## 2. Tách nét từ PDF vector và bản vẽ ảnh
 - **PDF vector**: tách trực tiếp đoạn thẳng, đường cong Bézier (chia đoạn nhỏ) và hình chữ nhật; chú ý trang xoay **90 độ** (nhân tọa độ với ma trận xoay trang `rotation_matrix` trước khi cắt vùng).
 - Lọc nét theo khung hình chiếu, bỏ nét trùng, nối các đoạn liền đầu mút thành polyline khép kín/liền mạch và giản lược đỉnh thẳng hàng.
@@ -141,6 +149,27 @@ Mặt: `TREN`, `DUOI`, `HONG`, `DAU-AC`, `DAU-DC`. Dây ra dài 1500, giắc tr�
 - **Cao độ cần chừa khi nâng** (tính từ mặt đặt trụ, có bệ thì cộng bệ): lấy nhanh = trụ 1 m + chiều dài tay thẳng, hoặc + một nửa cần gập. Điểm cao nhất thật: cần thẳng = L + 752 mm; cần gập 1515 / 2020 / 2525 = 2382 / 2882 / 3382 mm.
 - Cỡ lẻ: cắt từ tay chuẩn lớn hơn kế tiếp. Tay gập chỉ cắt nửa trong, còn lại ít nhất 1 m, nửa ngoài giữ nguyên.
 - Khuỷu gập là hình bình hành thật: chốt thanh giằng lệch 120 x 120 so với tâm khuỷu, lấy từ bản vẽ vector của hãng, không đo từ ảnh.
+- Mã đặt hàng thân: `RM` cần phải, `LM` cần trái, số sau là chiều dài theo dm, `T` là thời gian nâng. Ví dụ `IPMECD-2032-LM55-T35`: cần thẳng, bên trái, 5.5 m, 3.5 giây. Tay cần có mã riêng (`IPMECD-0232-M55`) và là phụ kiện chọn thêm, kiểm tra để không sót khi lập danh sách vật tư.
+
+### Camera làn xe, dùng cho cả toàn cảnh và biển số
+| Mã gốc | Kích thước | Điện | Block |
+|---|---|---|---|
+| `IPC-HFW2249T-ZAS-IL-S2` | dài 238.5, mặt 79 x 75, đế Ø90.7, 3 lỗ Ø4.7 trên vòng Ø70 | 12 VDC hoặc PoE 802.3af, tối đa 12.3 W | `EBS-CAM-HFW2249-...` |
+| `PFA130-E` (hộp nối) | Ø124.1 x 41, ống G3/4 | | `EBS-HOP-NOI-PFA130-HONG`, `-TRUOC` |
+
+- Ống kính 2.7-13.5 mm, 2 MP. Mặt: `HONG`, `TRUOC`, `MAT-BANG`, `DE`; lắp: `LAP-TRAN`, `LAP-HOP`, `LAP-TRU`. Gốc ở giữa mặt đế camera.
+- Kiểu lắp theo hãng: trần bắt thẳng; tường qua hộp nối PFA130-E; trụ qua hộp nối PFA130-E **rồi mới tới** gá PFA152-E (125.6 x 114 x 20, ôm trụ Ø80 đến Ø150). Trụ Ø114 trong block là cỡ vẽ tạm.
+- Hãng không ghi cỡ cửa kính, ống kính, đèn: đo từ ảnh, lệch khoảng 1 mm. Mặt bằng suy từ mặt hông.
+
+### Radar chống đập cần
+| Mã gốc | Cao x rộng x dày | Điện | Block |
+|---|---|---|---|
+| `ITSJC-2303-DC12` | 96 x 60 x 16.4 | 9-12 VDC, dưới 3 W; ra rơ-le và RS-485 | `EBS-RADAR-2303-...` |
+
+- Mặt: `TRUOC`, `HONG`, `MAT-BANG`; thêm `VUNG-QUET` (0.3-6 m, ±36 độ), `LO-BAT`, `LAP-BARRIER`, `LAP-VO`.
+- Lắp trên vỏ barrier, trong khoảng 500 mm tính từ cần. Barrier `IPMECD-2031/2032` có sẵn lỗ chờ ở cao 593 mm, không cần khoan.
+- Vỏ khác thì tự khoan: lỗ A cao 680 mm (nhiều xe tải: 780 mm), lỗ vít B, C Ø5 cách A 39 và 42 mm về hai phía (đúng vị trí hai lỗ vít trên lưng máy ở bản vẽ hãng). Phần chữ trong hướng dẫn sử dụng ghi khác: lỗ A Ø23, A đến C 85 mm, là theo lỗ chờ của barrier Dahua, vượt ra ngoài thân radar cao 96. Block vẽ lỗ A Ø25; khoan thật thì đo theo máy.
+- Tín hiệu rơ-le nối cổng Radar/Loop của barrier.
 
 ### Đầu đọc thẻ tầm xa (mặt `TRUOC`, `SAU`, `HONG`, `DUOI`)
 | Mã gốc | Rộng x cao x dày | Tầm đọc | Block |
