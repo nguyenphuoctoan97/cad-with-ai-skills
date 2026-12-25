@@ -182,6 +182,32 @@ Mặt: `TREN`, `DUOI`, `HONG`, `DAU-AC`, `DAU-DC`. Dây ra dài 1500, giắc tr�
 - Bản vẽ xưởng có chỗ các hình không khớp nhau: chân tăng (vẽ theo mặt đáy vì có ghi 506), tay ngăn kéo (vẽ núm tròn theo mặt trước), đường ngang giữa cửa sau (coi là đường tâm). Đối chiếu tủ thật trước khi chốt.
 - Bài học: gặp hình chiếu mâu thuẫn thì ưu tiên hình có ghi số, ghi chú rõ và hỏi lại, không tự trộn hai hình.
 
+### Tủ thu/phát thẻ (vỏ tôn 1.5 mm, cửa sau, đặt ở làn xe)
+Vỏ tủ đặt làm theo yêu cầu nên dựng thành bộ 37 mẫu (mã `01A` đến `16`) để khách chọn. Rộng x sâu x cao, mm:
+
+| Nhóm mẫu | Cỡ vỏ | Độ chắc của kích thước |
+|---|---|---|
+| `01A-F` hộp thẳng; `02` chữ P khoét; `03` ô kính; `04` màn LCD; `07` hộp vàng | 400 x 400 x 1300 | theo tài liệu xưởng |
+| `05` vát cạnh; `06A-H` LED 320 x 160 hoặc màn 14 inch | 440 x 400 x 1350 | theo tài liệu xưởng |
+| `01G` phát + thu một mặt; `08` thân hẹp 260; `09` đến `15` đầu bo, mái che, hai tầng, liền hộp hông | rộng 260-620, cao 1250-1700 | ước từ ảnh, phải hỏi xưởng |
+| `16` trụ hai mặt: trước phát, sau thu | 500 x 400 x 1400 | thiết kế đề xuất |
+
+| Thiết bị bên trong | Rộng x sâu x cao | Ghi chú |
+|---|---|---|
+| Máy phát thẻ `TCD-820M` | 78 x 270 x 118 | khe nhả thẻ cao hơn đáy máy 95; hộp thẻ phía trên cao 110, hộp nối thêm cao 130 |
+| Máy thu thẻ `CR100` | 92.8 x 153.5 x 100 | hộp chứa thẻ đặt ngay dưới |
+| Bộ dò xe vòng từ `PD132` | 40 x 80 x 110 | mỗi làn một bộ |
+| Nguồn 24 V, aptomat, quạt 120, loa | | gắn tấm gá dưới kệ, quạt và loa ở mặt trước |
+
+- Tên: `EBS-TU-THE-<mẫu>-<hình>`. Hình: `TRUOC`, `HONG`, `SAU`, `CAT-A` (cắt đứng dọc qua máy thẻ), `CAT-B` (cắt đứng ngang tủ), `CAT-C` (cắt ngang qua máy thẻ, có cửa mở), `CAT-D` (cắt ngang gần đáy, lỗ neo), `3D`, `CHI-TIET` (nguyên bộ có kích thước). Gốc ở giữa tủ, cao độ sàn; mặt cắt ngang gốc ở tâm.
+- Một kiểu tủ phải có đủ cắt đứng, cắt ngang và kích thước mới đưa duyệt: chỉ vẽ mặt trước thì không thấy lỗi bên trong.
+- Xếp thiết bị thật vào vỏ theo vị trí nút, khe, đầu đọc trên mặt trước rồi kiểm bằng số: không vật nào chồng nhau, không lòi khỏi vỏ, không che lỗ neo. Lần đầu kiểm ra 3 lỗi: đầu đọc đụng kệ, hộp thu thẻ đụng tấm gá, lỗ neo trước nằm dưới bộ nguồn (dời vào cách mặt trước 150).
+- Hai khe phát chồng nhau (mẫu `15`): máy phát dưới không đủ chỗ gắn hộp thẻ nối thêm, phải ghi rõ trên bản vẽ.
+- Chừa chỗ mở cửa: cửa sau khoảng 360-460 mm; trụ hai mặt 340 mm ở cả hai bên hông.
+- Màn hình rộng 430 không lắp vừa vỏ 440, cần vỏ 500.
+- Vị trí kệ, tấm gá, nguồn, lỗ neo 4 x Ø14 là thiết kế đề xuất, đối chiếu tủ thật trước khi khoan.
+- Bộ nhiều mẫu, nhiều hình thì lệnh đổi cỡ nên hỏi theo mã mẫu và theo hình (gõ `06B` đổi mẫu, gõ `A` đổi sang mặt cắt A-A), cho đổi nhiều hình cùng lúc.
+
 ### Đầu đọc thẻ tầm xa (mặt `TRUOC`, `SAU`, `HONG`, `DUOI`)
 | Mã gốc | Rộng x cao x dày | Tầm đọc | Block |
 |---|---|---|---|
