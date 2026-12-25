@@ -66,6 +66,8 @@ Dựng bộ block 2D/3D đúng kích thước thật từ tài liệu hãng đ�
 - **Phóng to ký hiệu ngoài ngoại lệ ở mục 3 hoặc chèn block con tỉ lệ khác `1`**: lệch kích thước khi ghép chi tiết → giữ cứng tỉ lệ `1:1`, đơn vị `mm` cho cả block cha và block con.
 - **Lệch điểm chèn giữa các mặt**: ghép mặt cắt bị nhảy vị trí hoặc `DOIDOI` làm lệch thiết bị → chốt quy ước gốc tọa độ thống nhất ngay từ đầu.
 - **Trộn phần giả định với thông số hãng**: dễ hiểu nhầm kích thước máng cáp, ty treo, móng là tiêu chuẩn hãng → tách nét và ghi chú rõ là *theo thiết kế*.
+- **Số nhập vào lệnh đổi cỡ hiểu khác cách gọi của người dùng**: cần gập 2525 từng bị hiểu là tổng dài 2.5 m nên cắt sai nửa trong → số nhập theo đúng cách mã hãng đọc, câu nhắc ghi rõ đang hỏi phần nào.
+- **Phần tô đặc bằng HATCH trên thiết bị phải cắt ngắn**: khó dời theo khi đổi chiều dài → dùng `SOLID` hoặc polyline để lệnh dời đỉnh được.
 - **Chỉ đọc số liệu mà không xem ảnh và chèn thử**: bỏ sót nét hở, vỡ hatch hoặc mất chi tiết → bắt buộc xem ảnh từng block và chèn thử trên CAD trước khi bàn giao.
 
 ## 10. Bảng thiết bị bãi xe đã dựng
@@ -126,5 +128,27 @@ Mặt: `TRUOC`, `SAU`, `HONG`, `MAT-BANG` (gốc ở tâm đế), `DE`, `LAP-SAN
 | `FSP120-AWAN3` | 151.3 x 75.6 x 25.4 | vào 90-264 VAC (ổ C14), ra 54 VDC 2.22 A, 120 W | `EBS-PSU-54V-120W-...` |
 
 Mặt: `TREN`, `DUOI`, `HONG`, `DAU-AC`, `DAU-DC`. Dây ra dài 1500, giắc tròn 4 chân: chân 1-2 dương, 3-4 âm. Hãng ghi giắc DC có thể thay đổi, xác nhận khi đặt hàng. Tên `EBS-PSU-54V-120W` không có đuôi là ký hiệu sơ đồ. Cấp cho camera bản nối tầng, xem mục camera ở trên.
+
+### Barrier (thân rộng 330 x sâu 305 x cao 1000, trục quay cao 840; tay 100 x 46)
+| Mã thân | Loại cần | Mã tay | Chiều dài | Block |
+|---|---|---|---|---|
+| `IPMECD-2032` | thẳng | `IPMECD-0232-M15` đến `-M60` | 1.5 / 3 / 3.5 / 4 / 4.5 / 5 / 5.5 / 6 m | `EBS-BARRIER-THANG-<dm>-...` |
+| `IPMECD-2031` | gập giữa | `IPMECD-0231-M1515` / `-M2020` / `-M2525` | mỗi nửa 1.5 / 2 / 2.5 m | `EBS-BARRIER-GAP-30` / `-40` / `-50-...` |
+
+- Mặt: `DONG` (cần hạ), `MO` (cần nâng), `MAT-BANG`; dùng chung `EBS-BARRIER-HONG`, `-DE` (4 bu lông M12 x 120, lỗ 195 x 160), `-LAP-SAN`. Vẽ cần phải, cần trái dùng `MIRROR`.
+- Chiều dài tay tính từ đầu tay nằm trong thân, cách trục 95 mm, nên phần chắn ngang tính từ mặt trụ ngắn hơn chiều dài tay khoảng 260 mm.
+- **Cần gập đọc theo mỗi nửa**: 2525 là 2.5 + 2.5 m, không phải tổng 2.5 m. Mỗi nửa tính tới tâm chốt khuỷu. Số trong tên block là tổng dài theo dm.
+- **Cao độ cần chừa khi nâng** (tính từ mặt đặt trụ, có bệ thì cộng bệ): lấy nhanh = trụ 1 m + chiều dài tay thẳng, hoặc + một nửa cần gập. Điểm cao nhất thật: cần thẳng = L + 752 mm; cần gập 1515 / 2020 / 2525 = 2382 / 2882 / 3382 mm.
+- Cỡ lẻ: cắt từ tay chuẩn lớn hơn kế tiếp. Tay gập chỉ cắt nửa trong, còn lại ít nhất 1 m, nửa ngoài giữ nguyên.
+- Khuỷu gập là hình bình hành thật: chốt thanh giằng lệch 120 x 120 so với tâm khuỷu, lấy từ bản vẽ vector của hãng, không đo từ ảnh.
+
+### Đầu đọc thẻ tầm xa (mặt `TRUOC`, `SAU`, `HONG`, `DUOI`)
+| Mã gốc | Rộng x cao x dày | Tầm đọc | Block |
+|---|---|---|---|
+| ZKTeco `UHF5 Pro` | 308.5 x 308.5 x 67.5 | khoảng 4 m | `EBS-DAU-DOC-UHF-05-...` |
+| ZKTeco `UHF10 Pro` | 445 x 445 x 67.5 | khoảng 8 m | `EBS-DAU-DOC-UHF-10-...` |
+| Magnet `AR300U` | 225 x 215 x 52 | khoảng 4 m | `EBS-DAU-DOC-AR300U-...` |
+
+UHF5 Pro và UHF10 Pro bắt lưng bằng 4 lỗ M6, 80 x 80; ở UHF10 Pro cụm lỗ thấp hơn tâm khoảng 20 mm. AR300U hãng chỉ ghi số bao: lỗ lưng và mặt hông ước lượng từ hình, phải đo máy thật trước khi khoan.
 
 **Nguồn LED:** datasheet các mã trên ghi nguồn 100-240 VAC. Chủ dự án chốt 2026-12-25: LED (trong nhà và ngoài trời) cấp nguồn 100-240 VAC riêng, lấy từ tủ rack gần nhất, RJ-45 chỉ truyền dữ liệu; PoE chỉ dùng cho camera PoE. Không tính LED vào công suất PoE của switch.
