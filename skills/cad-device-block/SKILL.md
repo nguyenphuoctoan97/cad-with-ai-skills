@@ -96,4 +96,18 @@ Mặt: `TRUOC`, `SAU`, `TREN`, `LAP-TRAN`; dùng chung `EBS-LED-TRONG-HONG`, `EB
 
 Mặt: `TRUOC`, `SAU`, `HONG`; dùng chung `EBS-LED-NGOAI-MAT-BANG`, `-DE`, `-LAP-MONG`. Bản vẽ hãng của `231AB` và `261AB` là ảnh nên vị trí chi tiết trên thân sai số khoảng ±3 mm; kích thước bao theo số hãng ghi.
 
+### Kiosk tìm xe (AC 110-220V, 1 x RJ45 1000M, dùng trong nhà)
+| Mã gốc | Cao x rộng x sâu | Màn hình | Block |
+|---|---|---|---|
+| `IPMPGS-221A` | 1280 x 540 x 400 | cảm ứng 21.5 inch, vùng hiển thị 476 x 268 | `EBS-KIOSK-CT-...` |
+
+Mặt: `TRUOC`, `SAU`, `HONG`, `MAT-BANG` (gốc ở tâm đế), `DE`, `LAP-SAN`. Catalogue chỉ ghi số bao và cỡ màn; thân, đế 400 x 400 và độ nghiêng màn khoảng 33 độ suy từ ảnh, phải đo lại máy thật trước khi khoan sàn hoặc chờ ống. Hãng không có bản vẽ thì dùng cách này: lấy cỡ màn đã biết làm chuẩn để tính góc máy ảnh rồi suy ra phần còn lại, và ghi rõ là suy từ ảnh.
+
+### Bộ nguồn 54V cho camera không PoE
+| Mã gốc | Dài x rộng x cao | Điện | Block |
+|---|---|---|---|
+| `FSP120-AWAN3` | 151.3 x 75.6 x 25.4 | vào 90-264 VAC (ổ C14), ra 54 VDC 2.22 A, 120 W | `EBS-PSU-54V-120W-...` |
+
+Mặt: `TREN`, `DUOI`, `HONG`, `DAU-AC`, `DAU-DC`. Dây ra dài 1500, giắc tròn 4 chân: chân 1-2 dương, 3-4 âm. Hãng ghi giắc DC có thể thay đổi, xác nhận khi đặt hàng. Tên `EBS-PSU-54V-120W` không có đuôi là ký hiệu sơ đồ. Cách đấu với camera: chờ chủ dự án hướng dẫn.
+
 **Nguồn LED:** datasheet các mã trên ghi nguồn 100-240 VAC. Chủ dự án chốt 2026-12-25: LED (trong nhà và ngoài trời) cấp nguồn 100-240 VAC riêng, lấy từ tủ rack gần nhất, RJ-45 chỉ truyền dữ liệu; PoE chỉ dùng cho camera PoE. Không tính LED vào công suất PoE của switch.
