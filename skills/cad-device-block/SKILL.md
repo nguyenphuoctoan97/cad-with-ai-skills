@@ -171,6 +171,17 @@ Mặt: `TREN`, `DUOI`, `HONG`, `DAU-AC`, `DAU-DC`. Dây ra dài 1500, giắc tr�
 - Vỏ khác thì tự khoan: lỗ A cao 680 mm (nhiều xe tải: 780 mm), lỗ vít B, C Ø5 cách A 39 và 42 mm về hai phía (đúng vị trí hai lỗ vít trên lưng máy ở bản vẽ hãng). Phần chữ trong hướng dẫn sử dụng ghi khác: lỗ A Ø23, A đến C 85 mm, là theo lỗ chờ của barrier Dahua, vượt ra ngoài thân radar cao 96. Block vẽ lỗ A Ø25; khoan thật thì đo theo máy.
 - Tín hiệu rơ-le nối cổng Radar/Loop của barrier.
 
+### Bàn bảo vệ làn xe (tủ tôn 1.0 mm có bánh xe, đặt ở làn ra vào)
+| Cỡ thân cao x rộng x sâu | Cao tổng từ sàn | Mặt bàn làm việc | Block |
+|---|---|---|---|
+| 1200 x 600 x 600 | 1290 (bánh xe 90) | cao 890, sâu 300 | `EBS-BAN-BAO-VE-...` |
+
+- Mặt: `TRUOC`, `SAU`, `HONG`, `MAT-BANG`, `DAY`, `3D`. Gốc ở giữa tủ, cao độ sàn; mặt bằng và mặt đáy gốc ở tâm.
+- Khối trên sâu 300, ô mica trong 540 x 340 để nhìn màn hình; 2 ngăn kéo cao 95 và 140, cửa dưới 2 cánh cao 445, cửa sau 540 x 1140, khe thoáng 80 x 15 (3 cột x 12 hàng).
+- Luồn dây: 2 ô 40 x 60 trên mặt bàn; 2 lỗ Ø45 ở đáy phía sau, cách nhau 320. Ống chờ sàn canh theo hai lỗ đáy.
+- Bản vẽ xưởng có chỗ các hình không khớp nhau: chân tăng (vẽ theo mặt đáy vì có ghi 506), tay ngăn kéo (vẽ núm tròn theo mặt trước), đường ngang giữa cửa sau (coi là đường tâm). Đối chiếu tủ thật trước khi chốt.
+- Bài học: gặp hình chiếu mâu thuẫn thì ưu tiên hình có ghi số, ghi chú rõ và hỏi lại, không tự trộn hai hình.
+
 ### Đầu đọc thẻ tầm xa (mặt `TRUOC`, `SAU`, `HONG`, `DUOI`)
 | Mã gốc | Rộng x cao x dày | Tầm đọc | Block |
 |---|---|---|---|
