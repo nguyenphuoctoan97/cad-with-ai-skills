@@ -208,6 +208,64 @@ Vỏ tủ đặt làm theo yêu cầu nên dựng thành bộ 37 mẫu (mã `01A
 - Vị trí kệ, tấm gá, nguồn, lỗ neo 4 x Ø14 là thiết kế đề xuất, đối chiếu tủ thật trước khi khoan.
 - Bộ nhiều mẫu, nhiều hình thì lệnh đổi cỡ nên hỏi theo mã mẫu và theo hình (gõ `06B` đổi mẫu, gõ `A` đổi sang mặt cắt A-A), cho đổi nhiều hình cùng lúc.
 
+### Switch
+
+**RJ45 có PoE**
+
+| Mã gốc | Kích thước | Điện | Block |
+|---|---|---|---|
+| `DH-CHS4206-4GT-60` | mặt trước 150 x 30 | 4 PoE, tổng 60 W | `EBS-SWITCH-CHS4206-4GT-60` |
+| `DH-CHS4212-8GT-110` | mặt trước 162 x 42 | 8 PoE, tổng 110 W | `EBS-SWITCH-CHS4212-8GT-110` |
+| `DH-S4220-16GT-240` | 440 x 300 x 44 | 16 PoE, tổng 240 W | `EBS-SWITCH-S4220-16GT-240` |
+| `CS4228-24GT-240` | mặt trước 440 x 43.65 | 24 PoE, tổng 240 W | `EBS-SWITCH-CS4228-24GT-240` |
+| `DH-S4228-24GT-360` | 440 x 304.9 x 44 | 100-240 VAC 6 A, 24 PoE, tổng 360 W | `EBS-SWITCH-S4228-24GT-360`, `-SAU` |
+| `DH-S5452-48GT4XF-750` | 440 x 391 x 44 | 48 PoE, tổng 750 W | `EBS-SWITCH-S5452-48GT4XF-750` |
+
+- Loại 4 và 8 port đặt trên mâm rack.
+- S4228 nặng 3.4 kg. Ngoài 24 RJ45 PoE còn có 2 RJ45 và 2 SFP. Cổng 1-2 cấp tới 90 W mỗi cổng, cổng 3-24 cấp 30 W mỗi cổng. Tổng không quá 360 W.
+
+**RJ45 không PoE**
+
+| Mã gốc | Kích thước | Điện | Block |
+|---|---|---|---|
+| `DH-SG5028X` | 440 x 308.3 x 44 | 2 nguồn 100-240 VAC 0.8 A | `EBS-SWITCH-SG5028X`, `-SAU` |
+
+SG5028X có 24 RJ45 và 4 SFP+ 10G, nặng 3.3 kg.
+
+**Quang SFP**
+
+| Mã gốc | Kích thước | Điện | Block |
+|---|---|---|---|
+| `DH-AS5600-24GF4XF` | 440 x 360 x 43.6 | 2 bộ nguồn rút 100-240 VAC 2.5 A, không PoE | `EBS-SWITCH-AS5600-24GF4XF`, `-SAU` |
+
+- AS5600 là switch lớp 3, nặng dưới 6 kg. Có 24 khe SFP và 4 SFP+ 10G.
+- Cổng 17-24 dùng chung với 8 cổng RJ45. Mỗi cổng chỉ dùng SFP hoặc RJ45. Tổng vẫn là 24 cổng, chưa tính 4 SFP+.
+- Bài học: bản vẽ kích thước của hãng chỉ vẽ 1 bộ nguồn AS5600, ảnh chụp cho thấy 2; luôn so bản vẽ với ảnh.
+
+### Module quang
+| Mã gốc | Kích thước | Điện | Block |
+|---|---|---|---|
+| `GSFP-850-MMF` | 55.5 x 13.4 x 8.5 | lấy nguồn từ switch | `EBS-SFP-GSFP-850-MMF-TREN`, `-HONG`, `-TRUOC` |
+
+Module 1.25G, bước sóng 850 nm, cáp đa mốt 2 sợi, đầu LC, tầm truyền 550 m.
+
+### Đế treo trần camera
+| Mã gốc | Kích thước | Điện | Block |
+|---|---|---|---|
+| `DH-PFA10C` (đế nối) | Ø166 x 83.5 | - | `EBS-DE-PFA10C-DUNG`, `-DUOI` |
+| `DH-PFB220C` (ống treo trần) | Ø128.8 x 767, 4 lỗ Ø10 cách nhau 70.7 | - | `EBS-DE-PFB220C-DUNG`, `-TREN`, `-DUOI` |
+
+- Đế nối PFA10C bằng hợp kim nhôm, nặng 0.43 kg, chịu tải 3 kg.
+- Ống treo PFB220C nặng 0.92 kg, chịu tải 2 kg. Mặt `TREN` là mặt áp trần.
+- Dùng `EBS-DE-PFB220C-LAP-TRAN` cho chi tiết lắp PFB220C và PFA10C lên trần bê tông.
+
+### Server
+| Mã gốc | Kích thước | Điện | Block |
+|---|---|---|---|
+| Dell `PowerEdge R760` | 2U, mặt trước tính cả tai 482 x 86.8 | - | `EBS-SERVER-R760-TRUOC-24`, `-TRUOC-12`, `-SAU`, `-HONG`, `-MAT-BANG` |
+
+Mặt trước có hai kiểu. Chọn `TRUOC-24` cho 24 ổ 2.5 inch, `TRUOC-12` cho 12 ổ 3.5 inch.
+
 ### Đầu đọc thẻ tầm xa (mặt `TRUOC`, `SAU`, `HONG`, `DUOI`)
 | Mã gốc | Rộng x cao x dày | Tầm đọc | Block |
 |---|---|---|---|
