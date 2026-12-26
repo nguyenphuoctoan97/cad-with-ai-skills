@@ -211,9 +211,6 @@ UHF5 Pro và UHF10 Pro bắt lưng bằng 4 lỗ M6, 80 x 80; ở UHF10 Pro cụ
 ## Bộ điều khiển cửa, thang máy, báo động (vẽ đủ tên từng chân)
 | Mã gốc | Rộng x sâu x cao | Số chân | Block |
 |---|---|---|---|
-| `DHI-ASC4202C-D` | 262.6 x 82.8 x 397.6 | 67, 2 cửa | `EBS-DK-CUA-ASC4202-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO` |
-| `DHI-ASC2202C-S` | 272.6 x 90.3 x 337.6 | 51, 2 cửa | `EBS-DK-CUA-ASC2202-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO` |
-| `DHI-ASC4204B-S` | 210 x 34.1 x 116 | 74, 4 cửa | `EBS-DK-CUA-ASC4204-TRUOC`, `-HONG`, `-SAU`, `-TREN`, `-DUOI` |
 | `DHI-ECC02` | 186.4 x 58.3 x 185.8 | 52, thang máy | `EBS-DK-THANG-ECC02-TRUOC`, `-HONG`, `-SAU`, `-TRONG` |
 | `DHI-ECC-VTM416` | 210 x 29 x 116 | 64, module tầng | `EBS-DK-THANG-VTM416-TRUOC`, `-HONG` |
 | `DHI-ARC9016C-V3` | 275 x 79.8 x 275 | 61, báo động | `EBS-BAO-DONG-ARC9016-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO` |
@@ -221,6 +218,40 @@ UHF5 Pro và UHF10 Pro bắt lưng bằng 4 lỗ M6, 80 x 80; ở UHF10 Pro cụ
 
 - Bo mạch trong tủ ASC2202C-S và ARC9016C-V3: vị trí và cỡ bo suy từ bước chân, chưa đo máy thật.
 - ASC2202C-S có 3 chân hãng không ghi tên, để trống.
+
+### Board điều khiển (6 mẫu)
+| Mã gốc | Cửa / đầu đọc | Rộng x sâu x cao | Số chân | Block |
+| --- | --- | --- | --- | --- |
+| `DHI-ASC4201B-D`, `DHI-ASC4201B-D-E1` | 1 cửa / 2 đầu đọc | 155.6 x 34.1 x 116 mm | 48 | `EBS-DK-CUA-ASC4201B-D-TRUOC`, `-HONG`, `-SAU`, `-TREN`, `-DUOI` |
+| `DHI-ASC2202B-S` | 2 cửa / 2 đầu đọc | 155.6 x 51.2 x 116 mm | 38 | `EBS-DK-CUA-ASC2202B-S-TRUOC`, `-HONG`, `-SAU`, `-TREN`, `-DUOI` |
+| `DHI-ASC2202B-D` | 2 cửa / 4 đầu đọc | 210 x 51.2 x 116 mm | 64 | `EBS-DK-CUA-ASC2202B-D-TRUOC`, `-HONG`, `-SAU`, `-TREN`, `-DUOI` |
+| `DHI-ASC4202B-D`, `DHI-ASC4202B-D-E1` | 2 cửa / 4 đầu đọc | 210 x 34.1 x 116 mm | 74 | `EBS-DK-CUA-ASC4202B-D-TRUOC`, `-HONG`, `-SAU`, `-TREN`, `-DUOI` |
+| `DHI-ASC2204B-S` | 4 cửa / 4 đầu đọc | 210 x 51.2 x 116 mm | 64 | `EBS-DK-CUA-ASC2204B-S-TRUOC`, `-HONG`, `-SAU`, `-TREN`, `-DUOI` |
+| `DHI-ASC4204B-S`, `DHI-ASC4204B-S-E1` | 4 cửa / 4 đầu đọc | 210 x 34.1 x 116 mm | 74 | `EBS-DK-CUA-ASC4204-TRUOC`, `-HONG`, `-SAU`, `-TREN`, `-DUOI` |
+
+### Tủ điều khiển (8 mẫu)
+| Mã gốc | Cửa / đầu đọc | Rộng x sâu x cao | Số chân | Block |
+| --- | --- | --- | --- | --- |
+| `DHI-ASC4201C-D`, `DHI-ASC4201C-D-E1` | 1 cửa / 2 đầu đọc | 262.6 x 82.8 x 397.6 mm | 49 | `EBS-DK-CUA-ASC4201C-D-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO`, `-CAT-DUNG`, `-CAT-NGANG`, `-LO-DOT`, `-CHI-TIET` |
+| `DHI-ASC2202C-S` | 2 cửa / 2 đầu đọc | 272.6 x 90.3 x 337.6 mm | 51 | `EBS-DK-CUA-ASC2202-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO`, `-CAT-DUNG`, `-CAT-NGANG`, `-LO-DOT`, `-CHI-TIET` |
+| `DHI-ASC2202C-D` | 2 cửa / 4 đầu đọc | 272.6 x 90.3 x 337.6 mm | 79 | `EBS-DK-CUA-ASC2202C-D-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO`, `-CAT-DUNG`, `-CAT-NGANG`, `-LO-DOT`, `-CHI-TIET` |
+| `DHI-ASC4202C-D`, `DHI-ASC4202C-D-E1` | 2 cửa / 4 đầu đọc | 262.6 x 82.8 x 397.6 mm | 67 | `EBS-DK-CUA-ASC4202-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO`, `-CAT-DUNG`, `-CAT-NGANG`, `-LO-DOT`, `-CHI-TIET` |
+| `DHI-ASC2204C-S` | 4 cửa / 4 đầu đọc | 272.6 x 90.3 x 337.6 mm | 79 | `EBS-DK-CUA-ASC2204C-S-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO`, `-CAT-DUNG`, `-CAT-NGANG`, `-LO-DOT`, `-CHI-TIET` |
+| `DHI-ASC2204C-D` | 4 cửa / 8 đầu đọc | 272.6 x 90.3 x 337.6 mm | 135 | `EBS-DK-CUA-ASC2204C-D-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO`, `-CAT-DUNG`, `-CAT-NGANG`, `-LO-DOT`, `-CHI-TIET` |
+| `DHI-ASC4204C-D`, `DHI-ASC4204C-D-E1` | 4 cửa / 8 đầu đọc | 262.6 x 82.8 x 397.6 mm | 99 | `EBS-DK-CUA-ASC4204C-D-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO`, `-CAT-DUNG`, `-CAT-NGANG`, `-LO-DOT`, `-CHI-TIET` |
+| `DHI-ASC2208C-S` | 8 cửa / 8 đầu đọc | 272.6 x 90.3 x 337.6 mm | 159 | `EBS-DK-CUA-ASC2208C-S-TRUOC`, `-HONG`, `-SAU`, `-TRONG`, `-BO`, `-CAT-DUNG`, `-CAT-NGANG`, `-LO-DOT`, `-CHI-TIET` |
+
+- 20 mã gom còn 14 mẫu: bản `-E1` cùng vỏ, cùng chân với bản thường (chỉ khác một lỗ đột phía trên vỏ tủ và lỗ treo lệch 2.5 mm) nên dùng chung block.
+- Đuôi mã phải ghi đủ: `B` là board gắn ray, `C` là tủ có vỏ; `S` là một đầu đọc mỗi cửa, `D` là hai đầu đọc mỗi cửa. Ba mẫu cũ có tên block ngắn: `ASC4202` = 4202C-D, `ASC2202` = 2202C-S, `ASC4204` = 4204B-S.
+- Lỗ đột vỏ tủ, đo từ nét vector bản vẽ hãng. x từ mép trái, y từ mép trên, z từ tấm lưng ra trước (mm), nhìn từ mặt trước, khóa bên phải:
+
+| Vỏ | Nóc | Đáy | Hông phải (khóa) | Hông trái (bản lề) |
+|---|---|---|---|---|
+| ASC22xxC, 272.6 x 332.6 | 2 lỗ Ø40, x 66.3 và 206.3, z 35 | 1 lỗ Ø40, x 206.3, z 35; ổ nguồn IEC x 32.2-79.2 | 1 lỗ Ø40, y 46.3, z 35 | 1 lỗ Ø40, y 46.3, z 35 |
+| ASC42xxC, 262.6 x 397.6 | 2 lỗ Ø31, x 46.3 và 216.3, z 20 | 1 lỗ Ø30, x 221.3, z 20 | 3 lỗ Ø26, y 29.1, 119.1, 376.4, z 20 | 3 lỗ Ø26, y 29.1, 119.1, 279.2, z 20 |
+
+- Mặt cắt tủ: vỏ và lỗ đột theo bản vẽ hãng; chiều cao trụ, cầu đấu, rơ le và vị trí bo là ước lượng, đo máy thật trước khi gia công. Ắc quy hãng bán rời nên không vẽ.
+- Ribbon: khung Kiểm soát cửa có hai nút Board điều khiển và Tủ điều khiển, xếp theo số cửa. DOIDOI đổi mã và đổi hình cho cả 14 mẫu.
 
 ## Nhận diện, đọc thẻ, khóa, cổng, báo động
 | Mã gốc | Kích thước | Là gì | Block |

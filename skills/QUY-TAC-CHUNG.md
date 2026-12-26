@@ -13,7 +13,7 @@ Gom các điều chủ dự án đã chốt. Skill từng phần chỉ ghi thêm
 
 ## 2. Lệnh và ribbon
 - Chỉ có **một lệnh LISP là `DOIDOI`**. Vật tư đổi cỡ mới thì thêm vào bảng của lệnh này, không tạo lệnh mới.
-- Block vào thư viện phải có nút trên ribbon và ảnh xem trước. Mỗi danh sách tối đa 9 dòng, chữ ngắn, ribbon 4 hàng, mỗi cột đủ 4 nút, xếp theo hệ thống (dòng `HANG` trong `nut.txt`). Thêm nút xong phải mở CAD xem có khung nào bị ép mất chữ không.
+- Block vào thư viện phải có nút trên ribbon và ảnh xem trước. Mỗi danh sách tối đa 9 dòng, chữ ngắn, ribbon 5 hàng, mỗi cột đủ 5 nút, xếp theo hệ thống (dòng `HANG` trong `nut.txt`). Thêm nút xong phải mở CAD xem có khung nào bị ép mất chữ không.
 
 ## 3. Điện và mạng
 - PoE chỉ cấp cho camera PoE. LED dùng nguồn 100-240 VAC lấy từ tủ rack gần nhất, vẫn tính cổng mạng.
