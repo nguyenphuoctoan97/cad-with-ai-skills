@@ -253,13 +253,34 @@ UHF5 Pro và UHF10 Pro bắt lưng bằng 4 lỗ M6, 80 x 80; ở UHF10 Pro cụ
 - Mặt cắt tủ: vỏ và lỗ đột theo bản vẽ hãng; chiều cao trụ, cầu đấu, rơ le và vị trí bo là ước lượng, đo máy thật trước khi gia công. Ắc quy hãng bán rời nên không vẽ.
 - Ribbon: khung Kiểm soát cửa có hai nút Board điều khiển và Tủ điều khiển, xếp theo số cửa. DOIDOI đổi mã và đổi hình cho cả 14 mẫu.
 
-## Nhận diện, đọc thẻ, khóa, cổng, báo động
+## Đầu đọc thẻ ASR (12 mã, 10 mẫu)
+Mỗi mẫu 8 hình: `-CHI-TIET`, `-TRUOC`, `-HONG`, `-SAU`, `-TREN`, `-DUOI`, `-LAP-TUONG`, `-DAU-DAY`. Kích thước rộng x sâu x cao, y đo từ mép trên máy (mm).
+
+| Mã gốc | Kích thước | Là gì | Lỗ bắt tường | Dây | Block |
+|---|---|---|---|---|---|
+| `DHI-ASR2100A`, `DHI-ASR2100A-ME` | 86 x 16.6 x 123 | Đầu đọc thẻ, không phím | 4 Ø4: ngang 62, y 28.1 và 107.0; hai lỗ giữa ngang 60, y 71.5 | 8 lõi, RS-485 hoặc Wiegand | `EBS-DAU-DOC-ASR2100A-...` |
+| `DHI-ASR2200A` | 40 x 16.5 x 135 | Đầu đọc thẻ dáng hẹp, không phím | 3 Ø4: hai lỗ ngang 21, y 112.3; một lỗ giữa y 70.3 | 8 lõi, RS-485 hoặc Wiegand | `EBS-DAU-DOC-ASR2200A-...` |
+| `DHI-ASR1100B-V1` | 72 x 18 x 102.2 | Đầu đọc thẻ, không phím | 4 Ø3.2 lưới 40 x 50; 2 rãnh rộng 4 cách dọc 60 | 8 lõi, RS-485 hoặc Wiegand | `EBS-DAU-DOC-ASR1100B-V1-...` |
+| `DHI-ASR2101A`, `DHI-ASR2101A-ME` | 86 x 16.6 x 123 | Đầu đọc thẻ, bàn phím 3x4 | 4 Ø4: ngang 62, y 28.1 và 107.0; hai lỗ giữa ngang 60, y 71.5 | 8 lõi, RS-485 hoặc Wiegand | `EBS-DAU-DOC-ASR2101A-...` |
+| `DHI-ASR2201A` | 40 x 16.5 x 135 | Đầu đọc thẻ dáng hẹp, bàn phím 2x6 | 3 Ø4: hai lỗ ngang 21, y 112.3; một lỗ giữa y 70.3 | 8 lõi, RS-485 hoặc Wiegand | `EBS-DAU-DOC-ASR2201A-...` |
+| `DHI-ASR2101H` | 46.1 x 21.2 x 126.6 | Đầu đọc thẻ, bàn phím nút nổi | 3 Ø3.3: một lỗ trên giữa, hai lỗ dưới cách 30, dọc 105 | 8 lõi, RS-485 hoặc Wiegand | `EBS-DAU-DOC-ASR2101H-...` |
+| `DHI-ASR2102A` | 70 x 28 x 70 | Đầu đọc thẻ, vân tay | 3 Ø4: hai lỗ ngang 52, y 31.0; một lỗ giữa y 46.2 | 5 lõi, chỉ RS-485 | `EBS-DAU-DOC-ASR2102A-...` |
+| `DHI-ASR1102A(V3)` | 56.6 x 29 x 165.3 | Đầu đọc thẻ, vân tay | hãng chưa cho | 8 lõi, RS-485 hoặc Wiegand | `EBS-DAU-DOC-ASR1102A-V3-...` |
+| `DHI-ASR2115A` | 86 x 16.6 x 123 | Đầu đọc thẻ, bàn phím, mã QR | 4 Ø4: ngang 62, y 28.1 và 107.0; hai lỗ giữa ngang 60, y 71.5 | 8 lõi, dùng RS-485 | `EBS-DAU-DOC-ASR2115A-...` |
+| `DHI-ASR3100Q-QME` | 86 x 17 x 86 | Đầu đọc thẻ, mã QR | 2 rãnh 4.3 x 6.3: ngang 60, y 43 | 8 lõi, RS-485 hoặc Wiegand | `EBS-DAU-DOC-ASR3100Q-QME-...` |
+
+- Bản `-ME` cùng dáng, cùng dây với bản thường, chỉ đọc thêm thẻ ID 125 kHz nên dùng chung block.
+- Dây 8 lõi: đỏ RD+ (12 VDC), đen RD-, xanh dương CASE (báo tháo máy), trắng D1, xanh lá D0, nâu LED, vàng RS-485_B, tím RS-485_A. Chỉ đấu một trong hai: RS-485 hoặc Wiegand. Riêng 1100B-V1 và 1102A(V3): xanh dương là ALARM_OUT, nâu là LED/BELL_CTRL.
+- `ASR2115A`: manual ghi bản có QR chỉ chạy RS-485, datasheet lại ghi có Wiegand 34; mặc định đấu RS-485.
+- `ASR2101H`: số 27.8 trên bản vẽ hãng đo từ tâm lỗ trái tới mép rãnh phải, tâm hai lỗ cách nhau 30.
+- Hãng không ghi số, đo từ nét bản vẽ hãng: Ø4 của vỏ 86x123, 40x135 và 70x70; hai lỗ giữa y 71.5 ngang 60; cửa dây của 3100Q. Kiểm máy thật trước khi khoan.
+- Tên cũ `ASR2100-TRUOC`, `ASR2115-TRUOC`, `ASR21-HONG`, `ASR21-SAU` còn file cho bản vẽ đã chèn, không dùng cho bản mới.
+
+## Nhận diện, khóa, cổng, báo động
 | Mã gốc | Kích thước | Là gì | Block |
 |---|---|---|---|
 | `DHI-ASI6214D-W` | 84.4 x 24 x 167.4 | nhận diện khuôn mặt | `EBS-FACE-ASI6214-TRUOC`, `-HONG`, `-SAU` |
 | `DHI-ASI8216DA-W` | 133 x 25 x 306 | nhận diện khuôn mặt, tĩnh mạch | `EBS-FACE-ASI8216-TRUOC`, `-HONG`, `-SAU` |
-| `DHI-ASR2100A` | 86 x 15 x 123 | đọc thẻ | `EBS-DAU-DOC-ASR2100-TRUOC`, `EBS-DAU-DOC-ASR21-HONG`, `-SAU` |
-| `DHI-ASR2115A` | 86 x 15 x 123 | đọc thẻ, QR | `EBS-DAU-DOC-ASR2115-TRUOC`, chung `ASR21-HONG`, `-SAU` |
 | `ASF053-ZJ` | đế D100, cao 228.4 | trụ gắn máy nhận diện | `EBS-TRU-ASF053-TRUOC`, `-HONG`, `-DUOI` |
 | `ELOCK-1200L` | thân 265 x 40 x 66, má từ 185 x 17 x 60 | khóa từ | `EBS-KHOA-TU-1200-TRUOC`, `-TREN`, `-MA-TU`, `-LAP-L` |
 | `EL-BK-Z1200` | 266 x 46 x 73 | gá ZL cho khóa từ | `EBS-GA-ZL-1200-TRUOC`, `-HONG`, `-LAP` |
