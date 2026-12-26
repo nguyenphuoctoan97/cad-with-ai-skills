@@ -1,0 +1,49 @@
+# Quy tắc chung (đọc trước mọi việc)
+
+Gom các điều chủ dự án đã chốt. Skill từng phần chỉ ghi thêm chi tiết; chỗ nào khác nhau thì theo file này. Quy tắc mới chủ dự án nói ra thì ghi thêm vào đây ngay.
+
+## 1. Bản vẽ và block
+- Luôn tỉ lệ **1:1**, đơn vị **mm**, chèn block tỉ lệ `1`. Ngoại lệ duy nhất: ký hiệu camera trên mặt bằng dựng sẵn gấp 10.
+- Block phải **tự vẽ lại**. Block hay bản vẽ của người khác chỉ để tham khảo.
+- **Không vẽ logo hoặc chữ hãng Dahua** trên mặt máy. Mã gốc của máy vẫn ghi.
+- Đường bao kín, có tim, chữ dùng kiểu `EBS-CHU` (Arial). Nội dung block để layer `0`.
+- Thiết bị 19 inch phải có **tai rack** đúng số U, kể cả khi bản vẽ của hãng không vẽ tai. Tâm lỗ hai bên cách nhau 464, trong lỗ có dấu cộng để bắt điểm.
+- Tủ rack từ 10U trở lên có bánh xe, 9U trở xuống không có.
+- Thiết bị có cầu đấu thì **vẽ từng chân và ghi tên chân** (cách làm: `cad-device-block`, mục 5).
+
+## 2. Lệnh và ribbon
+- Chỉ có **một lệnh LISP là `DOIDOI`**. Vật tư đổi cỡ mới thì thêm vào bảng của lệnh này, không tạo lệnh mới.
+- Block vào thư viện phải có nút trên ribbon và ảnh xem trước. Mỗi danh sách tối đa 9 dòng, chữ ngắn, ribbon 4 hàng, mỗi cột đủ 4 nút, xếp theo hệ thống (dòng `HANG` trong `nut.txt`). Thêm nút xong phải mở CAD xem có khung nào bị ép mất chữ không.
+
+## 3. Điện và mạng
+- PoE chỉ cấp cho camera PoE. LED dùng nguồn 100-240 VAC lấy từ tủ rack gần nhất, vẫn tính cổng mạng.
+- Camera không PoE nối tầng: 1 bộ nguồn 54 V cấp tối đa 4 camera.
+- LED ngoài trời: số cổng mạng bằng số hầm hiển thị.
+- Cỡ tủ rack (U, sâu) chỉ ghi ở bản chi tiết tủ, không ghi ở sơ đồ nguyên lý.
+
+## 4. Trình tự duyệt
+1. Dò danh sách mã và thư viện xem đã có chưa, rồi mới vẽ.
+2. Dựng xong mở bản duyệt trên CAD cho chủ dự án xem. Nói rõ số nào hãng ghi, số nào suy từ ảnh, chỗ nào chưa chắc.
+3. Chủ dự án nói **"duyệt"** thì mới lưu vào thư viện, ribbon, `DOIDOI`, bảng mã. "ok" cho một câu hỏi nhỏ không phải là duyệt cả bản.
+4. Chủ dự án bảo thì mới đẩy lên GitHub.
+
+Bản duyệt đang mở trên CAD của chủ dự án thì xuất ra tên mới (thêm `-B`, `-C`), không ghi đè.
+
+## 5. An toàn
+- Không tự lưu, không ghi đè bản vẽ của chủ dự án. Bản nháp của mình xem xong thì đóng.
+- Sao lưu trước khi sửa thư viện. Sửa trên bản sao, kiểm xong mới chép đè.
+- Thư mục dự án và file gốc của chủ dự án chỉ đọc.
+- Hỏi khi chưa chắc, không vẽ theo phỏng đoán.
+
+## 6. GitHub (kho công khai)
+- Có mã gốc của hãng. **Không** có giá, mã đã đổi, tên khách hàng, tên dự án, đường dẫn máy.
+- Trước khi đẩy: `git fetch`, đọc lại toàn bộ phần thay đổi. Thư viện DWG không đưa lên.
+
+## 7. Báo cáo và chia việc
+- Trả lời tiếng Việt, ngắn, từ dễ hiểu. Chỉ báo xong khi đã kiểm bằng số và bằng ảnh.
+- **Phân cấp (chủ dự án chốt 2026-12-26):** chủ dự án là sếp, ra lệnh và duyệt. Claude là quản lý. Codex là nhân viên cấp 1. Antigravity là nhân viên cấp 2.
+- Nhận lệnh xong, Claude **chia việc và giao trước**, rồi mới tự làm phần còn lại. Codex: viết mã, dựng hình, đo và kiểm bản vẽ. Antigravity: tra cứu, viết mô tả, danh mục, hướng dẫn, soát chữ. Claude: ra đề bài, trả lời câu hỏi, soát bài, sửa bản vẽ trên CAD, tổng hợp.
+- Claude chịu trách nhiệm kết quả cuối và là người duy nhất báo cáo cho chủ dự án: ai làm phần gì, đạt hay phải sửa, còn gì chờ duyệt.
+- Chia việc cho các AI, không dồn vào một AI. Codex vẽ được từng nhóm trong thư mục riêng; Antigravity tra cứu và viết; Claude soát, sửa và đưa vào CAD. Một lúc chỉ một AI sửa bản vẽ.
+- AI nhận việc: làm đúng và đủ phần được giao, tự kiểm trước khi nộp. Chỗ nào chưa hiểu hoặc thiếu dữ liệu thì ghi câu hỏi dưới mục `HỎI CLAUDE` ở cuối bài, không đoán. Claude trả lời, soát bài và tổng hợp bản cuối.
+- Người giao việc phải tự soát lại hình của AI khác bằng ảnh thật và bản vẽ hãng, không tin câu "KIEM OK".

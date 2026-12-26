@@ -1,3 +1,6 @@
+# Đọc trước mọi việc
+Đọc `skills/QUY-TAC-CHUNG.md`: các quy tắc chủ dự án đã chốt, áp dụng cho cả bản vẽ lẫn block thư viện.
+
 # Quy trình bắt đầu trên bản vẽ bãi xe
 
 Khi bắt đầu làm việc trên **mỗi bản vẽ bãi xe** trong dự án này:
@@ -18,7 +21,7 @@ Khi bắt đầu làm việc trên **mỗi bản vẽ bãi xe** trong dự án n
 
 10. Sau chi tiết tủ, đọc `skills/cad-wiring-diagram/SKILL.md` để vẽ sơ đồ đấu nối trong tủ, đi dây theo từng hệ thống.
 
-11. Khi cần block thiết bị mới hoặc chi tiết lắp đặt (mặt bằng, mặt đứng, mặt cắt), đọc `skills/cad-device-block/SKILL.md`: dựng block từ catalogue hãng, có bảng mã gốc camera và LED.
+11. Khi cần block thiết bị mới hoặc chi tiết lắp đặt (mặt bằng, mặt đứng, mặt cắt), đọc `skills/cad-device-block/SKILL.md`: dựng block từ catalogue hãng, vẽ đủ chân đấu nối. Dò mã đã có trong `skills/cad-device-block/BANG-THIET-BI.md` trước khi vẽ.
 
 ## Tên block
 Đọc `skills/TEN-BLOCK-EBS.md`: bản vẽ mới dùng tên `EBS-`, bản cũ dùng tên gốc.
