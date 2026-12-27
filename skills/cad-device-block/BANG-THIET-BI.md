@@ -345,13 +345,52 @@ Hình có sẵn: `-CHI-TIET`, `-TRUOC`, `-HONG`, `-DAU-DAY`, `-LAP` hoặc `-LAP
 - `EBS-KHOA-ASF802-HONG` từ 2026-12-27 vẽ chốt quay xuống (bản trước quay lên); điểm chèn vẫn ở mặt tấm.
 - `HTI-UC300`, `HTI-UC320`, `HTI-UC325`: chưa có tài liệu, chưa vẽ.
 
-## Trụ gắn, khóa khác, cổng, báo động
+## Cổng phân làn và điều khiển từ xa (21 mẫu)
+Kích thước dài x rộng x cao thân (mm). Bước là khoảng cách tim hai trụ liền nhau với lối đi 600 (riêng `210Z` là 1200). Mã `-L`, `-D`, `-R` là trụ trái, giữa, phải: n làn cần 1 trụ L, n-1 trụ D, 1 trụ R.
+
+| Mã gốc | Kích thước | Bước | Là gì | Lỗ bắt | Block |
+|---|---|---|---|---|---|
+| `DHI-ASGB110K-L`, `DHI-ASGB120K-D`, `DHI-ASGB110K-R` | 1200 x 140 x 980 | 740 | Cổng cánh xoay, cánh mica, thân 140 | 4 lỗ 26 x 16: ngang 70, dọc 940 | `EBS-CONG-ASGB110K-...` |
+| `DHI-ASGB210Y-L`, `DHI-ASGB220Y-D`, `DHI-ASGB210Y-R` | 1200 x 200 x 980 | 800 | Cổng cánh xoay, cánh mica, thân 200 | 4 lỗ 16 x 36: ngang 120, dọc 778; 2 lỗ 36 x 16 dọc 868 | `EBS-CONG-ASGB210Y-...` |
+| `DHI-ASGB210Z-L`, `DHI-ASGB210Z-R`, `DHI-ASGB211Z-L`, `DHI-ASGB211Z-R` | 200 x 200 x 980 | 1400 | Cổng cánh xoay, trụ vuông 200, lối đi 1200 | hãng không cho, lấy dấu theo trụ; mỗi bộ 8 bu lông M12 x 100 | `EBS-CONG-ASGB210Z-...` |
+| `DHI-ASGB510Y-R`, `DHI-ASGB511Y-L`, `DHI-ASGB511Y-R`, `DHI-ASGB522Y-D` | 1500 x 200 x 980 | 800 | Cổng cánh xoay, cánh inox, thân 200 | 4 lỗ 16 x 20: ngang 130, dọc 1160 | `EBS-CONG-ASGB510Y-...` |
+| `DHI-ASGB610Y-L`, `DHI-ASGB620Y-D`, `DHI-ASGB610Y-R`, `DHI-ASGB611Y-L`, `DHI-ASGB621Y-D`, `DHI-ASGB622Y-D`, `DHI-ASGB611Y-R` | 1500 x 180 x 980 | 780 | Cổng cánh xoay, cánh inox, thân 180 | 4 lỗ 16 x 36: ngang 106, dọc 1360 | `EBS-CONG-ASGB610Y-...` |
+| `DHI-ASGB610X-L`, `DHI-ASGB620X-D`, `DHI-ASGB610X-R`, `DHI-ASGB611X-L`, `DHI-ASGB621X-D`, `DHI-ASGB622X-D`, `DHI-ASGB611X-R` | 1500 x 120 x 1000 | 880 | Cổng cánh xoay, cánh mica, thân mỏng 120 | 4 lỗ 16 x 36: ngang 48, dọc 1290; 4 lỗ Ø16 chân mô-tơ ±102.8, ±21.15 | `EBS-CONG-ASGB610X-...` |
+| `DHI-ASGB610XH-R` | 1500 x 120 x 1000 | 880 | Cổng cánh xoay, 14 radar, cánh mica, thân 120 | 4 lỗ 16 x 36: ngang 48, dọc 1290; 2 lỗ Ø16 chân mô-tơ ±104 | `EBS-CONG-ASGB610XH-...` |
+| `DHI-ASGB624S-D` | 1500 x 120 x 1007.9 | 880 | Cổng cánh xoay liền màn hình nhận diện mặt 7 inch | 4 lỗ 16 x 36: ngang 48, dọc 1289; 2 lỗ Ø16 chân mô-tơ ±102.8 | `EBS-CONG-ASGB624S-...` |
+| `DHI-ASGB810X-L`, `DHI-ASGB820X-D`, `DHI-ASGB810X-R`, `DHI-ASGB811X-L`, `DHI-ASGB821X-D`, `DHI-ASGB822X-D`, `DHI-ASGB811X-R` | 1500 x 120 x 1000 | 880 | Cổng cánh xoay, cánh mica, vỏ inox 2.0 mm | 4 lỗ 16 x 36: ngang 40, dọc 1400; 4 lỗ Ø16 chân mô-tơ ±94.5, ±26 | `EBS-CONG-ASGB810X-...` |
+| `DHI-ASGB810H-L`, `DHI-ASGB820H-D`, `DHI-ASGB810H-R`, `DHI-ASGB811H-L`, `DHI-ASGB821H-D`, `DHI-ASGB822H-D`, `DHI-ASGB811H-R` | 1500 x 150 x 1000 | 914.6 | Cổng cánh xoay, cánh kính cao 1200, vỏ inox 2 mm | hãng không cho, lấy dấu theo đế | `EBS-CONG-ASGB810H-...` |
+| `DHI-ASGB924S-D` | 1500 x 110 x 1000 | 860 | Cổng cánh xoay liền màn hình nhận diện mặt, vỏ nhôm | 4 lỗ 24 x 16: ngang 50, dọc 1424; 2 lỗ Ø16 chân mô-tơ ±104 | `EBS-CONG-ASGB924S-...` |
+| `DHI-ASGY110A-L`, `DHI-ASGY120A-D1`, `DHI-ASGY120A-D2`, `DHI-ASGY110A-R1`, `DHI-ASGY110A-R2` | 1200 x 280 x 980 | 880 | Cổng cánh trượt, thân 280 | 4 lỗ 24 x 16: ngang 100, dọc 960 | `EBS-CONG-ASGY110A-...` |
+| `DHI-ASGY510C-L` | 1400 x 280 x 980 | 880 | Cổng cánh trượt, thân 280 | 4 lỗ 16 x 36: ngang 100, dọc 1153 | `EBS-CONG-ASGY510C-...` |
+| `DHI-ASGG120T` | 1200 x 220 x 980 | 820 | Cổng ba càng, thân cầu 220 | 4 lỗ 24 x 16: ngang 100, dọc 960.6 | `EBS-CONG-ASGG120T-...` |
+| `DHI-ASGG520T`, `DHI-ASGG500T` | 1200 x 200 x 980 | 800 | Cổng ba càng, thân cầu 200; 500T là trụ rỗng chặn cuối dãy | 4 lỗ 16 x 20: ngang 120, dọc 990 | `EBS-CONG-ASGG520T-...` |
+| `DHI-ASGG120F`, `DHI-ASGG100FL` | 350 x 300 x 950 | 900 | Cổng ba càng trụ đứng, đế liền | 2 lỗ 16 x 25, 2 lỗ 25 x 16: ngang 60, dọc 270 | `EBS-CONG-ASGG120F-...` |
+| `DHI-ASGG120B`, `DHI-ASGG100BL` | 350 x 300 x 950 | 900 | Cổng ba càng trụ đứng | 2 lỗ 16 x 25, 2 lỗ 25 x 16: ngang 60, dọc 270 | `EBS-CONG-ASGG120B-...` |
+| `DHI-ASGQ220C` | 1300 x 1400 x 2230 | - | Cổng xoay toàn thân 1 làn | 11 lỗ Ø16, khoan theo bản mẫu kèm máy | `EBS-CONG-ASGQ220C-...` |
+| `DHI-ASGQ520C` | 1309.2 x 2200 x 2230 | - | Cổng xoay toàn thân 2 làn | 24 lỗ Ø16, khoan theo bản mẫu kèm máy | `EBS-CONG-ASGQ520C-...` |
+| `DHI-ASGF002S` | 42 x 23.5 x 95.5 | - | Tay điều khiển từ xa 4 nút cho cổng | cầm tay | `EBS-REMOTE-ASGF002S-...` |
+| `DHI-ASGF001R` | 49 x 55, dày 1.6 | - | Bo thu điều khiển từ xa, gắn trong tủ cổng | gắn trong tủ cổng | `EBS-REMOTE-ASGF001R-...` |
+
+- Hình: `-CHI-TIET`, `-TRUOC-L/D/R`, `-HONG`, `-MAT-BANG-L/D/R`, `-MONG`, `-LAP`, `-DAU-DAY`. Ba càng và cổng toàn thân chỉ có `-TRUOC`, `-MAT-BANG`; `520T` thêm `-TRUOC-VO`, `-MAT-BANG-VO` cho trụ rỗng 500T.
+- Móng: bu lông nở M12 x 120, lỗ khoan Ø16 sâu 95 (`210Z`: M12 x 100). Ống chờ sâu từ 150, nhô nền từ 50, tách nguồn, đồng bộ, mạng. Vị trí ống trên mặt cắt là minh họa, trừ `610X`, `810X` hãng có cho lỗ luồn dây Ø50.
+- `610X`, `810X`, `610XH`, `624S`, `924S`: thân rộng 110 đến 120 nhưng cụm mô-tơ nhô mỗi bên 75 đến 80, nên bước lớn hơn thân cộng lối đi.
+- `810H`: bảng thông số ghi trụ đôi rộng 280, đo hình thì trụ giữa rộng khoảng 315 kể cả hai cụm mô-tơ. Hãng không có bản lỗ móng, lấy dấu theo đế máy thật.
+- `210Z`: hãng chỉ có hình, đã dựng lại theo tỉ lệ; không có kích thước lỗ. Mỗi làn một cặp L, R.
+- `ASGQ220C`, `ASGQ520C`: lỗ đo từ bản mẫu giấy của hãng, khi thi công phải khoan theo bản mẫu kèm máy. Nền bê tông từ C30, dày từ 200. Bu lông hướng dẫn ghi M12 x 120, tờ hướng dẫn nhanh ghi M12 x 100.
+- `520C` sâu 1309.2 trên bản vẽ, 1300 trên bảng thông số.
+- `ASGB511Y-L`, `511Y-R`, `522Y-D`: không thấy trên trang hãng, vẽ chung mẫu `510Y`; hỏi hãng trước khi đặt.
+- `ASGY1XXA` đuôi `D1`, `D2`, `R1`, `R2`: tài liệu hãng không giải thích, hỏi hãng trước khi đặt.
+- `810X`: cổng Encoder (C11) nhãn ghi 12 V, mô tả ghi 5 V; đo trước khi đấu.
+- `ASGF002S`: A giữ mở, B mở chiều vào, C mở chiều ra; nút thứ tư để ghép nối. Dùng với bo thu `ASGF001R`.
+- Tên cũ `EBS-CONG-ASGB210-...` giữ file cho bản vẽ đã chèn, bản mới dùng `EBS-CONG-ASGB210Y-...`.
+
+## Trụ gắn, khóa khác, báo động
 | Mã gốc | Kích thước | Là gì | Block |
 |---|---|---|---|
 | `ASF053-ZJ` | đế D100, cao 228.4 | trụ gắn máy nhận diện | `EBS-TRU-ASF053-TRUOC`, `-HONG`, `-DUOI` |
 | `ELOCK-1200L` | thân 265 x 40 x 66, má từ 185 x 17 x 60 | khóa từ | `EBS-KHOA-TU-1200-TRUOC`, `-TREN`, `-MA-TU`, `-LAP-L` |
 | `EL-BK-Z1200` | 266 x 46 x 73 | gá ZL cho khóa từ | `EBS-GA-ZL-1200-TRUOC`, `-HONG`, `-LAP` |
-| `DHI-ASGB210Y-L`, `-R` | 1200 x 200 x 980, cánh nhô 279.5 | cổng cánh xoay | `EBS-CONG-ASGB210-TRUOC`, `-L-HONG`, `-L-MAT-BANG`, `-R-HONG`, `-R-MAT-BANG` |
 | `DHI-ARA11` | 72.9 x 46.2 x 123.9 | còi đèn | `EBS-COI-DEN-ARA11-TRUOC`, `-HONG`, `-SAU` |
 
 Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên bản hãng là ước lượng, đo máy thật trước khi khoan.
