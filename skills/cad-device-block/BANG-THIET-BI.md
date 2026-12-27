@@ -420,10 +420,11 @@ Cần hỏi hãng trước khi đặt hay vẽ:
 | `GSFP-1310-20-SMF`, `GSFP-850-MMF` | 13.9 x 12.3 x 56.2 | Module quang, 1 Gbps, SMF, 2 sợi, 1310 nm, LC, 20 km | `EBS-MANG-GSFP-1310-20-SMF-...` |
 | `GSFP-1310T-20-SMF` | 13.7 x 12.1 x 55.5 | Module quang, 1 Gbps, SMF, 1 sợi, TX 1310/RX 1550 nm, LC, 20 km | `EBS-MANG-GSFP-1310T-20-SMF-...` |
 
-**PFWB5, bộ quang điện**
+**WB2 V2, PFWB5, bộ quang điện**
 
 | Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
 |---|---|---|---|
+| `WB2-60N-I-V2` | 86 x 168.3 x 42.5 | Cầu nối Wi-Fi, 2.4 GHz, 500 m; nguồn 12 VDC, 0.5 A hoặc PoE thụ động 12 V | `EBS-MANG-WB2-60N-I-V2-...` |
 | `PFWB5-30n` | 97.3 x 128 x 39.4 | Cầu nối Wi-Fi, 5 GHz, 3000 m; nguồn 100–240 VAC, PoE đầu vào 24 V/0.5 A (*) | `EBS-MANG-PFWB5-30N-...` |
 | `OTE100T-G`, `OTE100R-G` | 70 x 26 x 104.6 | Bộ chuyển đổi quang điện, 1 Gbps, SMF, SC, TX 1310/RX 1550 nm, 20 km; nguồn 5–12 VDC | `EBS-MANG-OTE100T-G-...` |
 
@@ -809,4 +810,3 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 | `DH-IPC-HDBW2249E-S-IL`, `DH-IPC-HDBW2449E-S-IL` | D109.9 x 81 | camera 2 MP, 4 MP, chung vỏ | `EBS-CAM-HDBW2249-HONG`, `-DUOI`, `-DE` |
 | `DH-IPC-HDBW3249E-AS-IL` | D111.7 x 89.1 | camera 2 MP | `EBS-CAM-HDBW3249-HONG`, `-DUOI`, `-DE` |
 | `DH-WB2-60N-I` | 168 x 88 x 57.6 | cầu không dây thang máy | `EBS-CAU-WB2-60N-TRUOC`, `-HONG`, `-SAU` |
-| `DH-WB2-60N-I-V2` | 168 x 86 x 39 (cả pat 42.5) | cầu không dây thang máy, vỏ khác bản cũ, 12 VDC 0.5 A hoặc PoE thụ động | chưa vẽ, hãng có bản vẽ kích thước |
