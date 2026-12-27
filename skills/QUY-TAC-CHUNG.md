@@ -45,5 +45,6 @@ Bản duyệt đang mở trên CAD của chủ dự án thì xuất ra tên mớ
 - Nhận lệnh xong, Claude **chia việc và giao trước**, rồi mới tự làm phần còn lại. Codex: viết mã, dựng hình, đo và kiểm bản vẽ. Antigravity: tra cứu, viết mô tả, danh mục, hướng dẫn, soát chữ. Claude: ra đề bài, trả lời câu hỏi, soát bài, sửa bản vẽ trên CAD, tổng hợp.
 - Claude chịu trách nhiệm kết quả cuối và là người duy nhất báo cáo cho chủ dự án: ai làm phần gì, đạt hay phải sửa, còn gì chờ duyệt.
 - Chia việc cho các AI, không dồn vào một AI. Codex vẽ được từng nhóm trong thư mục riêng; Antigravity tra cứu và viết; Claude soát, sửa và đưa vào CAD. Một lúc chỉ một AI sửa bản vẽ.
+- **Rảnh thì nhảy vào giúp (chủ dự án chốt 2026-12-27):** AI nào xong việc trong khi AI khác còn đang chạy thì nhận bớt phần chưa làm, hoặc làm trước khâu sau (danh mục, script gộp, soi bài). Cắt phạm vi rõ trước khi nhận để không làm trùng.
 - AI nhận việc: làm đúng và đủ phần được giao, tự kiểm trước khi nộp. Chỗ nào chưa hiểu hoặc thiếu dữ liệu thì ghi câu hỏi dưới mục `HỎI CLAUDE` ở cuối bài, không đoán. Claude trả lời, soát bài và tổng hợp bản cuối.
 - Người giao việc phải tự soát lại hình của AI khác bằng ảnh thật và bản vẽ hãng, không tin câu "KIEM OK".

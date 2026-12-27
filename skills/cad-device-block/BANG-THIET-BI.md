@@ -276,20 +276,83 @@ Mỗi mẫu 8 hình: `-CHI-TIET`, `-TRUOC`, `-HONG`, `-SAU`, `-TREN`, `-DUOI`, `
 - Hãng không ghi số, đo từ nét bản vẽ hãng: Ø4 của vỏ 86x123, 40x135 và 70x70; hai lỗ giữa y 71.5 ngang 60; cửa dây của 3100Q. Kiểm máy thật trước khi khoan.
 - Tên cũ `ASR2100-TRUOC`, `ASR2115-TRUOC`, `ASR21-HONG`, `ASR21-SAU` còn file cho bản vẽ đã chèn, không dùng cho bản mới.
 
-## Nhận diện, khóa, cổng, báo động
+## Nhận diện khuôn mặt ASI, đầu đăng ký ASM (42 mã, 20 mẫu)
+Mỗi mẫu 8 hình như đầu đọc ASR (ASM đặt bàn nên không có `-LAP-TUONG`). Kích thước rộng x sâu x cao, độ cao lỗ đo từ mép dưới máy (mm).
+
+| Mã gốc | Kích thước | Là gì | Lỗ bắt | Block |
+|---|---|---|---|---|
+| `DHI-ASI6213D`, `DHI-ASI6213D-E1`, `DHI-ASI6213D-W`, `DHI-ASI6213D-W-E1` | 84.4 x 24 x 167.4 | Nhận diện mặt 4.3 inch, thẻ, không vân tay | 4 Ø4: ngang 40, cao 16.2 và 77.7 | `EBS-FACE-ASI6213D-...` |
+| `DHI-ASI6214D`, `DHI-ASI6214D-E1`, `DHI-ASI6214D-W`, `DHI-ASI6214D-W-E1` | 84.4 x 24 x 167.4 | Nhận diện mặt 4.3 inch, thẻ, vân tay | như 6213D | `EBS-FACE-ASI6214D-...` |
+| `DHI-ASI6213S`, `DHI-ASI6213S-E1`, `DHI-ASI6213S-D`, `DHI-ASI6213S-D-E1`, `DHI-ASI6213S-PW`, `DHI-ASI6213S-PW-E1` | 90.1 x 27 x 180.1 | Nhận diện mặt 4.3 inch, thẻ, IP65 | 4 Ø4: ngang 50, cao 15 và 65; 2 Ø5.5 ngang 60, cao 45.5 | `EBS-FACE-ASI6213S-...` |
+| `DHI-ASI6214S`, `DHI-ASI6214S-E1`, `DHI-ASI6214S-D`, `DHI-ASI6214S-D-E1`, `DHI-ASI6214S-PW`, `DHI-ASI6214S-PW-E1` | 90.1 x 27 x 180.1 | Nhận diện mặt 4.3 inch, thẻ, vân tay, IP65 | như 6213S | `EBS-FACE-ASI6214S-...` |
+| `DHI-ASI6213S-PW-V1`, `DHI-ASI6213S-PW-V1-E1` | 90.1 x 27 x 180.1 | Nhận diện mặt 4.3 inch, PoE, có ngõ ra 12 VDC | như 6213S | `EBS-FACE-ASI6213S-PW-V1-...` |
+| `DHI-ASI6213J-MW-V1` | 87.5 x 22.5 x 174 | Nhận diện mặt 4.3 inch, thẻ, không vân tay | 4 Ø4: ngang 46, cao 26.4 và 110.4 | `EBS-FACE-ASI6213J-MW-V1-...` |
+| `DHI-ASI6214J-MFW-V1` | 87.5 x 22.5 x 174 | Nhận diện mặt 4.3 inch, thẻ, vân tay | như 6213J-MW-V1 | `EBS-FACE-ASI6214J-MFW-V1-...` |
+| `DHI-ASI6213J-FT1` | 87.5 x 26.5 x 206.4 | Nhận diện mặt 4.3 inch, có mô-đun đo thân nhiệt | 4 Ø3.2: ngang 50, cao 27.9 và 147.9 | `EBS-FACE-ASI6213J-FT1-...` |
+| `DHI-ASI7213S-W`, `DHI-ASI7213S-W-E1` | 118 x 24.2 x 218 | Nhận diện mặt 7 inch, trong nhà | 4 Ø4: ngang 50, cao 31.1 và 81.1; 2 Ø5.5 ngang 60, cao 51.1 | `EBS-FACE-ASI7213S-W-...` |
+| `DHI-ASI7214S-W`, `DHI-ASI7214S-W-E1` | 118 x 24.2 x 218 | Nhận diện mặt 7 inch, vân tay, trong nhà | như 7213S-W | `EBS-FACE-ASI7214S-W-...` |
+| `DHI-ASI7213SO-W-E1` | 115.9 x 28 x 225.5 | Nhận diện mặt 7 inch, ngoài trời | 4 Ø4: ngang 50, cao 40.8 và 90.8; 2 Ø5.5 ngang 60, cao 60.7 | `EBS-FACE-ASI7213SO-W-E1-...` |
+| `DHI-ASI7214SO-W-E1` | 115.9 x 28 x 225.5 | Nhận diện mặt 7 inch, vân tay, ngoài trời IP65 | như 7213SO-W-E1 | `EBS-FACE-ASI7214SO-W-E1-...` |
+| `DHI-ASI7213G-PW`, `DHI-ASI7213G-WG1`, `DHI-ASI7213G-WG2` | 106.3 x 20.8 x 219 | Nhận diện mặt 7 inch, 2 cửa, IP65 | khoan tường 4 Ø5: ngang 60, cao 29.5 và 89.5 | `EBS-FACE-ASI7213G-...` |
+| `DHI-ASI7213K-W` | 116 x 28.6 x 213 | Nhận diện mặt 7 inch, IP65, gắn thêm mô-đun được | 4 Ø4: ngang 50, cao 30 và 80; 2 Ø5.5 ngang 60, cao 50 | `EBS-FACE-ASI7213K-W-...` |
+| `DHI-ASI8213S-W` | 122.6 x 24.8 x 237.4 | Nhận diện mặt 8 inch, IP65 | 4 Ø4.5: ngang 80, cao 45.7 và 95.7; 2 Ø6 ngang 60, cao 45.7 | `EBS-FACE-ASI8213S-W-...` |
+| `DHI-ASI8214S-W` | 122.6 x 24.8 x 237.4 | Nhận diện mặt 8 inch, vân tay, IP65 | như 8213S-W | `EBS-FACE-ASI8214S-W-...` |
+| `DHI-ASI8216DA-W` | 133 x 25 x 306 | Nhận diện mặt 8 inch, tĩnh mạch lòng bàn tay, IP65 | 4 Ø4.5: ngang 80, cao 107 và 157; 2 Ø6 ngang 60, cao 107 | `EBS-FACE-ASI8216DA-W-...` |
+| `DHI-ASM100`, `DHI-ASM100-V1` | 81.5 x 28.8 x 110.7 | Đầu đăng ký thẻ IC, USB, đặt bàn | đặt bàn | `EBS-DANG-KY-ASM100-...` |
+| `DHI-ASM101A` | 70 x 26.9 x 70 | Đầu đăng ký vân tay và thẻ, USB, đặt bàn | đặt bàn | `EBS-DANG-KY-ASM101A-...` |
+| `DHI-ASM202` | 40 x 64.6 x 87.6 | Đầu đăng ký vân tay, USB, đặt bàn | đặt bàn | `EBS-DANG-KY-ASM202-...` |
+
+- Bản `-E1`, `-W`, `-D`, `-PW` cùng dáng và cùng chân với bản thường nên chung mẫu: `-E1` khác dung lượng, `-W` thêm Wi-Fi, `-D` đọc thẻ ID 125 kHz, `-PW` cổng mạng có PoE. Riêng `6213S-PW-V1` khác chân đấu (có ngõ ra 12 VDC 1 A) nên có mẫu riêng.
+- `7213G`: `-PW` có PoE, `-WG1` và `-WG2` có 4G, chỉ khác băng tần. Điều khiển 2 cửa; ngõ ra 12 VDC 1 A, cấp bằng PoE thì còn 0.5 A.
+- `6213D`, `6214D`: chỉ đấu một trong hai RS-485 hoặc Wiegand, gạt công tắc DIP.
+- `8216DA-W`: hai hình của hãng in ngược nhau dây RS-485 (vàng, tím). Mẫu vẽ vàng = B, tím = A; đo trước khi đấu.
+- Lỗ ghi dấu ≈ trên hình là đo từ nét bản vẽ hãng. Kiểm máy thật trước khi khoan.
+- Tên cũ `EBS-FACE-ASI6214-...`, `EBS-FACE-ASI8216-...` còn file cho bản vẽ đã chèn, không dùng cho bản mới.
+
+## Khóa, pát, nút exit, phụ kiện cửa (19 mẫu)
+Hình có sẵn: `-CHI-TIET`, `-TRUOC`, `-HONG`, `-DAU-DAY`, `-LAP` hoặc `-LAP-TUONG`; khóa từ thêm `-MA-TU`, chốt rơi thêm `-BAN-NHAN`, pát thêm `-L-TRUOC`, hộp thêm `-TRONG`.
+
+| Mã gốc | Là gì | Kích thước, lỗ bắt (mm) | Block |
+|---|---|---|---|
+| `DHI-ASF280A` | Khóa từ đơn 280 kg | thân 250 x 26 x 47, má từ 180 x 38 x 11 | `EBS-KHOA-ASF280A-...` |
+| `DHI-ASF500B` | Khóa từ đôi 500 kg × 2 | thân 530 x 40 x 71, 2 má từ 180 x 60 x 13 | `EBS-KHOA-ASF500B-...` |
+| `DHI-ASF802` | Khóa chốt rơi lắp âm | tấm mặt 205 x 35, sâu 42, chốt Ø16; bản nhận 87 x 24 | `EBS-KHOA-ASF802-...` |
+| `ASF808` | Khóa chốt rơi cho cửa kính, lắp nổi | thân 148 x 43 x 39, chốt Ø12.43 x 15.7; bản nhận 148 x 43 x 25 | `EBS-KHOA-ASF808-...` |
+| `ASF705` | Khóa ngàm điện, cò bật | tấm mặt 250 x 32 x 3, sâu 32.5; 2 Ø6.8 cách 231 | `EBS-KHOA-ASF705-...` |
+| `ASF280ZL` | Pát ZL cho khóa ASF280A, cửa mở vào | L 250 x 28 x 48, Z 180 x 50 x 100 | `EBS-PAT-ASF280ZL-...` |
+| `ASF500ZL` | Pát ZL cho khóa ASF500A / ASF500B, cửa mở vào | L 265 x 42 x 70, Z 185 x 60 x 120 | `EBS-PAT-ASF500ZL-...` |
+| `ASF900` | Nút nhấn exit nhựa, đời cũ | 86 x 25 x 86; 4 Ø4 cách 69 x 69 | `EBS-NUT-ASF900-...` |
+| `DHI-ASF900-V1` | Nút nhấn exit nhựa | 86 x 32 x 86; 4 Ø4.4 cách 66 x 66, 2 rãnh cách 60 | `EBS-NUT-ASF900-V1-...` |
+| `ASF905` | Nút nhấn exit inox dáng hẹp, đời cũ | 28 x 30 x 91; 2 Ø4.45 cách 67 | `EBS-NUT-ASF905-...` |
+| `DHI-ASF905-V1` | Nút nhấn exit inox dáng hẹp | 30 x 47.9 x 93; 2 Ø4.5 cách 67 | `EBS-NUT-ASF905-V1-...` |
+| `ASF908` | Nút exit không chạm, đời cũ (sâu 37) | 86 x 37 x 86; 2 lỗ cách khoảng 63 | `EBS-NUT-ASF908-CU-...` |
+| `DHI-ASF908-V1` | Nút exit không chạm, vuông 86 | 86 x 28 x 86; 2 Ø5 cách 60 ngang | `EBS-NUT-ASF908-V1-...` |
+| `DHI-ASF909-V1` | Nút exit không chạm, chữ nhật 72 × 115 | 72 x 28 x 115; 2 Ø5 cách 84 dọc | `EBS-NUT-ASF909-V1-...` |
+| `ASF921` | Nút đập kính khẩn cấp | 86 x 50 x 86 | `EBS-NUT-ASF921-...` |
+| `PBK-814C` | Nút nhấn exit inox vuông 86 | 86 x 26.5 x 86; 2 lỗ cách 60 | `EBS-NUT-PBK-814C-...` |
+| `DHI-ARD312` | Cảm biến cửa sắt lắp nổi | cả cặp 37 x 10 x 49.5; lỗ cách 27 x 33.5 | `EBS-TIEP-DIEM-ARD312-...` |
+| `DHI-ASB1C-B` | Hộp bộ điều khiển cửa, có nguồn và chỗ ắc quy | 355.5 x 109 x 455.5; 4 lỗ khóa: trên cách 280, dưới cách 190, dọc 315 | `EBS-TU-ASB1C-B-...` |
+| `DF-EV3C` | Thẻ Desfire EV3 4K, 13,56 MHz | 85.5 x 54 | `EBS-THE-DF-EV3C-...` |
+
+- Dây khóa từ -V1: đỏ V+, đen V-, vàng NO, trắng COM, xanh dương NC; `280A`, `500B` bắt cầu đấu trong nắp, gạt chọn 12 hoặc 24 V trước khi cấp nguồn.
+- Dây `908-V1`, `909-V1`: đỏ 12 VDC, đen GND, vàng NO, trắng COM, cam NC. Dây `802`: đỏ +12 V, đen GND, trắng NO, xanh dương COM. Dây `705`: hai trắng là nguồn 12 VDC, xanh dương NC, cam COM, vàng NO.
+- Dây `808`: đỏ +12 V, đen 0 V; báo chốt trắng COM, vàng NC, xanh dương NO; báo cửa xám COM, cam NC, xanh lá NO.
+- `280ZL`, `500ZL`: hãng không công bố khoảng cách lỗ, đo pát thật trước khi khoan. `500B`: không có lỗ bắt thân, lỗ má từ ước lượng. `280A`: lỗ theo bản vẽ -V1.
+- `ASF900` bản cũ: mặt hông ước lượng, tiếp điểm theo bản -V1. `PBK-814C`: số liệu từ trang đại lý, mặt hông ước lượng.
+- `905-V1`: bản vẽ hãng 30 x 93, bảng thông số 28 x 91. `909-V1`: bản vẽ rộng 72, bảng thông số 70. Vẽ theo bản vẽ.
+- `ARD312`: bảng thông số 100 VDC, hướng dẫn 30 VDC; lấy 30 VDC.
+- `ASF908` bản cũ là `EBS-NUT-ASF908-CU-...`; tên cũ `EBS-NUT-ASF908-TRUOC`, `-HONG`, `-SAU` là bản -V1, chỉ giữ cho bản vẽ đã chèn.
+- `EBS-KHOA-ASF802-HONG` từ 2026-12-27 vẽ chốt quay xuống (bản trước quay lên); điểm chèn vẫn ở mặt tấm.
+- `HTI-UC300`, `HTI-UC320`, `HTI-UC325`: chưa có tài liệu, chưa vẽ.
+
+## Trụ gắn, khóa khác, cổng, báo động
 | Mã gốc | Kích thước | Là gì | Block |
 |---|---|---|---|
-| `DHI-ASI6214D-W` | 84.4 x 24 x 167.4 | nhận diện khuôn mặt | `EBS-FACE-ASI6214-TRUOC`, `-HONG`, `-SAU` |
-| `DHI-ASI8216DA-W` | 133 x 25 x 306 | nhận diện khuôn mặt, tĩnh mạch | `EBS-FACE-ASI8216-TRUOC`, `-HONG`, `-SAU` |
 | `ASF053-ZJ` | đế D100, cao 228.4 | trụ gắn máy nhận diện | `EBS-TRU-ASF053-TRUOC`, `-HONG`, `-DUOI` |
 | `ELOCK-1200L` | thân 265 x 40 x 66, má từ 185 x 17 x 60 | khóa từ | `EBS-KHOA-TU-1200-TRUOC`, `-TREN`, `-MA-TU`, `-LAP-L` |
 | `EL-BK-Z1200` | 266 x 46 x 73 | gá ZL cho khóa từ | `EBS-GA-ZL-1200-TRUOC`, `-HONG`, `-LAP` |
-| `DHI-ASF802` | 205 x 35 x 42 | khóa chốt rơi | `EBS-KHOA-ASF802-TRUOC`, `-HONG`, `-DAU` |
-| `ASF908-V1` | 86 x 28 x 86 | nút mở không chạm | `EBS-NUT-ASF908-TRUOC`, `-HONG`, `-SAU` |
-| `ASF921` | 86 x 50 x 86 | nút đập kính khẩn | `EBS-NUT-ASF921-TRUOC`, `-HONG` |
 | `DHI-ASGB210Y-L`, `-R` | 1200 x 200 x 980, cánh nhô 279.5 | cổng cánh xoay | `EBS-CONG-ASGB210-TRUOC`, `-L-HONG`, `-L-MAT-BANG`, `-R-HONG`, `-R-MAT-BANG` |
 | `DHI-ARA11` | 72.9 x 46.2 x 123.9 | còi đèn | `EBS-COI-DEN-ARA11-TRUOC`, `-HONG`, `-SAU` |
-| `DHI-ARD312` | cả cặp 37 x 10 x 49.5 | tiếp điểm từ cửa | `EBS-TIEP-DIEM-ARD312-TRUOC`, `-HONG` |
 
 Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên bản hãng là ước lượng, đo máy thật trước khi khoan.
 
