@@ -809,3 +809,4 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 | `DH-IPC-HDBW2249E-S-IL`, `DH-IPC-HDBW2449E-S-IL` | D109.9 x 81 | camera 2 MP, 4 MP, chung vỏ | `EBS-CAM-HDBW2249-HONG`, `-DUOI`, `-DE` |
 | `DH-IPC-HDBW3249E-AS-IL` | D111.7 x 89.1 | camera 2 MP | `EBS-CAM-HDBW3249-HONG`, `-DUOI`, `-DE` |
 | `DH-WB2-60N-I` | 168 x 88 x 57.6 | cầu không dây thang máy | `EBS-CAU-WB2-60N-TRUOC`, `-HONG`, `-SAU` |
+| `DH-WB2-60N-I-V2` | 168 x 86 x 39 (cả pat 42.5) | cầu không dây thang máy, vỏ khác bản cũ, 12 VDC 0.5 A hoặc PoE thụ động | chưa vẽ, hãng có bản vẽ kích thước |
