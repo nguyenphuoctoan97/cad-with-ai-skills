@@ -28,6 +28,9 @@ Chưa có tên chuẩn EBS, dùng tên trong bản vẽ: `RACK PLOT` (tủ và v
 ## Bộ tủ thang máy (từ 2026-12-26)
 Tên mới: `EBS-TU-THANG-ACS-<số thang>-<số tầng>-<hình>` (kiểm soát từng thang: `1`, `2`, `3` thang; `16`, `32`, `48` tầng) và `EBS-TU-THANG-VDP-<số tầng>-<hình>` (1 tủ cho cả cụm thang: `16`, `32`, `48` tầng). Hình gồm: `TRUOC`, `TRONG`, `HONG`, `CAT`, `TREN`, `DUOI`, `DAU-DAY` (sơ đồ đấu dây), `CHI-TIET` (nguyên bộ có kích thước). File nguồn cả 12 tủ: `EBS-THU-VIEN-TU-THANG`. Đổi cỡ hoặc đổi hình bằng `DOIDOI`.
 
+## Bộ theo mã hàng (từ 2026-12-27)
+`EBS-<loại>-<mã>-<hình>`, loại là `SWITCH`, `CHUONG`, `MAN-HINH`, `RADAR`, `MANG`, `NGUON`; mã bỏ `DH-`, `DHI-`. Hình: `TRUOC`, `SAU`, `HONG`, `NGUON`, `MAT-BANG`, `DAY`, `DAU-DAY`, `CHI-TIET`. Tên switch không có đuôi hình (vd `EBS-SWITCH-S4220-16GT-240`) là bộ cũ, vẫn dùng được.
+
 ## Phóng bảng ghi chú cho khớp mặt bằng
 Hệ số = tỉ lệ camera trên mặt bằng / tỉ lệ camera trong bảng (CT5: 2.8438 / 1.0136 = 2.806). Phóng toàn bộ đối tượng của bảng quanh một góc, chọn góc sao cho vùng nở ra đang trống.
 

@@ -20,6 +20,7 @@ Dựng bộ block 2D/3D đúng kích thước thật từ tài liệu hãng đ�
 - Cần đủ 4 nguồn: bản vẽ **DIMENSIONS**, bản vẽ **INSTALLATION**, **datasheet** và ảnh sản phẩm. Máy có cầu đấu thì cần thêm **manual / quick start guide**.
 - Các nguồn nói khác nhau thì chọn theo việc: **kích thước** lấy số ghi trên bản vẽ DIMENSIONS; **cấu hình** (số cổng, công suất, biến thể) lấy datasheet; **chữ in, tên chân, hình dáng** lấy ảnh máy thật khi ảnh đúng mã đang vẽ. Hình minh họa trong manual tin sau cùng. Ghi lại chỗ khác nhau.
 - Ảnh sản phẩm thường dùng chung giữa nhiều biến thể (khác mặt ống kính, mặt sau, số dòng hiển thị). Luôn lấy **datasheet** và bản vẽ kích thước làm căn cứ chốt cấu hình; ảnh chỉ dùng đối chiếu hình dáng bề mặt.
+- **So mặt trước vừa tách với ảnh sản phẩm trước khi dựng**: tờ kích thước của hãng có khi vẽ máy nằm xoay 90°, hoặc đăng nhầm file của mã khác. Kiểm chiều đứng, camera, nút bấm, số cổng.
 
 ### Tra mã Dahua
 Có mã hàng Dahua thì tự tìm tài liệu, không chờ gửi file. Chỉ áp dụng cho hàng Dahua; hãng khác tìm ở web hãng đó.

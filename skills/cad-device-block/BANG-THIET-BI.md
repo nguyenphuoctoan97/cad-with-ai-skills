@@ -167,6 +167,414 @@ SG4028 có 26 RJ45 và 2 SFP. SG5028X có 24 RJ45 và 4 SFP+ 10G, nặng 3.3 kg.
 - Bản 24 SFP: cổng 17-24 dùng chung với 8 cổng RJ45. Bản 48 SFP: cổng 47-48 dùng chung RJ45. Mỗi cổng chỉ dùng SFP hoặc RJ45. Tổng vẫn là 24 cổng, chưa tính 4 SFP+.
 - Bài học: bản vẽ kích thước của hãng chỉ vẽ 1 bộ nguồn AS5600, ảnh chụp cho thấy 2; luôn so bản vẽ với ảnh.
 
+## Switch theo mã (115 mẫu, 197 mã)
+Vẽ 2026-12-27. Hình: `-TRUOC`, `-SAU`, `-HONG`, `-NGUON`, `-MAT-BANG`, `-CHI-TIET` (nguyên bộ có kích thước, bảng mã, ghi chú). Máy 19 inch có tai rack, điểm chèn mép trái thân, giữa U. Mẫu trùng tên với bộ cũ ở trên thì mặt sau là `-LUNG`, mặt nguồn là `-HONG-NGUON`; bộ cũ giữ nguyên cho bản vẽ đã chèn. Dấu (*): hãng không có bản vẽ, kích thước bao đúng còn vị trí cổng vẽ theo ảnh.
+
+### Switch PoE
+
+**4 port, dòng CS**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-CS4005-4GT-36`, `DH-CS4005-4GT-60`, `DH-CS4005-4ET1GT-36`, `DH-CS4005-4ET1GT-60` | 115 x 84 x 27 | 5 RJ45 (4 PoE, tổng 36/60 W) | `EBS-SWITCH-CS4005-4GT-36-...` |
+| `DH-CS4006-4GT-36`, `DH-CS4006-4GT-60-V2`, `DH-CS4006-4GT-60`, `DH-CS4006-4ET2GT-36`, `DH-CS4006-4ET2GT-60` | 115 x 84 x 27 | 6 RJ45 (4 PoE, tổng 36/60 W) | `EBS-SWITCH-CS4006-4GT-36-...` |
+| `DH-CS4006-4ET-60` | 130 x 90 x 26 | 6 RJ45 (4 PoE, tổng 60 W) | `EBS-SWITCH-CS4006-4ET-60-...` |
+| `DH-CS4006-4ET2ET-60` | 130 x 90 x 26 | 6 RJ45 (4 PoE, tổng 60 W) | `EBS-SWITCH-CS4006-4ET2ET-60-...` |
+
+**4 port, dòng PFS**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-PFS3005-4ET-36` | 170 x 100 x 35 | 5 RJ45 (4 PoE, tổng 36 W) (*) | `EBS-SWITCH-PFS3005-4ET-36-...` |
+| `DH-PFS3005-4ET-60` | 130 x 85 x 26 | 5 RJ45 (4 PoE, tổng 60 W) | `EBS-SWITCH-PFS3005-4ET-60-...` |
+| `DH-PFS3005-4GT-36` | 170 x 100 x 35 | 5 RJ45 (4 PoE, tổng 36 W) | `EBS-SWITCH-PFS3005-4GT-36-...` |
+| `DH-PFS3006-4ET-36` | 194 x 108.1 x 35 | 6 RJ45 (4 PoE, tổng 36 W) | `EBS-SWITCH-PFS3006-4ET-36-...` |
+| `DH-PFS3006-4GT-60`, `DH-PFS3006-4ET-60` | 130 x 85 x 26 | 6 RJ45 (4 PoE, tổng 60 W) | `EBS-SWITCH-PFS3006-4GT-60-...` |
+
+**6, 8 port, dòng CS, S**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-CS4008-6GT-90` | 160 x 88.1 x 27 | 8 RJ45 (6 PoE, tổng 90 W) | `EBS-SWITCH-CS4008-6GT-90-...` |
+| `DH-CS4009-8GT-60`, `DH-CS4009-8GT-110`, `DH-CS4009-8ET1GT-60`, `DH-CS4009-8ET1GT-110` | 184.6 x 103.3 x 27 | 9 RJ45 (8 PoE, tổng 60/110 W) | `EBS-SWITCH-CS4009-8GT-60-...` |
+| `DH-CS4010-8ET-60`, `DH-CS4010-8ET-110` | 190 x 106 x 30 | 10 RJ45 (8 PoE, tổng 60/110 W) | `EBS-SWITCH-CS4010-8ET-60-...` |
+| `DH-CS4010-8GT-110-V2`, `DH-CS4010-8GT-60-V2`, `DH-CS4010-8GT-60`, `DH-CS4010-8GT-110`, `DH-CS4010-8ET2GT-60`, `DH-CS4010-8ET2GT-110` | 184.6 x 103.3 x 27 | 10 RJ45 (8 PoE, tổng 60/110 W) | `EBS-SWITCH-CS4010-8GT-110-V2-...` |
+| `DH-CS4210-8GT-110` | 184.6 x 103.3 x 27 | 8 RJ45 (8 PoE, tổng 110 W) + 2 SFP | `EBS-SWITCH-CS4210-8GT-110-...` |
+| `DH-S4100-8ET2GT-96-C` | 190 x 100 x 30 | 10 RJ45 (8 PoE, tổng 96 W) | `EBS-SWITCH-S4100-8ET2GT-96-C-...` |
+| `DH-S4210-8GT-110` | 240 x 104 x 28 | 8 RJ45 (8 PoE, tổng 110 W) + 2 SFP | `EBS-SWITCH-S4210-8GT-110-...` |
+| `DH-S4210-8MGT-375` | 300 x 260 x 43.65 | 8 RJ45 (8 PoE, tổng 375 W) + 2 SFP+ | `EBS-SWITCH-S4210-8MGT-375-...` |
+
+**8 port, dòng PFS3**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-PFS3008-8ET-60`, `DH-PFS3008-8GT-60`, `DH-PFS3008-8GT-96` | 190 x 100 x 30 | 8 RJ45 (4 PoE, tổng 60/96 W) | `EBS-SWITCH-PFS3008-8ET-60-...` |
+| `DH-PFS3009-8ET-65` | 205 x 115 x 35 | 9 RJ45 (8 PoE, tổng 65 W) (*) | `EBS-SWITCH-PFS3009-8ET-65-...` |
+| `DH-PFS3009-8ET-96` | 190 x 100 x 30 | 9 RJ45 (8 PoE, tổng 96 W) | `EBS-SWITCH-PFS3009-8ET-96-...` |
+| `DH-PFS3010-8ET-65` | 242.5 x 122.9 x 35 | 10 RJ45 (8 PoE, tổng 65 W) | `EBS-SWITCH-PFS3010-8ET-65-...` |
+| `DH-PFS3010-8GT-65` | 243 x 118 x 35 | 10 RJ45 (8 PoE, tổng 65 W) | `EBS-SWITCH-PFS3010-8GT-65-...` |
+| `DH-PFS3010-8ET-96`, `DH-PFS3010-8GT-96` | 190 x 100 x 30 | 10 RJ45 (8 PoE, tổng 96 W) | `EBS-SWITCH-PFS3010-8ET-96-...` |
+| `DH-PFS3110-8GT-65` | 243 x 118 x 35 | 9 RJ45 (8 PoE, tổng 65 W) + 1 SFP | `EBS-SWITCH-PFS3110-8GT-65-...` |
+| `DH-PFS3110-8ET1GT1GF-96` | 240 x 105 x 28 | 9 RJ45 (8 PoE, tổng 96 W) + 1 SFP | `EBS-SWITCH-PFS3110-8ET1GT1GF-96-...` |
+| `DH-PFS3210-8ET2GF-96` | 240 x 105 x 28 | 10 RJ45 (8 PoE, tổng 96 W) + 2 SFP | `EBS-SWITCH-PFS3210-8ET2GF-96-...` |
+
+**8, 16 port, dòng PFS4**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-PFS4212-8GT-110`, `DH-PFS4212-8GT-96` | 220 x 135 x 30 | 10 RJ45 (8 PoE, tổng 96/110 W) + 2 SFP | `EBS-SWITCH-PFS4212-8GT-110-...` |
+| `DH-PFS4210-8GT-150` | 340 x 200 x 44 | 8 RJ45 (8 PoE, tổng 150 W) + 2 SFP (*) | `EBS-SWITCH-PFS4210-8GT-150-...` |
+| `DH-PFS4218-16ET-190`, `DH-PFS4218-16ET-240` | 440 x 300 x 44 | 18 RJ45 (16 PoE, tổng 190/240 W) + 2 SFP | `EBS-SWITCH-PFS4218-16ET-190-...` |
+| `DH-PFS4218-16GT-130`, `DH-PFS4218-16GT-230` | 440 x 185.8 x 44 | 18 RJ45 (16 PoE, tổng 130/230 W) + 2 SFP | `EBS-SWITCH-PFS4218-16GT-130-...` |
+| `DH-PFS4218-16GT-190`, `DH-PFS4218-16GT-240` | 440 x 300 x 44 | 16 RJ45 (16 PoE, tổng 190/240 W) + 2 SFP (*) | `EBS-SWITCH-PFS4218-16GT-190-...` |
+| `DH-PFS4420-16GT-240` | 440 x 330 x 44 | 16 RJ45 (16 PoE, tổng 240 W) + 4 SFP (*) | `EBS-SWITCH-PFS4420-16GT-240-...` |
+
+**16 port, dòng CS, S, PFS3**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-CS4220-16GT-135-V2`, `DH-CS4220-16GT-190-V2`, `DH-CS4220-16GT-240-V2`, `DH-CS4220-16GT-135`, `DH-CS4220-16GT-190`, `DH-CS4220-16GT-240`, `DH-CS4218-16ET-135-V2`, `DH-CS4218-16ET-190-V2`, `DH-CS4218-16ET-240-V2`, `DH-CS4218-16ET-135`, `DH-CS4218-16ET-190`, `DH-CS4218-16ET-240` | 440 x 228.81 x 43.65 | 18 RJ45 (16 PoE, tổng 135/190/240 W) + 2 SFP | `EBS-SWITCH-CS4220-16GT-135-V2-...` |
+| `DH-S3220-16GT-190`, `DH-S3218-16ET-135`, `DH-S3218-16ET-190`, `DH-S3218-16ET-240` | 440 x 220 x 44 | 18 RJ45 (16 PoE, tổng 135/190/240 W) + 2 SFP | `EBS-SWITCH-S3220-16GT-190-...` |
+| `DH-S4220-16GT-240`, `DH-S4220-16GT-190` | 440 x 300 x 44 | 18 RJ45 (16 PoE, tổng 190/240 W) + 2 SFP | `EBS-SWITCH-S4220-16GT-240-...` |
+| `DH-PFS3016-16GT-190` | 285 x 104.6 x 28 | 16 RJ45 (16 PoE, tổng 190 W) | `EBS-SWITCH-PFS3016-16GT-190-...` |
+| `DH-PFS3117-16ET-135` | 340 x 200 x 43 | 17 RJ45 (16 PoE, tổng 135 W) + 1 SFP (*) | `EBS-SWITCH-PFS3117-16ET-135-...` |
+| `DH-PFS3218-16GT-135` | 285 x 189.5 x 43.7 | 16 RJ45 (16 PoE, tổng 135 W) + 2 SFP | `EBS-SWITCH-PFS3218-16GT-135-...` |
+| `DH-PFS3220-16GT-190`, `DH-PFS3220-16GT-240` | 440 x 300 x 44 | 18 RJ45 (16 PoE, tổng 190/240 W) + 2 SFP | `EBS-SWITCH-PFS3220-16GT-190-...` |
+
+**24, 48 port, dòng CS, S**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-CS4228-24GT-240-V2`, `DH-CS4228-24GT-375-V2`, `DH-CS4228-24GT-240`, `DH-CS4228-24GT-375`, `DH-CS4226-24ET-240-V2`, `DH-CS4226-24ET-375-V2`, `DH-CS4226-24ET-240`, `DH-CS4226-24ET-375` | 440 x 228.81 x 43.65 | 26 RJ45 (24 PoE, tổng 240/375 W) + 2 SFP | `EBS-SWITCH-CS4228-24GT-240-V2-...` |
+| `DH-S3228-24GT-240`, `DH-S3226-24ET-240`, `DH-S3226-24ET-375` | 440 x 220 x 44 | 26 RJ45 (24 PoE, tổng 240/375 W) + 2 SFP | `EBS-SWITCH-S3228-24GT-240-...` |
+| `DH-S4228-24GT-240`, `DH-S4228-24GT-360` | 440 x 300 x 44 | 26 RJ45 (24 PoE, tổng 240/360 W) + 2 SFP | `EBS-SWITCH-S4228-24GT-240-...` |
+| `DH-S5428-24GT4XF-360` | 440 x 306 x 44 | 24 RJ45 (24 PoE, tổng 360 W) + 4 SFP+ | `EBS-SWITCH-S5428-24GT4XF-360-...` |
+| `DH-S5452-48GT4XF-400`, `DH-S5452-48GT4XF-750`, `DH-S5452-48GT4XF` | 440 x 391 x 44 | 48 RJ45 (48 PoE, tổng 400/750 W) + 4 SFP+ | `EBS-SWITCH-S5452-48GT4XF-400-...` |
+
+**24 port, dòng PFS**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-PFS3226-24ET-240` | 440 x 300 x 44 | 26 RJ45 (24 PoE, tổng 240 W) + 2 SFP | `EBS-SWITCH-PFS3226-24ET-240-...` |
+| `DH-PFS3228-24GT-240`, `DH-PFS3228-24GT-360` | 440 x 300 x 44 | 26 RJ45 (24 PoE, tổng 240/360 W) + 2 SFP | `EBS-SWITCH-PFS3228-24GT-240-...` |
+| `DH-PFS4226-24ET-240`, `DH-PFS4226-24ET-360` | 440 x 300 x 44 | 26 RJ45 (24 PoE, tổng 240/360 W) + 2 SFP | `EBS-SWITCH-PFS4226-24ET-240-...` |
+| `DH-PFS4226-24GT-230`, `DH-PFS4226-24GT-370` | 440 x 290.7 x 43.3 | 26 RJ45 (24 PoE, tổng 230/370 W) + 2 SFP | `EBS-SWITCH-PFS4226-24GT-230-...` |
+| `DH-PFS4226-24GT-240`, `DH-PFS4226-24GT-360` | 440 x 300 x 44 | 24 RJ45 (24 PoE, tổng 240/360 W) + 2 SFP (*) | `EBS-SWITCH-PFS4226-24GT-240-...` |
+| `DH-PFS4428-24GT-370` | 440 x 330 x 44 | 24 RJ45 (24 PoE, tổng 370 W) + 4 SFP (*) | `EBS-SWITCH-PFS4428-24GT-370-...` |
+
+**PoE đường dài**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-PFT1500` | 150 x 100 x 30 | 5 RJ45 (4 PoE, tổng 90 W) | `EBS-SWITCH-PFT1500-...` |
+| `DH-LR2110-8ET-120` | 150 x 100 x 42 | 9 RJ45 (8 PoE, tổng 120 W) + 1 SFP | `EBS-SWITCH-LR2110-8ET-120-...` |
+| `DH-LR2218-16ET-240` | 440 x 300 x 44 | 18 RJ45 (16 PoE, tổng 240 W) + 2 SFP | `EBS-SWITCH-LR2218-16ET-240-...` |
+| `DH-LR2226-24ET-360` | 440 x 300 x 44 | 26 RJ45 (24 PoE, tổng 360 W) + 2 SFP | `EBS-SWITCH-LR2226-24ET-360-...` |
+
+### Switch không PoE, quang, công nghiệp
+
+**Để bàn, không PoE**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-SF1005L` | 86.4 x 52 x 24 | 5 RJ45 | `EBS-SWITCH-SF1005L-...` |
+| `DH-PFS3008-8ET-L`, `DH-PFS3008-8GT-L`, `DH-SF1008L` | 132.9 x 62.4 x 24 | 8 RJ45 | `EBS-SWITCH-PFS3008-8ET-L-...` |
+| `DH-PFS3008-8GT` | 133.5 x 56 x 22 | 8 RJ45 | `EBS-SWITCH-PFS3008-8GT-...` |
+| `DH-CS4006-4GT` | 130 x 90 x 26 | 6 RJ45 | `EBS-SWITCH-CS4006-4GT-...` |
+| `DH-CS4210-8GT` | 190 x 106 x 30 | 8 RJ45 + 2 SFP | `EBS-SWITCH-CS4210-8GT-...` |
+| `DH-AS4300-8GT2GF` | 266 x 161 x 43.6 | 8 RJ45 + 2 SFP | `EBS-SWITCH-AS4300-8GT2GF-...` |
+
+**16 port, không PoE**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-CS4220-16GT` | 440 x 164 x 44 | 18 RJ45 + 2 SFP | `EBS-SWITCH-CS4220-16GT-...` |
+| `DH-S3016-16GT` | 294 x 119 x 44 | 16 RJ45 | `EBS-SWITCH-S3016-16GT-...` |
+| `DH-SG1016` | 440 x 155 x 43.7 | 16 RJ45 | `EBS-SWITCH-SG1016-...` |
+| `DH-SG4020` | 440 x 163.85 x 43.65 | 18 RJ45 + 2 SFP | `EBS-SWITCH-SG4020-...` |
+| `DH-PFS3016-16GT-M` | 235 x 103 x 27 | 16 RJ45 | `EBS-SWITCH-PFS3016-16GT-M-...` |
+| `DH-PFS3016-16GT` | 294 x 178 x 44 | 16 RJ45 (*) | `EBS-SWITCH-PFS3016-16GT-...` |
+| `DH-AS4300-16GT4GF` | 330 x 230 x 44 | 16 RJ45 + 4 SFP | `EBS-SWITCH-AS4300-16GT4GF-...` |
+
+**24 port, không PoE**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-CS4228-24GT` | 440 x 164 x 44 | 26 RJ45 + 2 SFP | `EBS-SWITCH-CS4228-24GT-...` |
+| `DH-S3024-24GT` | 294 x 119 x 44 | 24 RJ45 | `EBS-SWITCH-S3024-24GT-...` |
+| `DH-SG1024` | 440 x 155 x 43.7 | 24 RJ45 | `EBS-SWITCH-SG1024-...` |
+| `DH-SG4028` | 440 x 163.85 x 43.65 | 26 RJ45 + 2 SFP | `EBS-SWITCH-SG4028-...` |
+| `DH-PFS3024-24GT` | 294 x 178 x 44 | 24 RJ45 (*) | `EBS-SWITCH-PFS3024-24GT-...` |
+
+**24, 48 port, uplink 10G**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-SG5028X`, `DH-S5428-24GT4XF` | 440 x 308.3 x 44 | 24 RJ45 + 4 SFP+ | `EBS-SWITCH-SG5028X-...` |
+| `DH-PFS5428-24GT` | 440 x 300 x 44 | 24 RJ45 + 4 SFP+ | `EBS-SWITCH-PFS5428-24GT-...` |
+| `DH-AS5500-24GT4XF` | 440 x 160 x 43.6 | 24 RJ45 + 4 SFP+ | `EBS-SWITCH-AS5500-24GT4XF-...` |
+| `DH-AS5600-24GT4XF` | 440 x 400 x 43.6 | 24 RJ45 + 8 SFP + 4 SFP+ | `EBS-SWITCH-AS5600-24GT4XF-...` |
+| `DH-S5500-48GT4XF-E` | 482.6 x 300 x 43.6 | 48 RJ45 + 4 SFP+ | `EBS-SWITCH-S5500-48GT4XF-E-...` |
+| `DH-S5600-48GT4XF` | 440 x 360 x 43.6 | 48 RJ45 + 4 SFP+ (*) | `EBS-SWITCH-S5600-48GT4XF-...` |
+| `DH-S6452-48GT4XF` | 440 x 370 x 44 | 48 RJ45 + 4 SFP+ | `EBS-SWITCH-S6452-48GT4XF-...` |
+
+**Quang SFP**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-S5428-12GF12GT4XF` | 440 x 164 x 44 | 12 RJ45 + 12 SFP + 4 SFP+ | `EBS-SWITCH-S5428-12GF12GT4XF-...` |
+| `DH-S5436-24GF8GT4XF`, `DH-SG5036FX` | 440 x 308.3 x 44 | 8 RJ45 + 24 SFP + 4 SFP+ | `EBS-SWITCH-S5436-24GF8GT4XF-...` |
+| `DH-PFS5936-24GF8GT4XF` | 440 x 304 x 44 | 8 RJ45 + 24 SFP + 4 SFP+ | `EBS-SWITCH-PFS5936-24GF8GT4XF-...` |
+| `DH-AS5600-24GF4XF-V2`, `DH-AS5600-24GF4XF`, `DH-S5500-24GF4XF-E` | 440 x 400 x 43.6 | 8 RJ45 + 24 SFP + 4 SFP+ | `EBS-SWITCH-AS5600-24GF4XF-V2-...` |
+| `DH-AS5600-48GF4XF-V2`, `DH-AS5600-48GF4XF` | 440 x 400 x 43.6 | 2 RJ45 + 48 SFP + 4 SFP+ | `EBS-SWITCH-AS5600-48GF4XF-V2-...` |
+| `DH-AS5500-48GF4XF` | 440 x 400 x 43.6 | 2 RJ45 + 48 SFP + 4 SFP+ | `EBS-SWITCH-AS5500-48GF4XF-...` |
+| `DH-AS6600-24XF2QF-V2`, `DH-AS6600-24XF2QF` | 440 x 385 x 43.6 | 24 SFP+ + 2 QSFP | `EBS-SWITCH-AS6600-24XF2QF-V2-...` |
+| `DH-S6500-48XF2QF` | 440 x 360 x 43.6 | 48 SFP+ + 2 QSFP (*) | `EBS-SWITCH-S6500-48XF2QF-...` |
+
+**Khung lõi**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-S7803` | 436 x 420 x 216 | khung lõi, tủ khung rời card | `EBS-SWITCH-S7803-...` |
+| `DH-S7806` | 436 x 420 x 575 | khung lõi, tủ khung rời card | `EBS-SWITCH-S7806-...` |
+| `DH-S10506` | 440 x 520 x 442 | khung lõi, tủ khung rời card | `EBS-SWITCH-S10506-...` |
+| `DH-S10508` | 440 x 640 x 531 | khung lõi, tủ khung rời card | `EBS-SWITCH-S10508-...` |
+
+**Công nghiệp, 2, 4 port**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-CHS4106-4ET-60`, `DH-CHS4106-4ET` | 154.3 x 110.4 x 30 | 5 RJ45 (4 PoE, tổng 60 W) + 1 SFP | `EBS-SWITCH-CHS4106-4ET-60-...` |
+| `DH-CHS4206-4ET-60`, `DH-CHS4206-4ET-90`, `DH-CHS4206-4GT-90`, `DH-CHS4206-4GT-60` | 154.3 x 110.4 x 30 | 4 RJ45 (4 PoE, tổng 60/90 W) + 2 SFP | `EBS-SWITCH-CHS4206-4ET-60-...` |
+| `DH-HS4408-4ET-60`, `DH-HS4408-4ET-96` | 152.9 x 110.4 x 42 | 4 RJ45 (4 PoE, tổng 60/96 W) + 4 SFP | `EBS-SWITCH-HS4408-4ET-60-...` |
+| `DH-HS4208-4GT-60`, `DH-HS4208-4GT-90` | 42 x 123.6 x 162 | 6 RJ45 (4 PoE, tổng 60/90 W) + 2 SFP | `EBS-SWITCH-HS4208-4GT-60-...` |
+| `DH-IS4204-2GT-120`, `DH-PFS4204-2GT-DP` | 53.5 x 94.4 x 135 | 2 RJ45 (2 PoE, tổng 120 W) + 2 SFP | `EBS-SWITCH-IS4204-2GT-120-...` |
+| `DH-IS4207-4GT-120`, `DH-PFS4207-4GT-DP` | 53.5 x 94.4 x 135 | 5 RJ45 (4 PoE, tổng 120 W) + 2 SFP | `EBS-SWITCH-IS4207-4GT-120-...` |
+| `DH-PFS4307-4ET-96` | 150 x 110 x 42 | 4 RJ45 (4 PoE, tổng 96 W) + 3 SFP | `EBS-SWITCH-PFS4307-4ET-96-...` |
+| `DH-PFS3206-4P-96`, `DH-PFS3206-4P-120`, `DH-PFS4206-4P-96`, `DH-PFS4206-4P-120` | 30 x 100 x 150 | 4 RJ45 (4 PoE, tổng 96/120 W) + 2 SFP (*) | `EBS-SWITCH-PFS3206-4P-...` |
+| `DH-PFS3106-4T` | 30 x 100 x 150 | 5 RJ45 + 1 SFP (*) | `EBS-SWITCH-PFS3106-4T-...` |
+
+**Công nghiệp, 8 port**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-CHS4110-8ET-110`, `DH-CHS4110-8ET` | 154.4 x 110.4 x 42 | 9 RJ45 (8 PoE, tổng 110 W) + 1 SFP | `EBS-SWITCH-CHS4110-8ET-110-...` |
+| `DH-CHS4110-8ET-90-F` | 158 x 35 x 130 | 10 RJ45 (8 PoE, tổng 90 W) + 1 SFP | `EBS-SWITCH-CHS4110-8ET-90-F-...` |
+| `DH-PFS3111-8ET-96-F` | 158 x 25 x 130 | 10 RJ45 (8 PoE, tổng 96 W) + 1 SFP (*) | `EBS-SWITCH-PFS3111-8ET-96-F-...` |
+| `DH-CHS4210-8GT-110` | 162 x 122 x 42 | 8 RJ45 (8 PoE, tổng 110 W) + 2 SFP | `EBS-SWITCH-CHS4210-8GT-110-...` |
+| `DH-CHS4212-8GT-110`, `DH-CHS4212-8GT` | 162 x 122 x 42 | 10 RJ45 (8 PoE, tổng 110 W) + 2 SFP | `EBS-SWITCH-CHS4212-8GT-110-...` |
+| `DH-CHS4412-8GT-125` | 162 x 122 x 42 | 8 RJ45 (8 PoE, tổng 125 W) + 4 SFP | `EBS-SWITCH-CHS4412-8GT-125-...` |
+| `DH-HS4412-8ET-96`, `DH-HS4412-8ET-120` | 152.9 x 110.4 x 42 | 8 RJ45 (8 PoE, tổng 96/120 W) + 4 SFP | `EBS-SWITCH-HS4412-8ET-96-...` |
+| `DH-HS4210-8GT-90`, `DH-HS4210-8GT-110` | 42 x 123.6 x 162 | 8 RJ45 (8 PoE, tổng 90/110 W) + 2 SFP | `EBS-SWITCH-HS4210-8GT-90-...` |
+| `DH-IS4210-8GT-120`, `DH-PFS4210-8GT-DP` | 53.5 x 125 x 175 | 8 RJ45 (8 PoE, tổng 120 W) + 2 SFP | `EBS-SWITCH-IS4210-8GT-120-...` |
+
+**Công nghiệp khác, đổi quang**
+
+| Mã gốc (chung một mẫu) | Rộng x sâu x cao | Cổng | Block |
+|---|---|---|---|
+| `DH-PFS4410-6GT-DP`, `DH-IS4410-6GT-120` | 53.5 x 125 x 175 | 6 RJ45 (6 PoE, tổng 120 W) + 4 SFP | `EBS-SWITCH-PFS4410-6GT-DP-...` |
+| `DH-HS4420-16GT-190` | 64.8 x 123.4 x 171 | 16 RJ45 (16 PoE, tổng 190 W) + 4 SFP | `EBS-SWITCH-HS4420-16GT-190-...` |
+| `DH-IS4420-16GT-240`, `DH-PFS4420-16GT-DP` | 75 x 125.4 x 175 | 16 RJ45 (16 PoE, tổng 240 W) + 4 SFP | `EBS-SWITCH-IS4420-16GT-240-...` |
+| `DH-PFS3409-4GT` | 42 x 110 x 150 | 5 RJ45 + 4 SFP (*) | `EBS-SWITCH-PFS3409-4GT-...` |
+| `DH-PFS3211-8GT` | 42 x 110 x 150 | 9 RJ45 + 2 SFP (*) | `EBS-SWITCH-PFS3211-8GT-...` |
+| `DH-PFS3102-1T` | 30 x 100 x 150 | 1 RJ45 + 1 SFP (*) | `EBS-SWITCH-PFS3102-1T-...` |
+
+Cần hỏi hãng trước khi đặt hay vẽ:
+- Chưa có tài liệu, chưa vẽ: `DH-S4412-8GT4MF-190`, `DH-S4420-16GT4MF-190/240`, `DH-S4428-24GT4GF`, `DH-S4428-24GT4MF-240/375`, `DH-S5436-24GT8GF4XF-840`, `DH-S5452-48GT4XF-840`, `DH-S6436-24GF8GT4XF`, `DH-S6436-24GT8GF4XF`, `PFS3218-16ET-135`, card và nguồn rời của `S78xx`, `S105xx`.
+- `S3016-16GT`, `S3024-24GT`: tổng 16 và 24 cổng đã gồm 2 cổng uplink. `PFS3409-4GT` có 5 cổng đồng, `PFS3211-8GT` có 9 cổng đồng, không khớp số trong tên.
+- Độ sâu trên bản vẽ lệch bảng thông số ở `AS6600-24XF2QF`, `S5500-48GT4XF-E`, `CHS4110-8ET-90-F`, `S10506`, `S10508` và vài loại nhỏ; khối `-CHI-TIET` có ghi cả hai số.
+
+## Đồ mạng đúng mã
+
+**PFM3973M, đúng mã**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `PFM3973M-6U-24`, `PFM3973M-5EU-24` | 482.6 x 44 x 88.5 | Patch panel 24 cổng Cat6 UTP | `EBS-MANG-PFM3973M-6U-24-...` |
+| `PFM3973M-6F-24`, `PFM3973M-5EF-24` | 482.6 x 44.2 x 130 | Patch panel 24 cổng Cat6 FTP | `EBS-MANG-PFM3973M-6F-24-...` |
+| `PFM3973M-6U-48` | 482.6 x 88.4 x 90.7 | Patch panel 48 cổng Cat6 UTP | `EBS-MANG-PFM3973M-6U-48-...` |
+| `PFM3973M-24` | 482.5 x 44 x 106.6 | Patch panel trống 24 cổng UTP | `EBS-MANG-PFM3973M-24-...` |
+| `PFM3973M-48` | 482.6 x 88.5 x 96.2 | Patch panel trống 48 cổng UTP | `EBS-MANG-PFM3973M-48-...` |
+
+**Quản lý cáp**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `PFM3974-12` | 482.6 x 44.7 x 44.7 | Thanh quản lý cáp, Rack 19", 1U, 12 khe | `EBS-MANG-PFM3974-12-...` |
+| `PFM3974-24` | 482.6 x 44 x 68.5 | Thanh quản lý cáp, Rack 19", 1U, 24 khe | `EBS-MANG-PFM3974-24-...` |
+
+**Nhân mạng, dây nhảy đúng mã**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `PFM3970-6U`, `PFM3970-5EU` | 16.8 x 22.4 x 29.7 | Nhân mạng Cat6 UTP 180° | `EBS-MANG-PFM3970-6U-...` |
+| `PFM3970-6U-1`, `PFM3970-6AU-1` | 20.7 x 22.1 x 35.3 | Nhân mạng Cat6 UTP 90° | `EBS-MANG-PFM3970-6U-1-...` |
+| `PFM3970-6U-2`, `PFM3970-6AU-2` | 16.9 x 23.3 x 37.4 | Nhân mạng Cat6 UTP 180° | `EBS-MANG-PFM3970-6U-2-...` |
+| `PFM3970-6F` | 16.6 x 22.6 x 32.5 | Nhân mạng Cat6 FTP 180° | `EBS-MANG-PFM3970-6F-...` |
+| `PFM3972-6U-02`, `PFM3972-6U-03`, `PFM3972-6U-05`, `PFM3972-6U-06`, `PFM972-6U-1`, `PFM972-6U-2`, `PFM972-6U-3`, `PFM3972-6AU-1`, `PFM3972-5EU-1` | 117.3 x 14.4 | Dây nhảy RJ45 Cat5e, Cat6, Cat6A, 0.2 đến 3 m (*) | `EBS-MANG-DAY-NHAY-RJ45-...` |
+
+**Module quang**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `GSFP-1310-20-SMF`, `GSFP-850-MMF` | 13.9 x 12.3 x 56.2 | Module quang, 1 Gbps, SMF, 2 sợi, 1310 nm, LC, 20 km | `EBS-MANG-GSFP-1310-20-SMF-...` |
+| `GSFP-1310T-20-SMF` | 13.7 x 12.1 x 55.5 | Module quang, 1 Gbps, SMF, 1 sợi, TX 1310/RX 1550 nm, LC, 20 km | `EBS-MANG-GSFP-1310T-20-SMF-...` |
+
+**PFWB5, bộ quang điện**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `PFWB5-30n` | 97.3 x 128 x 39.4 | Cầu nối Wi-Fi, 5 GHz, 3000 m; nguồn 100–240 VAC, PoE đầu vào 24 V/0.5 A (*) | `EBS-MANG-PFWB5-30N-...` |
+| `OTE100T-G`, `OTE100R-G` | 70 x 26 x 104.6 | Bộ chuyển đổi quang điện, 1 Gbps, SMF, SC, TX 1310/RX 1550 nm, 20 km; nguồn 5–12 VDC | `EBS-MANG-OTE100T-G-...` |
+
+- `PFWB5-30n` cấp nguồn PoE thụ động 24 V, không cắm vào switch PoE chuẩn 48 V.
+- `PFM3973M-48`: bảng thông số ghi sâu 86.2, bản vẽ đo được 96.2.
+- Đuôi mã dây nhảy là chiều dài.
+
+## Chuông hình (35 mẫu, 55 mã)
+Thêm hình `-DAY` (nhìn dưới), `-DAU-DAY` (đủ tên chân).
+
+**Màn hình VTH2, VTH5**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `VTH2621G-WP`, `VTH2621G-P`, `VTH5321GB-W`, `VTH5321GW-W` | 189.6 x 134.6 x 26 | Màn hình trong nhà, 7" TFT, Wi-Fi, PoE; nguồn 12 VDC 1 A / PoE | `EBS-CHUONG-VTH2621G-...` |
+| `VTH5721A-WP`, `SCP3022A-B-S`, `SCP3022A-B-S-E1` | 176.2 x 103.1 x 18.6 | Màn hình trong nhà, 7 inch, Wi-Fi, PoE; nguồn 12 VDC 1 A / PoE | `EBS-CHUONG-VTH5721A-WP-...` |
+| `VTH5721A-WP-F`, `SCP3022A-B`, `SCP3024A-B` | 176.2 x 103.1 x 32.2 | Màn hình trong nhà, 7 inch, Wi-Fi, PoE; nguồn 12 VDC 1 A / PoE | `EBS-CHUONG-VTH5721A-WP-F-...` |
+| `VTH5421HB`, `VTH5421HW` | 189 x 130 x 26.9 | Màn hình trong nhà, 7" TFT, PoE; nguồn 12 VDC 1 A / PoE | `EBS-CHUONG-VTH5421HB-...` |
+| `VTH5341G-W` | 260.6 x 170 x 25.4 | Màn hình trong nhà, 10 inch TFT LCD, Wi-Fi, PoE; nguồn 12 VDC 1 A / PoE | `EBS-CHUONG-VTH5341G-W-...` |
+| `VTH5441G` | 260 x 170 x 28.1 | Màn hình trong nhà, 10 inch TFT LCD, PoE; nguồn 12 VDC 1 A / PoE | `EBS-CHUONG-VTH5441G-...` |
+| `VTH5744A-WP-F`, `SCP3044A-BZ` | 246.5 x 156.1 x 33 | Màn hình trong nhà, 10.1 inch, Wi-Fi, analog 4 dây, PoE; nguồn 12 VDC 1.5 A / PoE | `EBS-CHUONG-VTH5744A-WP-F-...` |
+
+**Màn hình VTH8**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `VTH8A21KMS-CW` | 185 x 147 x 23.3 | Màn hình trong nhà, 7", 2 MP, Wi-Fi, PoE; nguồn 12–24 VDC, 1 A; PoE tiêu chuẩn | `EBS-CHUONG-VTH8A21KMS-CW-...` |
+| `VTH8A21KMS-W` | 185 x 147 x 23.3 | Màn hình trong nhà, 7", Wi-Fi, PoE; nguồn 12–24 VDC, 1 A; PoE tiêu chuẩn | `EBS-CHUONG-VTH8A21KMS-W-...` |
+| `VTH8A41KMS-W` | 250 x 190 x 23.5 | Màn hình trong nhà, 10", Wi-Fi, PoE; nguồn 12–24 VDC, 1 A; PoE tiêu chuẩn | `EBS-CHUONG-VTH8A41KMS-W-...` |
+| `VTH8641KMS-WP` | 250 x 190 x 23.5 | Màn hình trong nhà, 10" TFT, Wi-Fi, PoE; nguồn 12 VDC 1 A / PoE | `EBS-CHUONG-VTH8641KMS-WP-...` |
+
+**Bảng điều khiển SCP**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `SCP3022B-CBZ-S`, `SCP3022B-CBZ-S-E1` | 210.2 x 103.6 x 18.6 | Bảng điều khiển thông minh, 7 inch, Wi-Fi, kỹ thuật số 2 dây, PoE; nguồn 48 VDC, 0.5 A / PoE | `EBS-CHUONG-SCP3022B-CBZ-S-...` |
+| `SCP3022B-IBZ` | 210.2 x 103.1 x 32.2 | Bảng điều khiển thông minh, 7 inch, Wi-Fi, kỹ thuật số 2 dây, PoE; nguồn 48 VDC, 0.5 A / PoE | `EBS-CHUONG-SCP3022B-IBZ-...` |
+| `SCP3022B-IBZ-S`, `SCP3022B-IBZ-S-E1`, `VTH5722BW-IWP` | 210.2 x 103.1 x 18.6 | Bảng điều khiển thông minh, 7 inch, Wi-Fi, kỹ thuật số 2 dây, PoE; nguồn 48 VDC, 0.5 A / PoE | `EBS-CHUONG-SCP3022B-IBZ-S-...` |
+| `SCP3024B-CBZ` | 210.2 x 103.7 x 32.2 | Bảng điều khiển thông minh, 7 inch, Wi-Fi, analog 4 dây, PoE; nguồn 12 VDC, 2 A / PoE | `EBS-CHUONG-SCP3024B-CBZ-...` |
+| `SCP3042A-BZ-S`, `SCP3042A-BZ-S-E1`, `VTH5741A-WP` | 246.5 x 156.1 x 19.4 | Bảng điều khiển thông minh, 10.1 inch, Wi-Fi, kỹ thuật số 2 dây, PoE; nguồn 48 VDC, 0.5 A / PoE | `EBS-CHUONG-SCP3042A-BZ-S-...` |
+
+**Trạm cửa nhà riêng**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `VTO0301R-W` | 50.7 x 140.7 x 29.6 | Trạm cửa thoại Wi-Fi, 12–33 VDC | `EBS-CHUONG-VTO0301R-W-...` |
+| `VTO1301R-W` | 50.7 x 140.7 x 29.6 | Trạm cửa, 2 MP, Wi-Fi; nguồn 12–33 VDC, 1 A | `EBS-CHUONG-VTO1301R-W-...` |
+| `VTO2101E-P-S2` | 73 x 163.1 x 55 | Trạm cửa, 2 MP, PoE; nguồn 12 VDC, 1 A / PoE | `EBS-CHUONG-VTO2101E-P-S2-...` |
+| `VTO2111D-P-S3` | 70.6 x 135.1 x 34.5 | Trạm cửa, 2 MP, PoE, 1 nút; nguồn 12 VDC, 1 A / PoE | `EBS-CHUONG-VTO2111D-P-S3-...` |
+| `VTO2201F-P-S2` | 96 x 130.1 x 40.7 | Trạm cửa, 2 MP, PoE, 1 nút; nguồn 12 VDC, 2 A, PoE (802.3af/at) | `EBS-CHUONG-VTO2201F-P-S2-...` |
+| `VTO2211G-P-S2`, `VTO2211G-WP-S2` | 100 x 150 x 25.3 | Trạm cửa, 2 MP, PoE, 1 nút; nguồn 12 VDC, 1 A / PoE | `EBS-CHUONG-VTO2211G-P-S2-...` |
+| `VTO2301R-P`, `VTO2311R-WP` | 50 x 160.1 x 32.5 | Trạm cửa, 2 MP, PoE; nguồn 12–33 VDC, 1 A; PoE tiêu chuẩn | `EBS-CHUONG-VTO2301R-P-...` |
+| `VTO3311Q-WP` | 108.1 x 191.1 x 44.1 | Trạm cửa, 2 MP, Wi-Fi, PoE, tùy chỉnh số nút; nguồn 12 VDC, 1 A; PoE tiêu chuẩn | `EBS-CHUONG-VTO3311Q-WP-...` |
+
+**Trạm cửa tòa nhà**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `VTO3511UB-P`, `VTO3511US-P` | 85.9 x 162.9 x 41.3 | Trạm cửa, 5 MP, PoE, 1 nút; nguồn 12 VDC, 2 A khi cấp nguồn ra, 1 A khi không cấp nguồn ra / PoE | `EBS-CHUONG-VTO3511UB-P-...` |
+| `VTO3511UB-PC2`, `VTO3511US-PC2` | 85.9 x 170.9 x 41.3 | Trạm cửa, 5 MP + 2 MP, PoE, 1 nút; nguồn 12 VDC, 2 A khi cấp nguồn ra, 1 A khi không cấp nguồn ra / PoE | `EBS-CHUONG-VTO3511UB-PC2-...` |
+| `VTO7531G-S3`, `VTO7541G-S3` | 145 x 390 x 43.5 | Trạm cửa, 8 inch, 2 MP, PoE; nguồn 12 VDC, 3 A / PoE | `EBS-CHUONG-VTO7531G-S3-...` |
+| `VTO7631Q` | 113.4 x 219.5 x 24.3 | Trạm cửa, 7 inch, 2 MP; nguồn 12 VDC, 3 A | `EBS-CHUONG-VTO7631Q-...` |
+| `VTO9541D-S3` | 175.3 x 476.2 x 58.6 | Trạm cửa, 10.1 inch, 2 MP, PoE; nguồn 12 VDC, 3 A / PoE | `EBS-CHUONG-VTO9541D-S3-...` |
+| `VTO9631Q` | 162.3 x 295.8 x 25.1 | Trạm cửa, 10.1 inch, 2 MP; nguồn 12 VDC, 3 A | `EBS-CHUONG-VTO9631Q-...` |
+
+**Đế, máy trực, gọi khẩn**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `VTM121` | 143 x 373.3 x 67.5 | Đế âm tường, 373×143×67.5 mm | `EBS-CHUONG-VTM121-...` |
+| `VTM96` | 152 x 293.8 x 39 | Đế âm tường, 293.9×152.0×35.9 mm | `EBS-CHUONG-VTM96-...` |
+| `VTM50B1` | 50.7 x 140.7 x 27 | Mô-đun nút gọi, 140.7×50.7×27 mm | `EBS-CHUONG-VTM50B1-...` |
+| `VTS5A40B`, `VTS8A40B-CG` | 345 x 224.6 x 64.4 | Máy trực bảo vệ, 10.1 inch; nguồn 12 VDC, 4 A (*) | `EBS-CHUONG-VTS5A40B-...` |
+| `VTA2511G` | 120 x 190 x 42 | Trạm gọi khẩn cấp, PoE; nguồn 12 VDC, 3 A / PoE (*) | `EBS-CHUONG-VTA2511G-...` |
+
+- Đi kèm: `DHI-VTO9631Q` dùng đế `DHI-VTM96` và nguồn `DH-PFM320S-150`; `DHI-VTO7541G-S3` dùng đế `DHI-VTM121`.
+- `VTH8A21KMS-CW` có camera, `VTH8A21KMS-W` không có. Hai file kích thước trên web hãng bị đăng nhầm cho nhau, block vẽ theo ảnh và datasheet.
+- `VTA2511G`: nút gọi vẽ gần đúng theo ảnh, bản vẽ hãng không thể hiện.
+- `VTO7631Q`, `VTO9631Q` không có PoE, dùng nguồn 12 VDC 3 A.
+- `VTO7531G-S3`, `VTO7541G-S3`: dùng đầu ra 12 V khi cấp PoE thì chọn switch 802.3at.
+- Hãng gắn nhầm bản vẽ giữa `VTM50B1` và `VTO1301R-W`; hình đã xếp lại theo ảnh máy.
+- Chưa có tài liệu, chưa vẽ: `LG-282411-C3`, `DH-VTH9A21Z`, `DHI-VTH5721Z-WP-F`, `DH-PFM320D-EN`.
+
+## Màn hình (19 mẫu)
+
+**22, 24, 32 inch**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `LM22-F200` | 492.2 x 378.5 x 170 | Màn hình, 21.5 inch, 1920×1080 | `EBS-MAN-HINH-LM22-F200-...` |
+| `LM24-L200` | 557.9 x 424.5 x 160.1 | Màn hình, 24", 1920×1080 | `EBS-MAN-HINH-LM24-L200-...` |
+| `LM32-F200` | 731.4 x 487.9 x 177.3 | Màn hình, 32 inch, 1920×1080 | `EBS-MAN-HINH-LM32-F200-...` |
+| `LM32-B200` | 715 x 507.4 x 188.7 | Màn hình, 32", 1920×1080 (FHD) (*) | `EBS-MAN-HINH-LM32-B200-...` |
+
+**43 inch**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `LM43-F200` | 968.7 x 619.8 x 234.7 | Màn hình, 43 inch, 1920×1080 | `EBS-MAN-HINH-LM43-F200-...` |
+| `LM43-F200N` | 954.7 x 626.1 x 220.8 | Màn hình, 43 inch, 1920×1080 | `EBS-MAN-HINH-LM43-F200N-...` |
+| `LM43-S200` | 966.4 x 555.1 x 70.4 | Màn hình, 43 inch, 1920×1080 | `EBS-MAN-HINH-LM43-S200-...` |
+| `LM43-F400` | 957 x 606 x 206.9 | Màn hình, 43 inch, 3840×2160 | `EBS-MAN-HINH-LM43-F400-...` |
+| `LM43-F400N` | 957 x 601.1 x 208 | Màn hình, 43 inch, 3840×2160 | `EBS-MAN-HINH-LM43-F400N-...` |
+
+**49, 50, 55 inch**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `LM49-S200` | 1090.4 x 621.3 x 45.5 | Màn hình, 49", 1920×1080 (FHD) (*) | `EBS-MAN-HINH-LM49-S200-...` |
+| `LM49-S400` | 1091.5 x 623.2 x 67 | Màn hình, 49", 3840×2160 (UHD) | `EBS-MAN-HINH-LM49-S400-...` |
+| `LM50-F400` | 1113 x 710.4 x 247.9 | Màn hình, 50", 3840×2160 (UHD) | `EBS-MAN-HINH-LM50-F400-...` |
+| `LM55-S200` | 1235.3 x 706.8 x 70.2 | Màn hình, 55 inch, 1920×1080 | `EBS-MAN-HINH-LM55-S200-...` |
+| `LM55-F400N` | 1225.6 x 762 x 230.8 | Màn hình, 55 inch, 3840×2160 | `EBS-MAN-HINH-LM55-F400N-...` |
+| `LM55-S400N` | 1234.6 x 705.5 x 76.8 | Màn hình, 55 inch, 3840×2160 | `EBS-MAN-HINH-LM55-S400N-...` |
+
+**65, 75, 98 inch**
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `LM65-F400` | 1446.3 x 883.1 x 283.5 | Màn hình, 65", 3840×2160 (UHD) | `EBS-MAN-HINH-LM65-F400-...` |
+| `LM75-S400` | 1706.6 x 984.6 x 94.8 | Màn hình, 75 inch, 3840×2160 | `EBS-MAN-HINH-LM75-S400-...` |
+| `LM98-S400` | 2216.6 x 1274.4 x 125.5 | Màn hình, 98 inch, 3840×2160 | `EBS-MAN-HINH-LM98-S400-...` |
+| `LCH65-MC410-B` | 1485.4 x 913.2 x 144.1 | Màn hình tương tác | `EBS-MAN-HINH-LCH65-MC410-B-...` |
+
+- `LCH65-MC410-B` vẽ theo tài liệu `MC420-B-S2`, đối chiếu máy thật trước khi làm khung.
+- Chưa có tài liệu, chưa vẽ: `LM22-A221`, `LM22-C200`, `LM24-P301AY`, `LM32-P301AY`, giá treo `DHL42/43/49/55-BG`.
+
+## Radar an ninh, giá đỡ
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `PFR4K-D300`, `PFR4K-D450`, `PFR4K-B240` | 244.8 x 184.8 x 122.8 | Radar an ninh, 24 GHz, người 300 m, xe 450 m; nguồn 12 VDC (±30%), 24 VAC (±30%), PoE (802.3at) | `EBS-RADAR-PFR4K-D300-...` |
+| `PFR4Q-E120` | 157.9 x 204.9 x 134.8 | Radar an ninh, 61 GHz, người 120 m, xe 150 m; nguồn 12 VDC (±30%), 24 VAC (±30%), PoE (802.3at) | `EBS-RADAR-PFR4Q-E120-...` |
+| `ITARD-024SA-ST` | 209.9 x 209.9 x 112.2 | Radar giao thông, (24.150 ± 0.045) GHz, 18–28 m khi lắp cao khoảng 6 m; nguồn 12 VDC | `EBS-RADAR-ITARD-024SA-ST-...` |
+| `PFB510W` | 134.4 x 134.8 x 196.4 | Giá đỡ radar, hợp kim nhôm, lắp tường hoặc trần | `EBS-RADAR-PFB510W-...` |
+| `PFB414W` | 139.8 x 243 x 562.4 | Giá đỡ radar và PTZ, hợp kim nhôm, lắp tường | `EBS-RADAR-PFB414W-...` |
+
+- `PFR4K`, `PFR4Q`: hãng không ghi tên chân dây báo động, xem tem trên dây.
+- `PFB414W`: bảng thông số ghi 384.5 x 285.5 x 149.6, bản vẽ hãng 562.7 x 243.2; hỏi hãng trước khi khoan.
+
+## Nguồn DC đúng mã
+
+| Mã gốc (chung một mẫu) | Rộng x cao x sâu | Là gì | Block |
+|---|---|---|---|
+| `PFM320S-150` | 97 x 30 x 159 | Bộ nguồn, 12 VDC, 12.5 A, 150 W (*) | `EBS-NGUON-PFM320S-150-...` |
+| `PFM320S-50` | 82 x 30 x 99 | Bộ nguồn, 12 VDC, 4.2 A, 50 W (*) | `EBS-NGUON-PFM320S-50-...` |
+| `DRL-48V120W1AA` | 40 x 128.8 x 125.7 | Bộ nguồn Delta, 48 VDC, 2.5 A, 120 W | `EBS-NGUON-DRL-48V120W1AA-...` |
+
+- `PFM320S-150` vẽ lại đủ mặt, có `-DAU-DAY`; tên cũ `EBS-NGUON-12V-150W-...` giữ file cho bản vẽ đã chèn.
+- `PFM320S`: gạt công tắc điện áp về 230 V trước khi đóng điện.
+
 ## Module quang
 | Mã gốc | Kích thước | Điện | Block |
 |---|---|---|---|

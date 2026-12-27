@@ -7,6 +7,8 @@ sys.stdout.reconfigure(encoding='utf-8'); G=("https://www.dahuatech.com/global/"
 def lay(u):
     u=P.quote(html.unescape(u),safe=":/?&=%"); return U.urlopen(U.Request(u,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131"}),timeout=40).read()
 def trang(u):  # noi dung trang san pham; switch va phu kien quang nam o web transmission, phai goi du lieu rieng
+    if 'product_id=' in u:  # man hinh nam o web display
+        return lay("https://display.dahuatech.com/frontInterface/product/detail/lan/en?product_id="+re.search(r'product_id=(\d+)',u)[1]).decode('utf8','replace').replace('\\/','/')
     if '/product-list/' in u:
         n=u.split('?')[0].split('/product-list/')[1]; g=u.split('/product-list/')[0].rsplit('/',1)[0]
         return lay(g+"/frontInterface/product/detail/lan/en?product_keywords="+n).decode('utf8','replace').replace('\\/','/')
@@ -20,13 +22,13 @@ def tim(ma):
     for k,g in [(k,g) for k in thu for g in G]:
         try: s=lay(g+"search?type=products&keyword="+P.quote(k)).decode('utf8','replace')
         except Exception as e: print("  loi",g,e); continue
-        L=list(dict.fromkeys(html.unescape(x).split('?')[0] for x in re.findall(r'href="([^"]+/(?:products|product-list)/[^"]+site_search[^"]*)"',s)))
+        L=list(dict.fromkeys((lambda x:x.split('?utm')[0] if 'product_id=' in x else x.split('?')[0])(html.unescape(x)) for x in re.findall(r'href="([^"]+/(?:products|product-list)/[^"]+site_search[^"]*)"',s)))
         if L: return k,sorted(L,key=lambda u:(gon(u.rsplit('/',1)[1])!=gon(m),len(u)))
     return None,[]
 def tai_lieu(u): return list(dict.fromkeys(P.unquote(html.unescape(x)) for x in re.findall(r'https?://material(?:file)?\.[^"\'<>]+?\.(?:pdf|docx?|dwg|dxf|zip|rar|stp|step|rfa)(?=["\'<?])',trang(u),flags=re.I)))
 def anh(u):  # anh san pham co goc, bo anh nho va anh trang tri cua web
     s=trang(u)
-    if '/product-list/' not in u: k=s.find('id="gallery"'); s=s[k:k+15000] if k>0 else ''
+    if '/product-list/' not in u and 'product_id=' not in u: k=s.find('id="gallery"'); s=s[k:k+15000] if k>0 else ''
     return list(dict.fromkeys(x.replace('_thumb.','.') for x in re.findall(r'https?://material(?:file)?\.[^"\'<>\\ ]+?\.(?:png|jpg)',s) if '/icon/' not in x))[:8]
 if __name__=="__main__":
     ma=sys.argv[1]; k,L=tim(ma)
