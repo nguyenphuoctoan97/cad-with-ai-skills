@@ -8,9 +8,13 @@ Chỉ ghi mã gốc của hãng. **Không** ghi giá, **không** ghi mã đã đ
 | `ITC414-PH5B-F2-POE` | 3 | 1 x 2.8 mm | `EBS-CAMERA-ITC-03` | `EBS-CAMERA-CT-DUOI-03` |
 | `ITC414-PH5B-TF2-POE` | 6 | 2 ống kính, hai phía | `EBS-CAMERA-ITC-06` | `EBS-CAMERA-CT-DUOI-06` |
 
+Cảm biến: `ITC214` 2 MP, `ITC414` 4 MP. Lỗ trần Ø35.
+
+Nguyên bộ và đấu dây riêng từng mã: `EBS-<mã>-CHI-TIET`, `EBS-<mã>-DAU-DAY` (ví dụ `EBS-ITC414-PH5B-F2-POE-DAU-DAY`). Bản PoE: mỗi camera một cổng PoE+ trên switch, bỏ trống giắc nguồn 12 VDC.
+
 Mặt dùng chung: `EBS-CAMERA-CT-TRUOC`, `-SAU-KIN` (phía không có ống kính), `-HONG`, `-HONG-LOA`, `-TREN`, `-3D`, `-LAP-MANG`.
 
-## Camera tìm xe bản nối tầng (không đuôi POE, vỏ và lắp đặt giống bản PoE)
+## Camera tìm xe giải pháp PON, bản nối tầng (không đuôi POE, vỏ và lắp đặt giống bản PoE)
 | Mã gốc | Số chỗ | Công suất | Nối tầng theo datasheet | Theo hướng dẫn sử dụng V2.0.0 |
 |---|---|---|---|---|
 | `ITC214-PH5B-F3` | 2 | < 8.5 W | 6 máy | 8 máy một cảm biến |
@@ -19,6 +23,7 @@ Mặt dùng chung: `EBS-CAMERA-CT-TRUOC`, `-SAU-KIN` (phía không có ống kí
 
 Cùng vỏ 120 x 136 x 105, cùng số cổng và công suất, dùng chung hình: `ITC214-PH5B-F6` (+`-POE`) như `F3`; `ITC414-PH5B-F3` (+`-POE`) như `F2`; `ITC414-PH5B-TF3` (+`-POE`) như `TF2`. Datasheet `TF3` ghi số máy nối tầng chỗ 4 chỗ 6: hỏi hãng.
 
+- Nguyên bộ và đấu dây: `EBS-ITC214-PH5B-F3-...`, `EBS-ITC414-PH5B-F2-...`, `EBS-ITC414-PH5B-TF2-...`. Không vẽ lẫn hai giải pháp PON và PoE trong một sơ đồ.
 - Nguồn vào 12-48 VDC, chuẩn 48 VDC; không nhận PoE. Chủ dự án chốt 2026-12-25: dùng bộ nguồn `FSP120-AWAN3` 54 VDC 120 W, đã chạy ổn định thực tế ở công trình. Đây là kinh nghiệm thực tế, cao hơn dải hãng ghi; hồ sơ trình duyệt có thể bị hỏi điểm này.
 - Đuôi dây 4 nhánh: RJ45 `IN`, RJ45 `OUT`, cầu đấu nguồn 2 chân (1: 48V_IN, 2: GND_IN), cầu đấu đèn ngoài 4 chân (12V_OUT, GND_OUT, RS-485 A, RS-485 B).
 - Đấu: camera đầu nhận mạng vào `IN` và nguồn DC vào cầu đấu 2 chân; `OUT` máy trước nối `IN` máy sau bằng một sợi cáp mạng, sợi này mang cả mạng lẫn nguồn. Hãng không ghi khoảng cách giữa hai máy.
@@ -31,7 +36,7 @@ Cùng vỏ 120 x 136 x 105, cùng số cổng và công suất, dùng chung hìn
 | `IPMPGI-1032` | 2 | 1245 | ±450 | `EBS-LED-TRONG-2H-...` |
 | `IPMPGI-1033` | 3 | 1733 | ±671 | `EBS-LED-TRONG-3H-...` |
 
-Mặt: `TRUOC`, `SAU`, `TREN`, `LAP-TRAN`; dùng chung `EBS-LED-TRONG-HONG`, `EBS-LED-TRONG-HONG-LAP-TRAN`.
+Mặt: `TRUOC`, `SAU`, `TREN`, `LAP-TRAN`; `CHI-TIET`, `DAU-DAY` (1 cáp mạng, nguồn 100-240 VAC riêng); dùng chung `EBS-LED-TRONG-HONG`, `EBS-LED-TRONG-HONG-LAP-TRAN`.
 
 ## LED ngoài trời (thân rộng 700, dày 144.1; đế 840 x 260 x 6, 6 lỗ Ø24, bu lông M16 x 150; ô LED 320 x 160; 100-240 VAC, số cổng mạng = số dòng)
 | Mã gốc | Số dòng | Cao | Block |
@@ -43,7 +48,7 @@ Mặt: `TRUOC`, `SAU`, `TREN`, `LAP-TRAN`; dùng chung `EBS-LED-TRONG-HONG`, `EB
 | `IPMPGI-251AB` | 5 | 2406 | `EBS-LED-NGOAI-5D-...` |
 | `IPMPGI-261AB` | 6 | 2606 | `EBS-LED-NGOAI-6D-...` |
 
-Mặt: `TRUOC`, `SAU`, `HONG`; dùng chung `EBS-LED-NGOAI-MAT-BANG`, `-DE`, `-LAP-MONG`. Bản vẽ hãng của `231AB` và `261AB` là ảnh nên vị trí chi tiết trên thân sai số khoảng ±3 mm; kích thước bao theo số hãng ghi.
+Mặt: `TRUOC`, `SAU`, `HONG`, `CHI-TIET`, `DAU-DAY` (n dòng thì n cáp mạng); dùng chung `EBS-LED-NGOAI-MAT-BANG`, `-DE`, `-LAP-MONG`. Bản vẽ hãng của `231AB` và `261AB` là ảnh nên vị trí chi tiết trên thân sai số khoảng ±3 mm; kích thước bao theo số hãng ghi.
 
 ## Kiosk tìm xe (AC 110-220V, 1 x RJ45 1000M, dùng trong nhà)
 | Mã gốc | Cao x rộng x sâu | Màn hình | Block |
@@ -65,7 +70,8 @@ Mặt: `TREN`, `DUOI`, `HONG`, `DAU-AC`, `DAU-DC`. Dây ra dài 1500, giắc tr�
 | `IPMECD-2032` | thẳng | `IPMECD-0232-M15` đến `-M60` | 1.5 / 3 / 3.5 / 4 / 4.5 / 5 / 5.5 / 6 m | `EBS-BARRIER-THANG-<dm>-...` |
 | `IPMECD-2031` | gập giữa | `IPMECD-0231-M1515` / `-M2020` / `-M2525` | mỗi nửa 1.5 / 2 / 2.5 m | `EBS-BARRIER-GAP-30` / `-40` / `-50-...` |
 
-- Mặt: `DONG` (cần hạ), `MO` (cần nâng), `MAT-BANG`; dùng chung `EBS-BARRIER-HONG`, `-DE` (4 bu lông M12 x 120, lỗ 195 x 160), `-LAP-SAN`. Vẽ cần phải, cần trái dùng `MIRROR`.
+- Nguyên bộ và đấu dây đúng số chân 2-21 trên bo: `EBS-IPMECD-2031-...`, `EBS-IPMECD-2032-...`.
+- Mặt theo cỡ cần: `DONG` (cần hạ), `MO` (cần nâng), `MAT-BANG`; dùng chung `EBS-BARRIER-HONG`, `-DE` (4 bu lông M12 x 120, lỗ 195 x 160), `-LAP-SAN`. Vẽ cần phải, cần trái dùng `MIRROR`.
 - Chiều dài tay tính từ đầu tay nằm trong thân, cách trục 95 mm, nên phần chắn ngang tính từ mặt trụ ngắn hơn chiều dài tay khoảng 260 mm.
 - **Cần gập đọc theo mỗi nửa**: 2525 là 2.5 + 2.5 m, không phải tổng 2.5 m. Mỗi nửa tính tới tâm chốt khuỷu. Số trong tên block là tổng dài theo dm.
 - **Cao độ cần chừa khi nâng** (tính từ mặt đặt trụ, có bệ thì cộng bệ): lấy nhanh = trụ 1 m + chiều dài tay thẳng, hoặc + một nửa cần gập. Điểm cao nhất thật: cần thẳng = L + 752 mm; cần gập 1515 / 2020 / 2525 = 2382 / 2882 / 3382 mm.
@@ -609,7 +615,7 @@ Mặt trước có hai kiểu. Chọn `TRUOC-24` cho 24 ổ 2.5 inch, `TRUOC-12`
 | ZKTeco `UHF10 Pro` | 445 x 445 x 67.5 | khoảng 8 m | `EBS-DAU-DOC-UHF-10-...` |
 | Magnet `AR300U` | 225 x 215 x 52 | khoảng 4 m | `EBS-DAU-DOC-AR300U-...` |
 
-UHF5 Pro và UHF10 Pro bắt lưng bằng 4 lỗ M6, 80 x 80; ở UHF10 Pro cụm lỗ thấp hơn tâm khoảng 20 mm. AR300U hãng chỉ ghi số bao: lỗ lưng và mặt hông ước lượng từ hình, phải đo máy thật trước khi khoan.
+UHF5 Pro và UHF10 Pro bắt lưng bằng 4 lỗ M6, 80 x 80; ở UHF10 Pro cụm lỗ thấp hơn tâm khoảng 20 mm. Mỗi đầu đọc có thêm `CHI-TIET` và `DAU-DAY`. AR300U hãng chỉ ghi số bao: lỗ lưng và mặt hông ước lượng từ hình, phải đo máy thật trước khi khoan.
 
 **Nguồn LED:** datasheet các mã trên ghi nguồn 100-240 VAC. Chủ dự án chốt 2026-12-25: LED (trong nhà và ngoài trời) cấp nguồn 100-240 VAC riêng, lấy từ tủ rack gần nhất, RJ-45 chỉ truyền dữ liệu; PoE chỉ dùng cho camera PoE. Không tính LED vào công suất PoE của switch.
 
@@ -878,9 +884,9 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 
 | Mã | Thông số chính | Nguồn, kết nối | Block |
 |---|---|---|---|
-| `DHI-IPMPGS-R1` | 109.7 x 93.2 x 48.4, radar 24 GHz, đo 1-5 m, lắp cao 2-3 m, đèn 8 màu, IP65 | POWERBUS 12-48 VDC, 1 W | `EBS-IPMPGS-R1-{TRUOC,SAU,HONG,TREN,DUOI,KY-HIEU,LAP-MANG,LAP-TRAN,DAU-DAY,CHI-TIET}` |
-| `DHI-IPMPGG-R1` | 333.5 x 273.5 x 84.8, treo tường, tối đa 250 cảm biến, 1 hoặc 2 nhánh, mỗi nhánh tối đa 500 m | 100-240 VAC, 320 W, 3 cổng RJ45 | `EBS-IPMPGG-R1-{TRUOC,SAU,HONG,TREN,DUOI,TRONG,DAU-DAY,CHI-TIET}` |
-| `DHI-ITSXS-1801-RG` | 790 x 740 x 100, P10, vùng 640x480 và 640x160, IP54, trụ 130-160 | 100-240 VAC, 200 W, 1 RJ45 | `EBS-ITSXS-1801-RG-{TRUOC,SAU,HONG,TREN,LAP-TRU,DAU-DAY,CHI-TIET}` |
+| `DHI-IPMPGS-R1` | 109.7 x 93.2 x 48.4, radar 24 GHz, đo 1-5 m, lắp cao 2-3 m, đèn 8 màu, IP65 | POWERBUS 12-48 VDC, 1 W | `EBS-IPMPGS-R1-{TRUOC,SAU,HONG,TREN,DUOI,KY-HIEU,3D,LAP-MANG,LAP-TRAN,VI-TRI,DAU-DAY,CHI-TIET}` |
+| `DHI-IPMPGG-R1` | 333.5 x 273.5 x 84.8, treo tường, tối đa 250 cảm biến, 1 hoặc 2 nhánh, mỗi nhánh tối đa 500 m | 100-240 VAC, 320 W, 3 cổng RJ45 | `EBS-IPMPGG-R1-{TRUOC,SAU,HONG,DUOI,TRONG,LAP-TUONG,LO-KHOAN,BUS,DAU-DAY,CHI-TIET}` |
+| `DHI-ITSXS-1801-RG` | 790 x 740 x 100, P10, vùng 640x480 và 640x160, IP54, trụ 130-160 | 100-240 VAC, 200 W, 1 RJ45 | `EBS-ITSXS-1801-RG-{TRUOC,SAU,HONG,TREN,DUOI,3D,LAP-TRU,DAU-DAY,CHI-TIET}` |
 
 - Dây bus: 2 lõi không phân cực 1.5-2.5 mm2; 300-500 m bắt buộc 2.5 mm2. Giá đỡ trần `IPMPGB-C1` mua riêng.
 - Ký hiệu mặt bằng phóng 5 lần, không dùng để đo kích thước.
@@ -893,6 +899,8 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 | `DHI-ITC514-PH6D-Q21-F36-POE` | 200.3 x 202.4 x 131.2 | 1, 3 / 2 | 1.02 kg | 1 A (datasheet), 0.4 A (DOCX) | `EBS-CAMERA-ITC514-Q21-...` |
 | `DHI-ITC514-PH6D-Q22-F36-POE` | 200.6 x 202.4 x 131.2 | 1, 3 / 2, 4 | 1.07 kg | 1 A (datasheet), 0.4 A (DOCX) | `EBS-CAMERA-ITC514-Q22-...` |
 
+- Tối đa 12 ô đỗ, có đọc biển số thì 8 ô. Q20 có 2 mắt nhìn hai phía ô đỗ, Q21 có 3 mắt, Q22 có 4 mắt.
+- Đèn ngoài `IPMPGU-3203-DC12` cần tới 0.5 A ở 12 V, quá mức 0.4 A của camera: kiểm tải trước khi đấu.
 - Nguồn 12-48 VDC hoặc PoE+, dưới 24 W; 1 RJ45 và 6 chân (nguồn, ra 12 V, RS-485). Ren treo M33 x 1.5.
 
 ## Barrier, camera biển số, máy tự phục vụ, bảng LED làn xe
@@ -913,10 +921,12 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 | `ITC416-PL8I-IZ` | Camera biển số dạng tủ | `EBS-ITC416-PL8I-IZ-...` |
 | `ITC436-PW9H-IZ`, `ITC436-PW9H` | Camera biển số ITC436 | `EBS-ITC436-PW9H-IZ-...` |
 | `ITC436-PW9H-IZP`, `ITC436-PW9H KIT` | Camera biển số kèm trụ | `EBS-ITC436-PW9H-IZP-...` |
-| `ITSXS-1201-44` | Bảng LED làn xe | `EBS-ITSXS-1201-44-...` |
-| `IPMECZ-1013-ISA` | Máy tự phục vụ làn xe | `EBS-IPMECZ-1013-ISA-...` |
+| `ITSXS-1201-44` | Màn hình LED cổng vào ra, 4 dòng, có loa; điều khiển qua RS-485, không có cổng mạng | `EBS-ITSXS-1201-44-...` |
+| `IPMECZ-1013-ISA` | Trạm lối ra, quét mã QR; không có ngõ ra mở barrier, lệnh mở đi qua mạng | `EBS-IPMECZ-1013-ISA-...` |
 | `IPMECZ-1013-ITA` | Máy tự phục vụ làn xe | `EBS-IPMECZ-1013-ITA-...` |
 
+- `ITC413`, `ITC436`: PoE 802.3at hoặc 12 VDC 2 A, chỉ dùng một nguồn. `ITC416`: 12 VDC 3 A, không cấp qua PoE.
+- Radar chống đập đấu vào bo barrier, không đấu vào camera.
 - Số bao giữa hình và bảng thông số còn lệch ở `IPMECB-1121`, `IPMECD-105X`, `IPMECR-A6`, `ITC436-PW9H`: đối chiếu trước khi gia công.
 
 ## Thanh cần barrier
@@ -938,7 +948,8 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 | `IPMECD-0153-RM35` | Cần rào phải 3500 mm | `EBS-IPMECD-0153-RM35-...` |
 | `IPMECD-0153-RM40` | Cần rào phải 4000 mm | `EBS-IPMECD-0153-RM40-...` |
 | `IPMECD-0153-RM45` | Cần rào phải 4500 mm | `EBS-IPMECD-0153-RM45-...` |
-| `IPMECD-0161-M1515`, `IPMECD-0161-M2020` | Cần gập rút 2 × (1500–2000) mm | `EBS-IPMECD-0161-M1515-...` |
+| `IPMECD-0161-M1515` | Cần gập 2 × 1500 mm | `EBS-IPMECD-0161-M1515-...` |
+| `IPMECD-0161-M2020` | Cần gập 2 × 2000 mm | `EBS-IPMECD-0161-M2020-...` |
 | `IPMECD-0162-M2745` | Cần rút 2700–4500 mm | `EBS-IPMECD-0162-M2745-...` |
 | `IPMECD-0162-M30` | Cần thẳng 3000 mm | `EBS-IPMECD-0162-M30-...` |
 | `IPMECD-0162-M40` | Cần thẳng 4000 mm | `EBS-IPMECD-0162-M40-...` |
@@ -954,18 +965,19 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 | `IPMECD-0267-M40` | Cần tròn 4000 mm | `EBS-IPMECD-0267-M40-...` |
 | `IPMECD-F-ML-M1515` | Cần gập LED 2 × 1500 mm | `EBS-IPMECD-F-ML-M1515-...` |
 | `IPMECD-F-ML-M2020` | Cần gập LED 2 × 2000 mm | `EBS-IPMECD-F-ML-M2020-...` |
-| `IPMECD-LZ-L-M30` | Cần rào trái LED 3000 mm | `EBS-IPMECD-LZ-L-M30-...` |
-| `IPMECD-LZ-L-M40` | Cần rào trái LED 4000 mm | `EBS-IPMECD-LZ-L-M40-...` |
-| `IPMECD-RZ-L-M30` | Cần rào phải LED 3000 mm | `EBS-IPMECD-RZ-L-M30-...` |
+| `IPMECD-LZ-L-M30` | Cần rào trái 3000 mm | `EBS-IPMECD-LZ-L-M30-...` |
+| `IPMECD-LZ-L-M40` | Cần rào trái 4000 mm | `EBS-IPMECD-LZ-L-M40-...` |
+| `IPMECD-RZ-L-M30` | Cần rào phải 3000 mm | `EBS-IPMECD-RZ-L-M30-...` |
 | `IPMECD-RZ-L-M40-LED` | Cần rào phải LED 4000 mm | `EBS-IPMECD-RZ-L-M40-LED-...` |
-| `IPMECD-S-L-M2745` | Cần rút LED 2700–4500 mm | `EBS-IPMECD-S-L-M2745-...` |
-| `IPMECD-S-L-M4560` | Cần rút LED 4500–6000 mm | `EBS-IPMECD-S-L-M4560-...` |
+| `IPMECD-S-L-M2745` | Cần rút 2700–4500 mm | `EBS-IPMECD-S-L-M2745-...` |
+| `IPMECD-S-L-M4560` | Cần rút 4500–6000 mm | `EBS-IPMECD-S-L-M4560-...` |
 | `IPMECD-S-ML-M2745` | Cần rút LED 2700–4500 mm | `EBS-IPMECD-S-ML-M2745-...` |
 | `IPMECD-S-ML-M30` | Cần thẳng LED 3000 mm | `EBS-IPMECD-S-ML-M30-...` |
 | `IPMECD-S-ML-M40` | Cần thẳng LED 4000 mm | `EBS-IPMECD-S-ML-M40-...` |
 | `IPMECD-0262-M40-LED` | Cần thẳng LED 4000 mm, dựng theo họ vì hãng đưa nhầm hồ sơ bản 6 m | `EBS-IPMECD-0262-M40-LED-...` |
 
-- Chi tiết gá, lỗ phụ, giằng là nét minh họa, không dùng để khoan.
+- Cần có đèn cắm một giắc vào ngõ đèn cần của barrier. Các mã `LZ-L-M30`, `LZ-L-M40`, `RZ-L-M30`, `S-L-M2745`, `S-L-M4560` không có đèn, không đấu dây.
+- Datasheet `RZ-L-M40-LED` ghi dùng cho dòng 1062: hỏi lại hãng.
 
 ## Đèn ô đỗ, camera ngoài trời, bảng LED, RFID
 
@@ -985,13 +997,15 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 | `PJKX08-0A` | Cáp nối anten RFID | `EBS-PJKX08-0A-...` |
 
 - `ITC514-PH6D-Q20/Q21/Q22` bản F21, F28 dùng chung block với bản F36.
+- `ITC218`: giải pháp PON, 24 VDC, nối tầng tối đa 20 trụ, tổng cáp mạng tối đa 100 m.
+- `ITC439`: chỉ dùng một trong ba nguồn PoE+, 12 VDC hoặc 24 VAC.
 
 ## Gá khóa, dò vòng từ, gờ giảm tốc, UPS, đầu ghi 608H, đèn nóc xe
 
 | Mã | Là gì | Block |
 |---|---|---|
 | `BBK-700` | Gá chữ U lắp khóa chốt cửa kính, 208 x 45.5 x 57 | `EBS-BBK-700-...` |
-| `PSA02` | Bộ dò vòng từ, 78 x 40 x 108 | `EBS-PSA02-...` |
+| `PSA02` | Bộ dò vòng từ 1 kênh, 220 VAC, 78 x 40 x 108; rơ le d1: 6 chung, 5 thường hở, 10 thường đóng; d2: 4 chung, 3 thường hở, 11 thường đóng | `EBS-PSA02-...` |
 | `CC-B01` | Gờ giảm tốc cao su, 1000 x 350 x 50 | `EBS-CC-B01-...` |
 | `3C20KS-LCD-30P` | UPS 20 kVA, 248 x 500 x 565 | `EBS-3C20KS-LCD-30P-...` |
 | `DHI-NVR608H-32-XI`, `DHI-NVR608H-64-XI`, `DHI-NVR608H-128-XI` | Đầu ghi 2U, 8 ổ cứng (mỗi mã một block) | `EBS-NVR608H-<32|64|128>-XI-...` |
