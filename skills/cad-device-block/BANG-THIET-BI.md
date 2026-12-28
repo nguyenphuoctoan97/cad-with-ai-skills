@@ -17,6 +17,8 @@ Mặt dùng chung: `EBS-CAMERA-CT-TRUOC`, `-SAU-KIN` (phía không có ống kí
 | `ITC414-PH5B-F2` | 3 | < 8.5 W | 6 máy | 8 máy một cảm biến |
 | `ITC414-PH5B-TF2` | 6 | < 12 W | 4 máy | 4 máy hai cảm biến |
 
+Cùng vỏ 120 x 136 x 105, cùng số cổng và công suất, dùng chung hình: `ITC214-PH5B-F6` (+`-POE`) như `F3`; `ITC414-PH5B-F3` (+`-POE`) như `F2`; `ITC414-PH5B-TF3` (+`-POE`) như `TF2`. Datasheet `TF3` ghi số máy nối tầng chỗ 4 chỗ 6: hỏi hãng.
+
 - Nguồn vào 12-48 VDC, chuẩn 48 VDC; không nhận PoE. Chủ dự án chốt 2026-12-25: dùng bộ nguồn `FSP120-AWAN3` 54 VDC 120 W, đã chạy ổn định thực tế ở công trình. Đây là kinh nghiệm thực tế, cao hơn dải hãng ghi; hồ sơ trình duyệt có thể bị hỏi điểm này.
 - Đuôi dây 4 nhánh: RJ45 `IN`, RJ45 `OUT`, cầu đấu nguồn 2 chân (1: 48V_IN, 2: GND_IN), cầu đấu đèn ngoài 4 chân (12V_OUT, GND_OUT, RS-485 A, RS-485 B).
 - Đấu: camera đầu nhận mạng vào `IN` và nguồn DC vào cầu đấu 2 chân; `OUT` máy trước nối `IN` máy sau bằng một sợi cáp mạng, sợi này mang cả mạng lẫn nguồn. Hãng không ghi khoảng cách giữa hai máy.
@@ -676,7 +678,6 @@ UHF5 Pro và UHF10 Pro bắt lưng bằng 4 lỗ M6, 80 x 80; ở UHF10 Pro cụ
 | `DHI-NVR616DRH-128-XI` | thân 485 x 133.2 sâu 542.6, 3U, 16 ổ cứng | 100–240 VAC, 50±2% Hz | `EBS-NVR616DRH-128-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
 | `DSS7116D` | 444.8 x 133.2 sâu 522.2, 3U | - | `EBS-SERVER-DSS7116D-TRUOC`, `-SAU`, `-MAT-BANG` |
 
-- Đầu ghi: `DHI-NVR608H-32-XI`, `608H-64-XI`, `608H-128-XI` chưa vẽ (hãng thiếu bản vẽ kích thước và mặt cổng), chờ xin hãng.
 - Chân `P` trên cầu đấu một số đầu ghi: tài liệu hãng không giải thích.
 
 ## Bộ điều khiển cửa, thang máy, báo động (vẽ đủ tên từng chân)
@@ -872,6 +873,131 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 | `DH-IPC-HDBW2249E-S-IL`, `DH-IPC-HDBW2449E-S-IL` | D109.9 x 81 | camera 2 MP, 4 MP, chung vỏ | `EBS-CAM-HDBW2249-HONG`, `-DUOI`, `-DE` |
 | `DH-IPC-HDBW3249E-AS-IL` | D111.7 x 89.1 | camera 2 MP | `EBS-CAM-HDBW3249-HONG`, `-DUOI`, `-DE` |
 | `DH-WB2-60N-I` | 168 x 88 x 57.6 | cầu không dây thang máy | `EBS-CAU-WB2-60N-TRUOC`, `-HONG`, `-SAU` |
+
+## Cảm biến chỗ đỗ radar (mỗi ô một cảm biến)
+
+| Mã | Thông số chính | Nguồn, kết nối | Block |
+|---|---|---|---|
+| `DHI-IPMPGS-R1` | 109.7 x 93.2 x 48.4, radar 24 GHz, đo 1-5 m, lắp cao 2-3 m, đèn 8 màu, IP65 | POWERBUS 12-48 VDC, 1 W | `EBS-IPMPGS-R1-{TRUOC,SAU,HONG,TREN,DUOI,KY-HIEU,LAP-MANG,LAP-TRAN,DAU-DAY,CHI-TIET}` |
+| `DHI-IPMPGG-R1` | 333.5 x 273.5 x 84.8, treo tường, tối đa 250 cảm biến, 1 hoặc 2 nhánh, mỗi nhánh tối đa 500 m | 100-240 VAC, 320 W, 3 cổng RJ45 | `EBS-IPMPGG-R1-{TRUOC,SAU,HONG,TREN,DUOI,TRONG,DAU-DAY,CHI-TIET}` |
+| `DHI-ITSXS-1801-RG` | 790 x 740 x 100, P10, vùng 640x480 và 640x160, IP54, trụ 130-160 | 100-240 VAC, 200 W, 1 RJ45 | `EBS-ITSXS-1801-RG-{TRUOC,SAU,HONG,TREN,LAP-TRU,DAU-DAY,CHI-TIET}` |
+
+- Dây bus: 2 lõi không phân cực 1.5-2.5 mm2; 300-500 m bắt buộc 2.5 mm2. Giá đỡ trần `IPMPGB-C1` mua riêng.
+- Ký hiệu mặt bằng phóng 5 lần, không dùng để đo kích thước.
+
+## Camera bãi xe ITC514 (5 MP, F3.6, PoE+)
+
+| Mã | Bao (mm) | Kênh đỗ / làn | Khối lượng | Ra 12 VDC | Block |
+|---|---|---|---|---|---|
+| `DHI-ITC514-PH6D-Q20-F36-POE` | 200.0 x 202.4 x 131.2 | 1, 2 / không | 0.97 kg | tối đa 0.4 A | `EBS-CAMERA-ITC514-Q20-...` |
+| `DHI-ITC514-PH6D-Q21-F36-POE` | 200.3 x 202.4 x 131.2 | 1, 3 / 2 | 1.02 kg | 1 A (datasheet), 0.4 A (DOCX) | `EBS-CAMERA-ITC514-Q21-...` |
+| `DHI-ITC514-PH6D-Q22-F36-POE` | 200.6 x 202.4 x 131.2 | 1, 3 / 2, 4 | 1.07 kg | 1 A (datasheet), 0.4 A (DOCX) | `EBS-CAMERA-ITC514-Q22-...` |
+
+- Nguồn 12-48 VDC hoặc PoE+, dưới 24 W; 1 RJ45 và 6 chân (nguồn, ra 12 V, RS-485). Ren treo M33 x 1.5.
+
+## Barrier, camera biển số, máy tự phục vụ, bảng LED làn xe
+
+| Mã | Là gì | Block |
+|---|---|---|
+| `IPMECB-1121-12`, `IPMECB-1121` | Trụ gá camera | `EBS-IPMECB-1121-12-...` |
+| `IPMECD-103A-RSM-M15`, `IPMECD-103A-RSM-M45` | Barrier Lite | `EBS-IPMECD-103A-RSM-M15-...` |
+| `IPMECD-1053-RM45-T60`, `IPMECD-105X` | Barrier cần rào 4,5 m | `EBS-IPMECD-1053-RM45-T60-...` |
+| `IPMECD-1061`, `IPMECD-1062` | Barrier WingX Origin | `EBS-IPMECD-1061-...` |
+| `IPMECD-2061`, `IPMECD-2062`, `IPMECD-2067` | Barrier WingX Neo | `EBS-IPMECD-2061-...` |
+| `IPMECD-206E-RF-ML`, `IPMECD-206E-RS-ML` | Barrier WingX Neo-E | `EBS-IPMECD-206E-RF-ML-...` |
+| `IPMECD-3141-RV4-LCD`, `IPMECD-3142-RV4-LCD`, `IPMECD-3143-RV4-LCD`, `IPMECD-3147-RV4-LCD` | Barrier tích hợp ANPR và LCD | `EBS-IPMECD-3141-RV4-LCD-...` |
+| `IPMECR-A6` | Radar chống va đập 60 GHz | `EBS-IPMECR-A6-...` |
+| `IPMECS-2234-IZ`, `IPMECS-2234` | Bộ ANPR kèm bảng hiển thị | `EBS-IPMECS-2234-IZ-...` |
+| `IPMECS-3624-E44-F4` | Camera ANPR liền tủ | `EBS-IPMECS-3624-E44-F4-...` |
+| `ITC413-PW4D-Z1`, `ITC413-PW4D-IZ1`, `ITC413-PW4D-Z3`, `ITC413-PW4D-IZ3`, `ITC413-PW4D` | Camera biển số ITC413 | `EBS-ITC413-PW4D-Z1-...` |
+| `ITC416-PL8I-IZ` | Camera biển số dạng tủ | `EBS-ITC416-PL8I-IZ-...` |
+| `ITC436-PW9H-IZ`, `ITC436-PW9H` | Camera biển số ITC436 | `EBS-ITC436-PW9H-IZ-...` |
+| `ITC436-PW9H-IZP`, `ITC436-PW9H KIT` | Camera biển số kèm trụ | `EBS-ITC436-PW9H-IZP-...` |
+| `ITSXS-1201-44` | Bảng LED làn xe | `EBS-ITSXS-1201-44-...` |
+| `IPMECZ-1013-ISA` | Máy tự phục vụ làn xe | `EBS-IPMECZ-1013-ISA-...` |
+| `IPMECZ-1013-ITA` | Máy tự phục vụ làn xe | `EBS-IPMECZ-1013-ITA-...` |
+
+- Số bao giữa hình và bảng thông số còn lệch ở `IPMECB-1121`, `IPMECD-105X`, `IPMECR-A6`, `ITC436-PW9H`: đối chiếu trước khi gia công.
+
+## Thanh cần barrier
+
+| Mã | Là gì | Block |
+|---|---|---|
+| `IPMECD-0151-M1515` | Cần gập 2 × 1500 mm | `EBS-IPMECD-0151-M1515-...` |
+| `IPMECD-0151-M1525` | Cần gập 1500 + 2500 mm | `EBS-IPMECD-0151-M1525-...` |
+| `IPMECD-0151-M2525` | Cần gập 2 × 2500 mm | `EBS-IPMECD-0151-M2525-...` |
+| `IPMECD-0152-M30` | Cần thẳng 3000 mm | `EBS-IPMECD-0152-M30-...` |
+| `IPMECD-0152-M3040` | Cần rút 3000–4000 mm | `EBS-IPMECD-0152-M3040-...` |
+| `IPMECD-0152-M4050` | Cần rút 4000–5000 mm | `EBS-IPMECD-0152-M4050-...` |
+| `IPMECD-0152-M5060` | Cần rút 5000–6000 mm | `EBS-IPMECD-0152-M5060-...` |
+| `IPMECD-0153-LM30` | Cần rào trái 3000 mm | `EBS-IPMECD-0153-LM30-...` |
+| `IPMECD-0153-LM35` | Cần rào trái 3500 mm | `EBS-IPMECD-0153-LM35-...` |
+| `IPMECD-0153-LM40` | Cần rào trái 4000 mm | `EBS-IPMECD-0153-LM40-...` |
+| `IPMECD-0153-LM45` | Cần rào trái 4500 mm | `EBS-IPMECD-0153-LM45-...` |
+| `IPMECD-0153-RM30` | Cần rào phải 3000 mm | `EBS-IPMECD-0153-RM30-...` |
+| `IPMECD-0153-RM35` | Cần rào phải 3500 mm | `EBS-IPMECD-0153-RM35-...` |
+| `IPMECD-0153-RM40` | Cần rào phải 4000 mm | `EBS-IPMECD-0153-RM40-...` |
+| `IPMECD-0153-RM45` | Cần rào phải 4500 mm | `EBS-IPMECD-0153-RM45-...` |
+| `IPMECD-0161-M1515`, `IPMECD-0161-M2020` | Cần gập rút 2 × (1500–2000) mm | `EBS-IPMECD-0161-M1515-...` |
+| `IPMECD-0162-M2745` | Cần rút 2700–4500 mm | `EBS-IPMECD-0162-M2745-...` |
+| `IPMECD-0162-M30` | Cần thẳng 3000 mm | `EBS-IPMECD-0162-M30-...` |
+| `IPMECD-0162-M40` | Cần thẳng 4000 mm | `EBS-IPMECD-0162-M40-...` |
+| `IPMECD-0261-M1515-LED` | Cần gập LED 2 × 1500 mm | `EBS-IPMECD-0261-M1515-LED-...` |
+| `IPMECD-0261-M2020-LED` | Cần gập LED 2 × 2000 mm | `EBS-IPMECD-0261-M2020-LED-...` |
+| `IPMECD-0261-M2525-LED` | Cần gập LED 2 × 2500 mm | `EBS-IPMECD-0261-M2525-LED-...` |
+| `IPMECD-0262-M2745` | Cần rút 2700–4500 mm | `EBS-IPMECD-0262-M2745-...` |
+| `IPMECD-0262-M30-LED` | Cần thẳng LED 3000 mm | `EBS-IPMECD-0262-M30-LED-...` |
+| `IPMECD-0262-M4560` | Cần rút 4500–6000 mm | `EBS-IPMECD-0262-M4560-...` |
+| `IPMECD-0262-M50-LED` | Cần thẳng LED 5000 mm | `EBS-IPMECD-0262-M50-LED-...` |
+| `IPMECD-0262-M60-LED` | Cần thẳng LED 6000 mm | `EBS-IPMECD-0262-M60-LED-...` |
+| `IPMECD-0267-M30` | Cần tròn 3000 mm | `EBS-IPMECD-0267-M30-...` |
+| `IPMECD-0267-M40` | Cần tròn 4000 mm | `EBS-IPMECD-0267-M40-...` |
+| `IPMECD-F-ML-M1515` | Cần gập LED 2 × 1500 mm | `EBS-IPMECD-F-ML-M1515-...` |
+| `IPMECD-F-ML-M2020` | Cần gập LED 2 × 2000 mm | `EBS-IPMECD-F-ML-M2020-...` |
+| `IPMECD-LZ-L-M30` | Cần rào trái LED 3000 mm | `EBS-IPMECD-LZ-L-M30-...` |
+| `IPMECD-LZ-L-M40` | Cần rào trái LED 4000 mm | `EBS-IPMECD-LZ-L-M40-...` |
+| `IPMECD-RZ-L-M30` | Cần rào phải LED 3000 mm | `EBS-IPMECD-RZ-L-M30-...` |
+| `IPMECD-RZ-L-M40-LED` | Cần rào phải LED 4000 mm | `EBS-IPMECD-RZ-L-M40-LED-...` |
+| `IPMECD-S-L-M2745` | Cần rút LED 2700–4500 mm | `EBS-IPMECD-S-L-M2745-...` |
+| `IPMECD-S-L-M4560` | Cần rút LED 4500–6000 mm | `EBS-IPMECD-S-L-M4560-...` |
+| `IPMECD-S-ML-M2745` | Cần rút LED 2700–4500 mm | `EBS-IPMECD-S-ML-M2745-...` |
+| `IPMECD-S-ML-M30` | Cần thẳng LED 3000 mm | `EBS-IPMECD-S-ML-M30-...` |
+| `IPMECD-S-ML-M40` | Cần thẳng LED 4000 mm | `EBS-IPMECD-S-ML-M40-...` |
+| `IPMECD-0262-M40-LED` | Cần thẳng LED 4000 mm, dựng theo họ vì hãng đưa nhầm hồ sơ bản 6 m | `EBS-IPMECD-0262-M40-LED-...` |
+
+- Chi tiết gá, lỗ phụ, giằng là nét minh họa, không dùng để khoan.
+
+## Đèn ô đỗ, camera ngoài trời, bảng LED, RFID
+
+| Mã | Là gì | Block |
+|---|---|---|
+| `IPMPGU-3203-DC12` | Đèn báo ô đỗ rời | `EBS-IPMPGU-3203-DC12-...` |
+| `ITC218-RC3A-LF4`, `ITC218-RC3A-TLF4` | Trụ camera nhận diện biển số | `EBS-ITC218-RC3A-LF4-...` |
+| `ITC439-PW1H-Z` | Camera giám sát ô đỗ ngoài trời | `EBS-ITC439-PW1H-Z-...` |
+| `ITC439-PW1H-Z1050` | Camera giám sát ô đỗ ngoài trời | `EBS-ITC439-PW1H-Z1050-...` |
+| `ITSXS-1301-12` | Bảng LED ngoài trời, 1 dòng | `EBS-ITSXS-1301-12-...` |
+| `ITSXS-1301-22` | Bảng LED ngoài trời, 2 dòng | `EBS-ITSXS-1301-22-...` |
+| `ITSXS-1301-32` | Bảng LED ngoài trời, 3 dòng | `EBS-ITSXS-1301-32-...` |
+| `DHIYT009E`, `YT109E` | Đầu đọc RFID tích hợp | `EBS-DHIYT009E-...` |
+| `DHIZM009E`, `ZM109E` | Máy phát hành thẻ RFID | `EBS-DHIZM009E-...` |
+| `PJTX09-0A` | Anten RFID rời | `EBS-PJTX09-0A-...` |
+| `RF-VT-C0I0A` | Tem RFID 6C | `EBS-RF-VT-C0I0A-...` |
+| `PJKX08-0A` | Cáp nối anten RFID | `EBS-PJKX08-0A-...` |
+
+- `ITC514-PH6D-Q20/Q21/Q22` bản F21, F28 dùng chung block với bản F36.
+
+## Gá khóa, dò vòng từ, gờ giảm tốc, UPS, đầu ghi 608H, đèn nóc xe
+
+| Mã | Là gì | Block |
+|---|---|---|
+| `BBK-700` | Gá chữ U lắp khóa chốt cửa kính, 208 x 45.5 x 57 | `EBS-BBK-700-...` |
+| `PSA02` | Bộ dò vòng từ, 78 x 40 x 108 | `EBS-PSA02-...` |
+| `CC-B01` | Gờ giảm tốc cao su, 1000 x 350 x 50 | `EBS-CC-B01-...` |
+| `3C20KS-LCD-30P` | UPS 20 kVA, 248 x 500 x 565 | `EBS-3C20KS-LCD-30P-...` |
+| `DHI-NVR608H-32-XI`, `DHI-NVR608H-64-XI`, `DHI-NVR608H-128-XI` | Đầu ghi 2U, 8 ổ cứng (mỗi mã một block) | `EBS-NVR608H-<32|64|128>-XI-...` |
+| `DHI-ITSYJ-3201-2110`, `DHI-ITSYJ-3301-0110`, `DHI-ITSYJ-P` | Đèn nóc xe tích hợp camera, máy tính bảng | `EBS-ITSYJ-<3201-2110|3301-0110|P>-...` |
+
+- Các mã này còn số cần đối chiếu (ghi trên bản CHI-TIET). `SW02` chưa vẽ vì thiếu bề dày hộp.
 
 ## Trụ inox bãi xe (vẽ theo tham số)
 
