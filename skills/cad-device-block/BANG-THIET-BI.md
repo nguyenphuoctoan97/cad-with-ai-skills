@@ -615,7 +615,69 @@ UHF5 Pro và UHF10 Pro bắt lưng bằng 4 lỗ M6, 80 x 80; ở UHF10 Pro cụ
 | Mã gốc | Kích thước | Điện | Block |
 |---|---|---|---|
 | `DHI-NVR5464-EI2` | thân 440 x 76 sâu 415.6, tai rack 2U | - | `EBS-NVR5464-EI2-TRUOC`, `-SAU`, `-MAT-BANG` |
+| `DHI-NVR5208-EI` | thân 375 x 56 sâu 284.4, 1U, 2 ổ cứng | 12 VDC, 4 A | `EBS-NVR5208-EI-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5208-EI2` | thân 375 x 56 sâu 284.8, 1U, 2 ổ cứng | 12 VDC, 4 A | `EBS-NVR5208-EI2-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5216-EI2` | thân 375 x 56 sâu 284.8, 1U, 2 ổ cứng | 12 VDC, 4 A | `EBS-NVR5216-EI2-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5232-EI` | thân 375 x 56 sâu 284.4, 1U, 2 ổ cứng | 12 VDC, 4 A | `EBS-NVR5232-EI-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5216-EI` | thân 375 x 56 sâu 284.4, 1U, 2 ổ cứng | 12 VDC, 4 A | `EBS-NVR5216-EI-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5232-EI2` | thân 375 x 56 sâu 284.8, 1U, 2 ổ cứng | 12 VDC, 4 A | `EBS-NVR5232-EI2-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5232-2N-EI2` | thân 375 x 56 sâu 284.8, 1U, 2 ổ cứng | 12 VDC, 4 A | `EBS-NVR5232-2N-EI2-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5208-8P-EI` | thân 375 x 53 sâu 329.4, 1U, 2 ổ cứng, PoE 8 | 100–240 VAC, 47-63 Hz | `EBS-NVR5208-8P-EI-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5416-EI` | thân 440 x 70 sâu 415.1, 1.5U, 4 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5416-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5208-8P-EI2` | thân 375 x 53 sâu 329.6, 1U, 2 ổ cứng, PoE 8 | 100–240 VAC, 50/60 Hz | `EBS-NVR5208-8P-EI2-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5216-8P-EI` | thân 375 x 53 sâu 329.4, 1U, 2 ổ cứng, PoE 8 | 100–240 VAC, 47-63 Hz | `EBS-NVR5216-8P-EI-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5416-EI2` | thân 440 x 76 sâu 415.6, 1.5U, 4 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR5416-EI2-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5216-8P-EI2` | thân 375 x 53 sâu 329.6, 1U, 2 ổ cứng, PoE 8 | 100–240 VAC, 50/60 Hz | `EBS-NVR5216-8P-EI2-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5232-8P-EI` | thân 375 x 53 sâu 329.4, 1U, 2 ổ cứng, PoE 8 | 100–240 VAC, 47-63 Hz | `EBS-NVR5232-8P-EI-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5216-16P-EI` | thân 375 x 53 sâu 329.3, 1U, 2 ổ cứng, PoE 16 | 100–240 VAC, 47-63 Hz | `EBS-NVR5216-16P-EI-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5232-8P-EI2` | thân 375 x 53 sâu 329.6, 1U, 2 ổ cứng, PoE 8 | 100–240 VAC, 50/60 Hz | `EBS-NVR5232-8P-EI2-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5216-16P-EI2` | thân 375 x 53 sâu 329.6, 1U, 2 ổ cứng, PoE 16 | 100–240 VAC, 50/60 Hz | `EBS-NVR5216-16P-EI2-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5232-16P-EI` | thân 375 x 53 sâu 329.3, 1U, 2 ổ cứng, PoE 16 | 100–240 VAC, 47-63 Hz | `EBS-NVR5232-16P-EI-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5232-16P-EI2` | thân 375 x 53 sâu 329.6, 1U, 2 ổ cứng, PoE 16 | 100–240 VAC, 50/60 Hz | `EBS-NVR5232-16P-EI2-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5416-16P-EI` | thân 440 x 70 sâu 415.1, 1.5U, 4 ổ cứng, PoE 16 | 100–240 VAC, 50-60 Hz | `EBS-NVR5416-16P-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5216-XI` | thân 375 x 56 sâu 282.9, 1U, 2 ổ cứng | 12 VDC, 4 A | `EBS-NVR5216-XI-{TRUOC,SAU,MAT-BANG,TRUOC-RACK,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5432-16P-EI` | thân 440 x 70 sâu 415.1, 1.5U, 4 ổ cứng, PoE 16 | 100–240 VAC, 50-60 Hz | `EBS-NVR5432-16P-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5464-EI` | thân 440 x 70 sâu 415.1, 1.5U, 4 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5464-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5432-EI` | thân 440 x 70 sâu 415.1, 1.5U, 4 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5432-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5432-EI2` | thân 440 x 76 sâu 415.6, 1.5U, 4 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR5432-EI2-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5464-16P-EI` | thân 440 x 70 sâu 415.1, 1.5U, 4 ổ cứng, PoE 16 | 100–240 VAC, 50-60 Hz | `EBS-NVR5464-16P-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5816-EI` | thân 439.9 x 89 sâu 457.9, 2U, 8 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5816-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5424-24P-EI` | thân 440 x 76 sâu 415.6, 1.5U, 4 ổ cứng, PoE 24 | 100–240 VAC, 50/60 Hz | `EBS-NVR5424-24P-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5424-24P-EI2` | thân 440 x 76 sâu 415.6, 1.5U, 4 ổ cứng, PoE 24 | 100–240 VAC, 50/60 Hz | `EBS-NVR5424-24P-EI2-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5816-EI2` | thân 440 x 94.9 sâu 458.4, 2U, 8 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR5816-EI2-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5832-EI` | thân 439.9 x 89 sâu 457.9, 2U, 8 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5832-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5832-EI2` | thân 440 x 94.9 sâu 458.4, 2U, 8 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR5832-EI2-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5816-16P-EI` | thân 440.1 x 89.1 sâu 457.9, 2U, 8 ổ cứng, PoE 16 | 100–240 VAC, 50-60 Hz | `EBS-NVR5816-16P-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5864-EI` | thân 439.9 x 89 sâu 457.9, 2U, 8 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5864-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5816-16P-EI2` | thân 440 x 94.9 sâu 458.4, 2U, 8 ổ cứng, PoE 16 | 100–240 VAC, 50/60 Hz | `EBS-NVR5816-16P-EI2-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5864-EI2` | thân 440 x 94.9 sâu 458.4, 2U, 8 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR5864-EI2-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5832-16P-EI` | thân 440.1 x 89.1 sâu 457.9, 2U, 8 ổ cứng, PoE 16 | 100–240 VAC, 50-60 Hz | `EBS-NVR5832-16P-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5416-XI` | thân 440 x 76 sâu 412.7, 1.5U, 4 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5416-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5832-16P-EI2` | thân 440 x 94.9 sâu 458.4, 2U, 8 ổ cứng, PoE 16 | 100–240 VAC, 50/60 Hz | `EBS-NVR5832-16P-EI2-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5432-XI` | thân 440 x 76 sâu 412.7, 1.5U, 4 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5432-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5864-16P-EI` | thân 440.1 x 89.1 sâu 457.9, 2U, 8 ổ cứng, PoE 16 | 100–240 VAC, 50-60 Hz | `EBS-NVR5864-16P-EI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5864-16P-EI2` | thân 440 x 94.9 sâu 458.4, 2U, 8 ổ cứng, PoE 16 | 100–240 VAC, 50/60 Hz | `EBS-NVR5864-16P-EI2-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5832H-XI` | thân 440 x 95 sâu 459.6, 2U, 8 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR5832H-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5816H-XI` | thân 440 x 95 sâu 459.6, 2U, 8 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR5816H-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5832-XI` | thân 440 x 94.9 sâu 452.5, 2U, 8 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5832-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5432-16HP-XI/Pro` | thân 440 x 76 sâu 411.4, 1.5U, 4 ổ cứng, PoE 16 | 100–240 VAC, 50-60 Hz | `EBS-NVR5432-16HP-XI-PRO-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5864-XI` | thân 440 x 94.9 sâu 452.5, 2U, 8 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5864-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5432-XI/Pro` | thân 440 x 76 sâu 411.5, 1.5U, 4 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5432-XI-PRO-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5864H-XI` | thân 440 x 95 sâu 459.6, 2U, 8 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR5864H-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR616H-32-XI` | thân 485 x 133.2 sâu 508.3, 3U, 16 ổ cứng | 100–240 VAC, 50±2% Hz | `EBS-NVR616H-32-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5816RH-XI` | thân 444 x 95 sâu 476, 2U, 8 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR5816RH-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5832RH-XI` | thân 444 x 95 sâu 476, 2U, 8 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR5832RH-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5832-16P-XI/Pro` | thân 440 x 94.9 sâu 451.3, 2U, 8 ổ cứng, PoE 16 | 100–240 VAC, 50-60 Hz | `EBS-NVR5832-16P-XI-PRO-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR5864-XI/Pro` | thân 440 x 94.9 sâu 451.3, 2U, 8 ổ cứng | 100–240 VAC, 50-60 Hz | `EBS-NVR5864-XI-PRO-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR608RH-128-XI` | thân 444 x 95 sâu 476, 2U, 8 ổ cứng | 100–240 VAC, 50/60 Hz | `EBS-NVR608RH-128-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR616DH-64-XI` | thân 485 x 133.2 sâu 521.9, 3U, 16 ổ cứng | 100–240 VAC, 50±2% Hz | `EBS-NVR616DH-64-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR616DH-128-XI` | thân 485 x 133.2 sâu 521.9, 3U, 16 ổ cứng | 100–240 VAC, 50±2% Hz | `EBS-NVR616DH-128-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR616DRH-64-XI` | thân 485 x 133.2 sâu 542.6, 3U, 16 ổ cứng | 100–240 VAC, 50±2% Hz | `EBS-NVR616DRH-64-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
+| `DHI-NVR616DRH-128-XI` | thân 485 x 133.2 sâu 542.6, 3U, 16 ổ cứng | 100–240 VAC, 50±2% Hz | `EBS-NVR616DRH-128-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
 | `DSS7116D` | 444.8 x 133.2 sâu 522.2, 3U | - | `EBS-SERVER-DSS7116D-TRUOC`, `-SAU`, `-MAT-BANG` |
+
+- Đầu ghi: `DHI-NVR608H-32-XI`, `608H-64-XI`, `608H-128-XI` chưa vẽ (hãng thiếu bản vẽ kích thước và mặt cổng), chờ xin hãng.
+- Chân `P` trên cầu đấu một số đầu ghi: tài liệu hãng không giải thích.
 
 ## Bộ điều khiển cửa, thang máy, báo động (vẽ đủ tên từng chân)
 | Mã gốc | Rộng x sâu x cao | Số chân | Block |
