@@ -872,3 +872,19 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 | `DH-IPC-HDBW2249E-S-IL`, `DH-IPC-HDBW2449E-S-IL` | D109.9 x 81 | camera 2 MP, 4 MP, chung vỏ | `EBS-CAM-HDBW2249-HONG`, `-DUOI`, `-DE` |
 | `DH-IPC-HDBW3249E-AS-IL` | D111.7 x 89.1 | camera 2 MP | `EBS-CAM-HDBW3249-HONG`, `-DUOI`, `-DE` |
 | `DH-WB2-60N-I` | 168 x 88 x 57.6 | cầu không dây thang máy | `EBS-CAU-WB2-60N-TRUOC`, `-HONG`, `-SAU` |
+
+## Trụ inox bãi xe (vẽ theo tham số)
+
+Chỉ vẽ trụ; đầu đọc, camera chèn riêng.
+
+| Hạng mục | Quy cách |
+|---|---|
+| Vật liệu | inox SUS304, không đánh xước |
+| Ống | D60 dày 1.0, cao 1200 hoặc 2200 |
+| Đế | 150 x 150 x 5, 4 lỗ D14, tâm lỗ 88 |
+| Gân tăng cứng | 4 gân, cao 50, dày 5 |
+| Đầu trụ | tấm bít phẳng lồng trong lòng ống, hàn kín |
+| Block | `EBS-TRU-INOX-H<cao>-D<ống>-T<dày>-B<đế>-TD<dày đế>-KC<tâm lỗ>-L<lỗ>-<hình>` |
+| Hình | `TRUOC`, `HONG`, `MAT-BANG`, `CHI-TIET` (tô màu inox, để trình bày), `SAN-XUAT` (không tô, đủ kích thước gia công và ghi chú vật tư) |
+
+Đổi cỡ bằng `DOIDOI`: chiều cao, đường kính, dày ống, đế, lỗ, hình.
