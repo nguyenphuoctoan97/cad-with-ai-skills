@@ -55,3 +55,4 @@ Bản duyệt đang mở trên CAD của chủ dự án thì xuất ra tên mớ
 - **Rảnh thì nhảy vào giúp (chủ dự án chốt 2026-12-27):** AI nào xong việc trong khi AI khác còn đang chạy thì nhận bớt phần chưa làm, hoặc làm trước khâu sau (danh mục, script gộp, soi bài). Cắt phạm vi rõ trước khi nhận để không làm trùng.
 - AI nhận việc: làm đúng và đủ phần được giao, tự kiểm trước khi nộp. Chỗ nào chưa hiểu hoặc thiếu dữ liệu thì ghi câu hỏi dưới mục `HỎI CLAUDE` ở cuối bài, không đoán. Claude trả lời, soát bài và tổng hợp bản cuối.
 - Người giao việc phải tự soát lại hình của AI khác bằng ảnh thật và bản vẽ hãng, không tin câu "KIEM OK".
+- **Ghi kinh nghiệm (chủ dự án chốt 2026-12-29):** nhận việc thì ghi lại yêu cầu, lỗi nào bị chê hay soát ra thì ghi vào `SO-KINH-NGHIEM.md`. Mọi đề giao cho Codex và Antigravity phải kèm file đó.

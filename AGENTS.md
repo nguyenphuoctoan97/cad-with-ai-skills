@@ -1,5 +1,6 @@
 # Đọc trước mọi việc
 Đọc `skills/QUY-TAC-CHUNG.md`: các quy tắc chủ dự án đã chốt, áp dụng cho cả bản vẽ lẫn block thư viện.
+Đọc tiếp `skills/SO-KINH-NGHIEM.md`: các lỗi đã mắc và cách tránh. Nộp bài phải kèm phần tự kiểm ở mục 6 của file đó.
 
 # Quy trình bắt đầu trên bản vẽ bãi xe
 

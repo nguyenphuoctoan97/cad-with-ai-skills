@@ -604,7 +604,7 @@ Module 1.25G, bước sóng 850 nm, cáp đa mốt 2 sợi, đầu LC, tầm tru
 ## Server
 | Mã gốc | Kích thước | Điện | Block |
 |---|---|---|---|
-| Dell `PowerEdge R760` | 2U, mặt trước tính cả tai 482 x 86.8 | - | `EBS-SERVER-R760-TRUOC-24`, `-TRUOC-12`, `-SAU`, `-HONG`, `-MAT-BANG` |
+| Dell `PowerEdge R760` | 2U, mặt trước tính cả tai 482 x 86.8 | - | `EBS-SERVER-R760-TRUOC-24`, `-TRUOC-12`, `-SAU`, `-HONG`, `-MAT-BANG`, `-DAU-DAY`, `-CHI-TIET` |
 
 Mặt trước có hai kiểu. Chọn `TRUOC-24` cho 24 ổ 2.5 inch, `TRUOC-12` cho 12 ổ 3.5 inch.
 
@@ -682,7 +682,7 @@ UHF5 Pro và UHF10 Pro bắt lưng bằng 4 lỗ M6, 80 x 80; ở UHF10 Pro cụ
 | `DHI-NVR616DH-128-XI` | thân 485 x 133.2 sâu 521.9, 3U, 16 ổ cứng | 100–240 VAC, 50±2% Hz | `EBS-NVR616DH-128-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
 | `DHI-NVR616DRH-64-XI` | thân 485 x 133.2 sâu 542.6, 3U, 16 ổ cứng | 100–240 VAC, 50±2% Hz | `EBS-NVR616DRH-64-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
 | `DHI-NVR616DRH-128-XI` | thân 485 x 133.2 sâu 542.6, 3U, 16 ổ cứng | 100–240 VAC, 50±2% Hz | `EBS-NVR616DRH-128-XI-{TRUOC,SAU,MAT-BANG,DAU-DAY,CHI-TIET}` (`blocks/dau-ghi`) |
-| `DSS7116D` | 444.8 x 133.2 sâu 522.2, 3U | - | `EBS-SERVER-DSS7116D-TRUOC`, `-SAU`, `-MAT-BANG` |
+| `DSS7116D` | 444.8 x 133.2 sâu 522.2, 3U | - | `EBS-SERVER-DSS7116D-TRUOC`, `-SAU`, `-MAT-BANG`, `-DAU-DAY`, `-CHI-TIET` |
 
 - Chân `P` trên cầu đấu một số đầu ghi: tài liệu hãng không giải thích.
 
