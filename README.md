@@ -18,6 +18,7 @@ Bộ skill và tài liệu để dạy AI (Claude Code + MCP `mcp-ai-cad-revit`)
 - `skills/cad-wiring-diagram`: sơ đồ đấu nối trong tủ rack
 - `skills/QUY-TAC-CHUNG.md`: quy tắc chung, đọc trước mọi việc
 - `skills/cad-device-block`: dựng block thiết bị từ catalogue hãng, vẽ chân đấu nối; `BANG-THIET-BI.md` là bảng mã gốc và kích thước
+- `skills/cad-boc-khoi-luong`: bóc khối lượng trên mặt bằng, đếm block, đo dây, đếm text và kiểm chéo tên với thiết bị
 - `skills/TEN-BLOCK-EBS.md`: tên block chuẩn
 - `skills/cad-parking-layout/SKILL.md`: quy tắc đặt khung ô đỗ xe
 - `skills/cad-camera-layout/SKILL.md`: quy tắc camera đang hiệu lực (`BAI-HOC-CAMERA.md` là lịch sử)

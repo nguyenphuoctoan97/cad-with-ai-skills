@@ -24,6 +24,8 @@ Khi bắt đầu làm việc trên **mỗi bản vẽ bãi xe** trong dự án n
 
 11. Khi cần block thiết bị mới hoặc chi tiết lắp đặt (mặt bằng, mặt đứng, mặt cắt), đọc `skills/cad-device-block/SKILL.md`: dựng block từ catalogue hãng, vẽ đủ chân đấu nối. Dò mã đã có trong `skills/cad-device-block/BANG-THIET-BI.md` trước khi vẽ.
 
+12. Khi cần bóc khối lượng (đếm block, đo dây, đếm text, kiểm chéo tên với thiết bị), đọc `skills/cad-boc-khoi-luong/SKILL.md`.
+
 ## Tên block
 Đọc `skills/TEN-BLOCK-EBS.md`: bản vẽ mới dùng tên `EBS-`, bản cũ dùng tên gốc.
 

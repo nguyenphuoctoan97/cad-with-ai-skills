@@ -13,6 +13,7 @@ Quy tắc đã chốt nằm ở `QUY-TAC-CHUNG.md`. File này ghi **lỗi và c�
 | Nét nhỏ và nét bao cùng màu, nhìn thành mảng trắng | Nét bao và khối lớn màu 7, chi tiết nhỏ màu 8 |
 | Còn sót logo hãng, kể cả biểu tượng nhỏ trên tay nắm khay ổ cứng | Phóng to **mọi** mặt, kể cả mặt trên và mặt sau, bỏ hết logo và tên hãng. Giữ mã gốc và chữ in cạnh cổng, chân |
 | Sót đầu mũi tên, đường gióng của bản vẽ hãng | Xem ảnh phóng to từng hình sau khi cắt |
+| Vẽ camera nghiêng bằng cách xoay nguyên nhóm đường, khớp hở và lòi nét | Cắt đường tại đường tròn tâm khớp: phần đế đứng yên, phần đầu xoay quanh tâm, bỏ nét khuất, thêm cung khép khớp; phóng to khớp để soát |
 
 ## 2. Sơ đồ đấu dây
 | Đã sai | Lần sau |
@@ -29,6 +30,7 @@ Quy tắc đã chốt nằm ở `QUY-TAC-CHUNG.md`. File này ghi **lỗi và c�
 | Nhầm mát tín hiệu với tiếp địa PE | Ghi rõ GND là mát tín hiệu, PE là tiếp địa nguồn |
 | Đưa hình thi công (khoan trần, bắt vít) vào phần đấu dây | Không vẽ thao tác hiện trường. Phần lắp đặt chỉ gồm kích thước gá, lỗ bắt vít, tai rack, khoảng hở |
 | Dây kéo xéo, hở đầu, đi xuyên chữ | Dây đi ngang và dọc, chạm đúng chân hai đầu, không cắt qua chữ |
+| Camera một cổng RJ45 mà vẽ cả switch và đầu ghi cắm vào camera, thành hai cổng | Đầu ghi nối vào switch. Camera chỉ có đúng số cổng máy thật |
 
 ## 3. Chữ, kích thước, bố cục
 | Đã sai | Lần sau |
@@ -60,6 +62,11 @@ Quy tắc đã chốt nằm ở `QUY-TAC-CHUNG.md`. File này ghi **lỗi và c�
 | Sửa xong không nhìn lại chỗ khác bị ảnh hưởng | Sửa bộ vẽ chung thì vẽ lại và soát lại mọi mã dùng nó |
 | Sửa bộ vẽ xong chạy cả loạt ngay, hỏng hàng loạt | Thử lại đủ mỗi kiểu máy một mã rồi mới chạy cả loạt |
 | Giao Antigravity chạy lệnh nên bị chặn, ra bài rỗng | Dán tài liệu vào đề, ghi rõ không dùng công cụ |
+| Nạp block mới vào thư viện và ribbon mà quên khai `DOIDOI`, người dùng bấm vào block thì lệnh không nhận | Nạp xong phải khai `dd:bang`, `dd:pk-ma` trong `doidoi.lsp`, rồi kiểm mọi file hình đều được lệnh nhận ra |
+| Chạy thử lệnh có hỏi đáp ngay trên CAD người dùng đang mở, lệnh treo chờ nhập, CAD giật | Báo trước khi thử. Thử bằng gọi hàm trực tiếp, không để lệnh đứng chờ nhập |
+| Lệnh chuyển cửa sổ CAD bị từ chối mà đoạn thử gửi kèm vẫn chạy, rơi vào cửa sổ của người dùng | Chuyển cửa sổ xong, đọc kết quả rồi mới gửi lệnh tiếp. Mã thử luôn tự kiểm tên bản vẽ ở dòng đầu |
+| Ghép tên với thiết bị bằng khoảng cách từ tâm chữ, nhãn dài nằm sát block vẫn bị coi là lạc | Đo từ mép khung chữ tới mép khung block; ca thử phải có nhãn dài và nhãn xoay |
+| Kiểm bảng TABLE bằng cách đọc giá trị ô, báo đúng hết, nhưng chữ dính vạch và vỡ dấu tiếng Việt | Bảng, chữ tạo bằng mã phải chụp ảnh xem. Lề ô đặt bằng `HorizontalCellMargin`, không đặt qua `Borders.Margin` |
 
 ## 6. Tự kiểm trước khi nộp (ghi kết quả vào báo cáo)
 Mục nào đề không cấp file hay ảnh thì ghi "chưa có file để kiểm", không đánh dấu đạt.

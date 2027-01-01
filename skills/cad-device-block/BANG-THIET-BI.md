@@ -877,6 +877,7 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 | Mã gốc | Kích thước | Là gì | Block |
 |---|---|---|---|
 | `DH-IPC-HDBW2249E-S-IL`, `DH-IPC-HDBW2449E-S-IL` | D109.9 x 81 | camera 2 MP, 4 MP, chung vỏ | `EBS-CAM-HDBW2249-HONG`, `-DUOI`, `-DE` |
+| `DH-IPC-HFW2241T-ZS` | 238.5 x D90.7, mặt 79 x 75, đế 3 lỗ D4.7 trên vòng D70 | camera thân 2 MP, ống kính motor 2.7-13.5; 12 VDC hoặc PoE 802.3af | `EBS-CAM-HFW2241-...` |
 | `DH-IPC-HDBW3249E-AS-IL` | D111.7 x 89.1 | camera 2 MP | `EBS-CAM-HDBW3249-HONG`, `-DUOI`, `-DE` |
 | `DH-WB2-60N-I` | 168 x 88 x 57.6 | cầu không dây thang máy | `EBS-CAU-WB2-60N-TRUOC`, `-HONG`, `-SAU` |
 
@@ -1006,7 +1007,43 @@ Tôn gá Z1200 dày 5 mm là giả định. Lỗ khoan không ghi số trên b�
 |---|---|---|
 | `BBK-700` | Gá chữ U lắp khóa chốt cửa kính, 208 x 45.5 x 57 | `EBS-BBK-700-...` |
 | `PSA02` | Bộ dò vòng từ 1 kênh, 220 VAC, 78 x 40 x 108; rơ le d1: 6 chung, 5 thường hở, 10 thường đóng; d2: 4 chung, 3 thường hở, 11 thường đóng | `EBS-PSA02-...` |
-| `CC-B01` | Gờ giảm tốc cao su, 1000 x 350 x 50 | `EBS-CC-B01-...` |
+| `CC-B01` | Gờ giảm tốc cao su, 1000 x 350 x 50 (mẫu 1, 2); 1000 x 350 x 42 (mẫu 3, 4); 500 x 320 x 50 (mẫu 5) | `EBS-CC-B01-...` |
+| `CC-B07` | Gờ giảm tốc cao su CC-B07, Thân 500 x 600 x 50; đầu bo 250 x 600 x 50 | `EBS-CC-B07-...` |
+| `CC-B32` | Gờ giảm tốc cao su CC-B32, Thân 1000 x 300 x 50 (±5%); đầu bo tròn 160 x 300 x 60 | `EBS-CC-B32-...` |
+| `CC-B33` | Gờ giảm tốc cao su CC-B33, 1000 x 150 x 30 (±5%) | `EBS-CC-B33-...` |
+| `CC-VN1` | Gờ giảm tốc cao su CC-VN1, 500 x 200 x 30 (±5%) | `EBS-CC-VN1-...` |
+| `CC-C02` | Cao su ốp cột CC-C02, 800 x 100 (cánh) x 10 (dày) | `EBS-CC-C02-...` |
+| `CC-C06` | Cao su ốp cột CC-C06, 1000 x 100 (cánh) x 10 (dày) | `EBS-CC-C06-...` |
+| `CC-C07` | Cao su ốp cột CC-C07, 1000 x 100 (cánh) x 20 (dày) | `EBS-CC-C07-...` |
+| `CC-C08` | Cao su ốp cột CC-C08, 1200 x 100 (cánh) x 10 (dày) | `EBS-CC-C08-...` |
+| `CC-WP01` | Cao su ốp cột CC-WP01, 1000 x 200 x 8 (±5%) | `EBS-CC-WP01-...` |
+| `CC-D02` | Chặn bánh xe CC-D02, 500 x 150 x 100 | `EBS-CC-D02-...` |
+| `CC-D05` | Chặn bánh xe CC-D05, 560 x 160 x 100 | `EBS-CC-D05-...` |
+| `CC-D07` | Chặn bánh xe CC-D07, 750 x 150 x 120 (±3%) | `EBS-CC-D07-...` |
+| `CC-D11` | Chặn bánh xe CC-D11, 900 x 160 x 110 | `EBS-CC-D11-...` |
+| `CC-D13` | Chặn bánh xe CC-D13 (mẫu 1), 560 x 160 x 110 | `EBS-CC-D13-...` |
+| `CC-D18` | Chặn bánh xe CC-D18, 1000 x 150 x 100 | `EBS-CC-D18-...` |
+| `CC-D119` | Chặn bánh xe CC-D119, 550 x 150 x 100 | `EBS-CC-D119-...` |
+| `PKC-0100` | Gương cầu lồi trong nhà PKC, đường kính 1000 | `EBS-PKC-0100-...` |
+| `PKC-0080` | Gương cầu lồi trong nhà PKC, đường kính 800 | `EBS-PKC-0080-...` |
+| `PKC-0060` | Gương cầu lồi trong nhà PKC, đường kính 600 | `EBS-PKC-0060-...` |
+| `PKC-0045` | Gương cầu lồi trong nhà PKC, đường kính 450 | `EBS-PKC-0045-...` |
+| `PKCI-0060` | Gương cầu lồi trong nhà PKCI, đường kính 600 | `EBS-PKCI-0060-...` |
+| `PKCI-0045` | Gương cầu lồi trong nhà PKCI, đường kính 450 | `EBS-PKCI-0045-...` |
+| `WL870S-100` | Gương cầu lồi inox WL870, đường kính 1000 | `EBS-WL870S-100-...` |
+| `WL870S-80` | Gương cầu lồi inox WL870, đường kính 800 | `EBS-WL870S-80-...` |
+| `WL870S-60` | Gương cầu lồi inox WL870, đường kính 600 | `EBS-WL870S-60-...` |
+| `WL870S-30` | Gương cầu lồi inox WL870, đường kính 300 | `EBS-WL870S-30-...` |
+| `WL870G-100` | Gương cầu lồi inox WL870, đường kính 1000 | `EBS-WL870G-100-...` |
+| `WL870G-80` | Gương cầu lồi inox WL870, đường kính 800 | `EBS-WL870G-80-...` |
+| `WL870G-60` | Gương cầu lồi inox WL870, đường kính 600 | `EBS-WL870G-60-...` |
+| `KLF-120` | Gương chỏm cầu KLF, đường kính 1200 | `EBS-KLF-120-...` |
+| `KLF-100` | Gương chỏm cầu KLF, đường kính 1000 | `EBS-KLF-100-...` |
+| `KLF-80` | Gương chỏm cầu KLF, đường kính 800 | `EBS-KLF-80-...` |
+| `KLF-60` | Gương chỏm cầu KLF, đường kính 600 | `EBS-KLF-60-...` |
+| `KLF-50` | Gương chỏm cầu KLF, đường kính 500 | `EBS-KLF-50-...` |
+| `KLF-40` | Gương chỏm cầu KLF, đường kính 400 | `EBS-KLF-40-...` |
+| `KLTC-030-2245` | Gương cầu lồi kiểm tra KLTC-030-2245, đường kính 300 | `EBS-KLTC-030-2245-...` |
 | `3C20KS-LCD-30P` | UPS 20 kVA, 248 x 500 x 565 | `EBS-3C20KS-LCD-30P-...` |
 | `DHI-NVR608H-32-XI`, `DHI-NVR608H-64-XI`, `DHI-NVR608H-128-XI` | Đầu ghi 2U, 8 ổ cứng (mỗi mã một block) | `EBS-NVR608H-<32|64|128>-XI-...` |
 | `DHI-ITSYJ-3201-2110`, `DHI-ITSYJ-3301-0110`, `DHI-ITSYJ-P` | Đèn nóc xe tích hợp camera, máy tính bảng | `EBS-ITSYJ-<3201-2110|3301-0110|P>-...` |
