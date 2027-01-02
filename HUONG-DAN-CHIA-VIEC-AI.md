@@ -1,8 +1,12 @@
 # Chia việc cho Claude, Codex và Anty
 
-Cách dùng: chép file này vào thư mục gốc của repo mới. Thêm vào `CLAUDE.md` và `AGENTS.md` một dòng:
+**Bắt đầu dự án nào cũng đọc hết file này trước, rồi mới nhận việc.**
 
-> Đọc `HUONG-DAN-CHIA-VIEC-AI.md` trước khi nhận việc.
+Câu dán cho AI khi mở dự án mới:
+
+> Đọc `<đường dẫn tới file này>` trước, làm theo đúng cách chia việc trong đó.
+
+Muốn AI tự đọc mỗi lần, thêm câu trên vào `CLAUDE.md` và `AGENTS.md` ở thư mục gốc của dự án.
 
 Claude Code chạy lệnh trong Git Bash trên Windows. Máy phải cài và đăng nhập sẵn hai công cụ `codex` và `agy`.
 
@@ -129,3 +133,45 @@ Ngắn, dễ hiểu, gồm:
 1. Xong chưa, chủ dự án cần làm gì tiếp.
 2. Bảng ai làm gì, đạt hay phải sửa.
 3. Cái gì **chưa thử** hoặc chưa chắc.
+
+## 9. Các điều chủ dự án đã dặn
+
+- **Phân cấp:** chủ dự án là sếp, ra lệnh và duyệt. Claude là quản lý. Codex là nhân viên cấp 1. Anty là nhân viên cấp 2.
+- **Giao ngay từ đầu.** Nhận lệnh là chia và giao liền, kể cả phần việc còn lại, không đợi nhắc. Claude không ôm việc.
+- **Không ai ngồi không.** Ai xong trước thì nhận bớt phần chưa làm, hoặc làm trước khâu sau. Cắt phạm vi rõ trước khi nhận để không làm trùng.
+- **Canh token từng bạn.** Lệnh gọn, ít in ra màn hình. Claude gần hết thì dừng gọn ở chỗ dễ làm tiếp, đợi hồi rồi làm cho xong.
+- **Không đoán.** Codex, Anty chỗ nào chưa hiểu thì ghi vào mục `HỎI CLAUDE`. Claude phải trả lời hết các câu đó. Chỉ hỏi chủ dự án khi thật sự cần họ quyết.
+- **Claude hỗ trợ các bạn.** Đưa đủ dữ liệu vào đề. Bạn nào kẹt thì gỡ rồi giao lại, nói rõ chỗ phải sửa.
+- **Claude chịu trách nhiệm kết quả cuối** và là người duy nhất báo cáo.
+- **Làm đúng và đủ, không làm ẩu.** Không tin câu "đã kiểm đạt", phải tự xem kết quả thật: chạy thử, xem ảnh, so số.
+- **Lệnh mới nhất thay lệnh cũ** khi hai lệnh khác nhau.
+- **Báo cáo** bằng tiếng Việt, ngắn, từ dễ hiểu, có bảng ai làm gì.
+- **Ghi sổ kinh nghiệm:** lỗi bị chê hoặc soát ra thì ghi ngay trong ngày vào `SO-KINH-NGHIEM.md` của dự án, lần giao sau dán kèm vào đề.
+
+## 10. Giao tiếp cho phiên Codex cũ
+
+Khi cần đổi phạm vi hoặc vá tiếp mà vẫn giữ ngữ cảnh, vào đúng thư mục phần việc rồi chạy:
+
+```bash
+codex exec resume <mã phiên> - < de-va.md
+```
+
+Mã phiên nằm ở đầu `codex.log`. Việc mới hẳn thì mở phiên mới cho nhẹ token.
+
+## 11. Bản gốc và bản sao lưu
+
+- **Bản gốc:** file này trong repo CAD WITH AI. Chỉ sửa ở đây.
+- **Bản sao lưu:** thư mục dùng chung trên máy chủ dự án, để dạy các repo khác. Repo khác chỉ đọc, không sửa.
+
+Khi chủ dự án nói "lưu" hay "update" về cách dạy, cách chia việc cho các AI:
+
+1. Sửa bản gốc, thêm một dòng vào nhật ký bên dưới.
+2. Chép đè sang bản sao lưu, kèm một bản có ngày giờ trong thư mục con `sao-luu`. Không xóa bản cũ.
+3. So hai bản phải giống hệt nhau.
+4. Báo lại đã thêm gì.
+
+Đang ở repo khác mà có quy tắc mới thì ghi lại và báo chủ dự án, để cập nhật vào bản gốc.
+
+| Ngày | Thay đổi |
+|---|---|
+| 2027-01-02 | Tạo file; thêm điều chủ dự án dặn, cách giao tiếp phiên Codex, quy tắc bản gốc và sao lưu |
