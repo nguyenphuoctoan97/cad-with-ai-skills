@@ -64,8 +64,8 @@ Khi hỏi điểm đặt, gõ từ khóa cần dùng trong số các lựa chọ
    Phải quá nửa **tổng số chữ của mẫu** cùng chọn một loại. Không đủ phiếu thì chỉ báo số chữ, chưa gắn loại block.
 5. Các mẫu cùng loại có thể gộp nếu các tập block nhận phiếu không giao nhau. Trong từng nhóm, ghép 1-1,
    ưu tiên attribute với block cha rồi đến cặp gần nhất. Ghi lại chữ lạc và block thiếu chữ.
-6. Xét riêng từng mẫu. Có ít nhất 3 chữ và số tên khác nhau không quá nửa số chữ thì coi là ghi chú lặp,
-   bỏ kiểm trùng tên và nhảy số cho mẫu đó. Các mẫu còn lại kiểm tên trùng và số đuôi bị thiếu giữa dãy cùng tiền tố.
+6. Xét riêng từng mẫu. Có ít nhất 3 chữ và số tên khác nhau không quá nửa số chữ thì coi là ghi chú lặp:
+   không gộp với mẫu tên thật, chỉ in số chữ và số block để tham khảo, không kết luận KHỚP hay LỆCH. Các mẫu còn lại kiểm tên trùng và số đuôi bị thiếu giữa dãy cùng tiền tố.
 
 | Dòng lệnh | Cách đọc |
 |---|---|
@@ -88,5 +88,6 @@ Khi hỏi điểm đặt, gõ từ khóa cần dùng trong số các lựa chọ
 - Nút ribbon gửi lệnh bất đồng bộ. Thử từng nút một, chờ lệnh kết thúc và kiểm kết quả rồi mới bấm nút kế.
 - Trong `DemTon.cs`, thử nhãn dài có mép sát block nhưng tâm ở xa. Đo từ tâm dễ bỏ sót hoặc ghép nhầm.
   Thử thêm trường hợp đúng nửa số phiếu, tên lặp và hai chữ cùng gần một block.
+- Ghi chú lặp như `H=3M` nằm cạnh block chưa có tên không được gộp với mẫu tên, nếu gộp sẽ che mất block thiếu tên.
 - Đọc đúng số trong ô vẫn có thể sót chữ dính vạch hoặc vỡ dấu tiếng Việt. Đặt lề bằng `HorizontalCellMargin`,
   tránh `Borders.Margin`. Bảng tạo bằng mã phải chụp ảnh xem cả bảng rồi phóng to kiểm từng dòng.
