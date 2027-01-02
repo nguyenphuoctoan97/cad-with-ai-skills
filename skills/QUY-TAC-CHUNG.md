@@ -15,7 +15,9 @@ Gom các điều chủ dự án đã chốt. Skill từng phần chỉ ghi thêm
 - Thiết bị có cầu đấu thì **vẽ từng chân và ghi tên chân** (cách làm: `cad-device-block`, mục 5).
 
 ## 2. Lệnh và ribbon
-- Chỉ có **một lệnh LISP là `DOIDOI`**. Vật tư đổi cỡ mới thì thêm vào bảng của lệnh này, không tạo lệnh mới.
+- **Đổi cỡ vật tư chỉ có một lệnh là `DOIDOI`**. Vật tư đổi cỡ mới thì thêm vào bảng của lệnh này, không tạo lệnh mới.
+- **Công cụ làm lại từ lisp cũ phải có cả nút ribbon lẫn phím gõ** (chủ dự án chốt 2027-01-02): giữ đúng tên phím cũ, tự nạp khi mở CAD, không bắt người dùng load lisp. Phím mới thêm vào một bảng chung.
+- Thử phím ở cả bản vẽ lúc khởi động **và bản vẽ mở thêm sau**: lisp trong Startup Suite có thể nạp sau và đè phím trùng tên. Cách tránh là đặt lại phím trong `S::STARTUP`.
 - Chữ chọn trong lệnh **viết IN HOA hết**, chỉ hiện những hình có file thật.
 - Nạp file block bằng `-INSERT "ten=duong dan"`. Dùng `vla-insertblock` thì đường dẫn phải là dấu `\`; dấu `/` báo "Key not found" và lệnh im lặng không ra hình. Lệnh nạp block phải thử trong AutoCAD thật, bản console không có COM nên không lộ lỗi này.
 - Thêm hoặc bớt block thì chạy lại `tao-tim.py` (ô tìm kiếm) và script Excel theo dõi mã.
